@@ -1,0 +1,122 @@
+import Image from "next/image";
+import Link from "next/link";
+import { MapPin, Phone, ArrowUpRight } from "lucide-react";
+import { NAV_ITEMS } from "@/data/navigation";
+import { IMAGES } from "@/data/images";
+import { ORDER_PLATFORMS, SOCIAL_LINKS } from "@/data/social-links";
+import { ADDRESS, CONTACT, LINKS, SITE } from "@/lib/constants";
+import { BrandArcs } from "@/components/shared/Icons";
+import { CopyrightYear } from "@/components/layout/CopyrightYear";
+
+function ExternalItem({ href, label }: { href: string; label: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group inline-flex items-center gap-1.5 text-cream/70 transition-colors hover:text-gold"
+    >
+      {label}
+      <ArrowUpRight
+        className="size-3.5 opacity-0 transition-all duration-300 group-hover:opacity-100"
+        aria-hidden="true"
+      />
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="grain relative overflow-hidden bg-charcoal text-cream">
+      <BrandArcs className="pointer-events-none absolute -bottom-40 -left-40 size-[36rem] text-gold/[0.07]" />
+      <div className="container-x relative">
+        <div className="flex flex-col items-start justify-between gap-10 border-b border-cream/10 py-16 md:flex-row md:items-end">
+          <p className="display max-w-2xl text-4xl leading-tight sm:text-5xl">
+            Good food is better <em className="text-gold">together.</em>
+          </p>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 rounded-full border border-cream/25 px-6 py-3 text-sm font-semibold transition-colors hover:border-gold hover:text-gold"
+          >
+            Plan your visit <ArrowUpRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Image
+              src={IMAGES.logo.src}
+              alt={IMAGES.logo.alt}
+              sizes="96px"
+              className="size-24 rounded-2xl ring-1 ring-cream/10"
+            />
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-cream/60">
+              {SITE.name} is a neighbourhood cafe in Tilak Nagar, New Delhi — a place to share good food with friends
+              and family. <span className="text-gold">{SITE.statement}.</span>
+            </p>
+          </div>
+
+          <div className="lg:col-span-2">
+            <h2 className="text-xs font-semibold tracking-[0.25em] text-gold uppercase">Explore</h2>
+            <ul className="mt-5 space-y-3 text-sm">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-cream/70 transition-colors hover:text-gold">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-2">
+            <h2 className="text-xs font-semibold tracking-[0.25em] text-gold uppercase">Order &amp; Follow</h2>
+            <ul className="mt-5 space-y-3 text-sm">
+              {ORDER_PLATFORMS.map((p) => (
+                <li key={p.href}>
+                  <ExternalItem href={p.href} label={p.label} />
+                </li>
+              ))}
+              {SOCIAL_LINKS.filter((s) => !ORDER_PLATFORMS.some((p) => p.href === s.href)).map((s) => (
+                <li key={s.href}>
+                  <ExternalItem href={s.href} label={s.label} />
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-4">
+            <h2 className="text-xs font-semibold tracking-[0.25em] text-gold uppercase">Visit</h2>
+            <address className="mt-5 space-y-4 text-sm not-italic">
+              <a
+                href={LINKS.directions}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex gap-3 text-cream/70 transition-colors hover:text-gold"
+              >
+                <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                <span>
+                  {ADDRESS.line1}, {ADDRESS.line2},
+                  <br />
+                  {ADDRESS.locality}, {ADDRESS.city} {ADDRESS.postalCode}, {ADDRESS.country}
+                </span>
+              </a>
+              <a href={LINKS.tel} className="flex gap-3 text-cream/70 transition-colors hover:text-gold">
+                <Phone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                {CONTACT.phoneDisplay}
+              </a>
+            </address>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-3 border-t border-cream/10 py-8 text-xs text-cream/45 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © <CopyrightYear /> {SITE.name}. All rights reserved.
+          </p>
+          <p className="tracking-[0.2em] uppercase">{SITE.tagline}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

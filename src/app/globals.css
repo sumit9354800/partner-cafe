@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #211e1d;
+  --color-charcoal-800: #2b2725;
+  --color-charcoal-700: #3a3532;
+  --color-cream: #f8f4ec;
+  --color-cream-200: #efe8da;
+  --color-cream-300: #e3d9c6;
+  --color-gold: #d9a441;
+  --color-gold-300: #e8c47c;
+  --color-gold-700: #a87a26;
+  --color-rose: #c83d58;
+  --color-veg: #2e8b57;
+  --color-nonveg: #b3261e;
+
+  --font-display: var(--font-fraunces), "Georgia", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin-slow: spin 24s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream font-sans text-charcoal antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-charcoal);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* Account for the sticky header when jumping to anchors */
+  [id] {
+    scroll-margin-top: 7rem;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.72rem] font-semibold tracking-[0.28em] uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-current opacity-60;
+  }
+  .display {
+    @apply font-display font-[350] tracking-[-0.02em];
+    font-variation-settings: "opsz" 144;
+  }
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ---------- Page entrance (CSS only, replays on navigation via template.tsx) ---------- */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-enter {
+  animation: page-in 0.6s var(--ease-premium) both;
+}
+
+/* ---------- Hero entrance ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.9s var(--ease-premium) both;
+  animation-delay: var(--delay, 0s);
+}
+
+/* ---------- Logo loader (works without JavaScript) ---------- */
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes loader-logo {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  40%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes loader-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.site-loader {
+  animation: loader-out 0.5s ease 1.1s forwards;
+}
+.site-loader__logo {
+  animation: loader-logo 0.9s var(--ease-premium) both;
+}
+.site-loader__bar {
+  transform-origin: left;
+  animation: loader-bar 1s var(--ease-premium) both;
+}
+html.loader-seen .site-loader {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+  .site-loader {
+    display: none;
+  }
+}
+
+/* ---------- Menu diet filter (toggled by MenuCategoryNav) ---------- */
+[data-filter="veg"] [data-diet="non-veg"],
+[data-filter="non-veg"] [data-diet="veg"] {
+  display: none;
+}
