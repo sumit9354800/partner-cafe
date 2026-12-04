@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Partner's Cafe Tilak Nagar | Taste of Brotherhood — Cafe in West Delhi",
     description:
-      "Partner's Cafe on Mall Road, Tilak Nagar, New Delhi. Momos, tandoori momos, rolls, pizza, shakes and mojitos. Dine in or order on Zomato and Swiggy.",
+      "Partner's Cafe in Tilak Nagar and Janakpuri, New Delhi. Momos, tandoori momos, rolls, pizza, shakes and mojitos. Dine in or order on Zomato and Swiggy.",
     path: "/",
   }),
   title: { absolute: "Partner's Cafe Tilak Nagar | Taste of Brotherhood — Cafe in West Delhi" },

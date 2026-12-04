@@ -45,7 +45,7 @@ export function Navbar() {
           />
           <span className="hidden flex-col leading-none sm:flex">
             <span className="font-display text-xl text-cream">Partner&apos;s Cafe</span>
-            <span className="mt-1 text-[0.62rem] font-semibold tracking-[0.3em] text-gold uppercase">Tilak Nagar</span>
+            <span className="mt-1 text-[0.62rem] font-semibold tracking-[0.3em] text-gold uppercase">West Delhi</span>
           </span>
         </Link>
 

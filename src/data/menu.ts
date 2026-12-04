@@ -25,6 +25,7 @@ export const MENU: MenuSection[] = [
     id: "momos",
     title: "Momos",
     subtitle: "Half / Full · Platter is full only",
+    blurb: "Pick a filling, then pick how you like it — steamed, fried, Afghani, kurkure or crispy gravy.",
     image: IMAGES.food2,
     styles: ["Steam", "Fried", "Afghani", "Kurkure", "Crispy Gravy", "Platter"],
     singlePriceStyles: ["Platter"],
@@ -54,6 +55,7 @@ export const MENU: MenuSection[] = [
     id: "tandoori-momos",
     title: "Tandoori Momos",
     subtitle: "Half / Full · Platter is full only",
+    blurb: "Straight from the tandoor in five bold marinades.",
     image: IMAGES.food1,
     styles: ["Hotshot", "Tandoori", "Afghani", "Hariyali", "T-Lemon", "Platter"],
     singlePriceStyles: ["Platter"],
@@ -91,6 +93,8 @@ export const MENU: MenuSection[] = [
     id: "special-platters",
     title: "Special Platters",
     subtitle: "Built for the whole table",
+    blurb: "A spread of tandoori favourites on one plate — order one for the table.",
+    image: IMAGES.friesAndCoffee,
     groups: [
       {
         items: [
@@ -106,6 +110,7 @@ export const MENU: MenuSection[] = [
     id: "pizza",
     title: "Pizza",
     subtitle: "Fresh from the oven",
+    blurb: "Thin, crisp and made to share.",
     image: IMAGES.food3,
     groups: [
       {
@@ -128,6 +133,8 @@ export const MENU: MenuSection[] = [
     id: "spring-rolls",
     title: "Spring Rolls",
     subtitle: "Half / Full",
+    blurb: "Crisp rolls in paneer, soya, cheese corn and chicken — plain, kurkure or crispy gravy.",
+    image: IMAGES.cheesePull,
     groups: [
       {
         items: [
@@ -152,6 +159,8 @@ export const MENU: MenuSection[] = [
     id: "beverages",
     title: "Beverages, Shakes & Virgin Mojitos",
     subtitle: "Something to sip on",
+    blurb: "Cold coffees, thick shakes and bright virgin mojitos.",
+    image: IMAGES.coldCoffee,
     groups: [
       {
         title: "Coffee & Beverages",

@@ -4,7 +4,7 @@ import { IMAGES } from "@/data/images";
 import { SITE } from "@/lib/constants";
 import { ButtonLink } from "@/components/shared/Button";
 import { BrandArcs } from "@/components/shared/Icons";
-import { ParallaxImage } from "@/components/shared/ParallaxImage";
+import { HeroSlideshow } from "@/components/home/HeroSlideshow";
 
 const delay = (s: number) => ({ ["--delay" as string]: `${s}s` });
 
@@ -16,8 +16,8 @@ function RotatingBadge() {
         <defs>
           <path id="badge-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
         </defs>
-        <text fontSize="7.4" letterSpacing="2.1" fill="currentColor" fontWeight={600}>
-          <textPath href="#badge-circle">{text}</textPath>
+        <text fontSize="7" letterSpacing="1" fill="currentColor" fontWeight={600}>
+          <textPath href="#badge-circle" textLength="286" lengthAdjust="spacing">{text}</textPath>
         </text>
       </svg>
       <Image src={IMAGES.logo.src} alt="" sizes="64px" className="size-14 rounded-full sm:size-16" />
@@ -38,7 +38,7 @@ export function Hero() {
       <div className="container-x relative grid min-h-[100svh] items-center gap-14 pt-32 pb-20 lg:grid-cols-12 lg:gap-8 lg:pt-28">
         <div className="lg:col-span-6 xl:col-span-6">
           <p className="eyebrow rise text-gold" style={delay(0.15)}>
-            Tilak Nagar · New Delhi
+            Tilak Nagar · Janakpuri · New Delhi
           </p>
           <h1
             id="hero-title"
@@ -88,19 +88,16 @@ export function Hero() {
         {/* Editorial image composition */}
         <div className="relative lg:col-span-6 xl:col-span-6">
           <div className="rise relative mx-auto max-w-xl lg:mr-0 lg:ml-auto" style={delay(0.35)}>
-            <ParallaxImage
-              image={IMAGES.food1}
-              priority
-              sizes="(min-width: 1024px) 560px, 90vw"
-              strength={24}
-              className="aspect-[4/5] rounded-[2.5rem] rounded-tl-[9rem] ring-1 ring-cream/10 sm:rounded-tl-[12rem]"
+            <HeroSlideshow
+              slides={[IMAGES.food1, IMAGES.sandwiches, IMAGES.food2, IMAGES.cheesePull, IMAGES.friesAndCoffee]}
+              className="aspect-[4/5] rounded-[2.5rem] rounded-tl-[9rem] ring-1 ring-cream/10 sm:rounded-tl-[12rem] lg:aspect-auto lg:h-[min(70svh,40rem)]"
             />
 
             <div className="rise absolute -bottom-10 -left-2 w-[42%] sm:-left-12 sm:w-[46%]" style={delay(0.7)}>
               <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] ring-8 ring-charcoal">
                 <Image
-                  src={IMAGES.food2.src}
-                  alt={IMAGES.food2.alt}
+                  src={IMAGES.coldCoffee.src}
+                  alt={IMAGES.coldCoffee.alt}
                   fill
                   sizes="(min-width: 1024px) 260px, 45vw"
                   placeholder="blur"

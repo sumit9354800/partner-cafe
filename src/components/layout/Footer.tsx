@@ -4,7 +4,7 @@ import { MapPin, Phone, ArrowUpRight } from "lucide-react";
 import { NAV_ITEMS } from "@/data/navigation";
 import { IMAGES } from "@/data/images";
 import { ORDER_PLATFORMS, SOCIAL_LINKS } from "@/data/social-links";
-import { ADDRESS, CONTACT, LINKS, SITE } from "@/lib/constants";
+import { CONTACT, LINKS, LOCATIONS, SITE } from "@/lib/constants";
 import { BrandArcs } from "@/components/shared/Icons";
 import { CopyrightYear } from "@/components/layout/CopyrightYear";
 
@@ -52,8 +52,8 @@ export function Footer() {
               className="size-24 rounded-2xl ring-1 ring-cream/10"
             />
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-cream/60">
-              {SITE.name} is a neighbourhood cafe in Tilak Nagar, New Delhi — a place to share good food with friends
-              and family. <span className="text-gold">{SITE.statement}.</span>
+              {SITE.name} — neighbourhood cafes in Tilak Nagar and Janakpuri, New Delhi. A place to share good food with
+              friends and family. <span className="text-gold">{SITE.statement}.</span>
             </p>
           </div>
 
@@ -88,20 +88,22 @@ export function Footer() {
 
           <div className="lg:col-span-4">
             <h2 className="text-xs font-semibold tracking-[0.25em] text-gold uppercase">Visit</h2>
-            <address className="mt-5 space-y-4 text-sm not-italic">
-              <a
-                href={LINKS.directions}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex gap-3 text-cream/70 transition-colors hover:text-gold"
-              >
-                <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
-                <span>
-                  {ADDRESS.line1}, {ADDRESS.line2},
-                  <br />
-                  {ADDRESS.locality}, {ADDRESS.city} {ADDRESS.postalCode}, {ADDRESS.country}
-                </span>
-              </a>
+            <address className="mt-5 space-y-5 text-sm not-italic">
+              {LOCATIONS.map((loc) => (
+                <a
+                  key={loc.id}
+                  href={loc.directions}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex gap-3 text-cream/70 transition-colors hover:text-gold"
+                >
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <span>
+                    <span className="block font-semibold text-cream">{loc.name}</span>
+                    {loc.full.replace(/, India$/, "")}
+                  </span>
+                </a>
+              ))}
               <a href={LINKS.tel} className="flex gap-3 text-cream/70 transition-colors hover:text-gold">
                 <Phone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                 {CONTACT.phoneDisplay}

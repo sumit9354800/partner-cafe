@@ -189,3 +189,21 @@ html.loader-seen .site-loader {
 [data-filter="non-veg"] [data-diet="veg"] {
   display: none;
 }
+
+/* ---------- Hero banners ---------- */
+@keyframes kenburns {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+.hero-kenburns {
+  animation: kenburns 2.8s var(--ease-premium) both;
+}
+@keyframes scroll-cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-cue {
+  animation: scroll-cue 2.2s ease-in-out infinite;
+}

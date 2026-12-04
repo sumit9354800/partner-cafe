@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ADDRESS, BASE_URL, CONTACT, HAS_CONFIRMED_DOMAIN, LINKS, SITE } from "@/lib/constants";
+import { BASE_URL, CONTACT, HAS_CONFIRMED_DOMAIN, LINKS, LOCATIONS, SITE } from "@/lib/constants";
 
 type PageMetaInput = {
   title: string;
@@ -31,31 +31,44 @@ export function pageMetadata({ title, description, path }: PageMetaInput): Metad
   };
 }
 
-/** Restaurant structured data using only verified information. */
+/** Organization + one Restaurant per outlet, using only verified information. */
 export function restaurantSchema() {
+  const orgId = `${BASE_URL}/#organization`;
   return {
     "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "@id": `${BASE_URL}/#restaurant`,
-    name: SITE.name,
-    slogan: SITE.tagline,
-    description: SITE.description,
-    url: BASE_URL,
-    logo: `${BASE_URL}/images/cafe-log.webp`,
-    image: [`${BASE_URL}/images/cafe1.webp`, `${BASE_URL}/images/cafe2.webp`, `${BASE_URL}/images/cafe3.webp`],
-    telephone: CONTACT.phoneE164,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: `${ADDRESS.line1}, ${ADDRESS.line2}`,
-      addressLocality: `${ADDRESS.locality}, New Delhi`,
-      addressRegion: ADDRESS.city,
-      postalCode: ADDRESS.postalCode,
-      addressCountry: ADDRESS.countryCode,
-    },
-    hasMap: LINKS.directions,
-    hasMenu: `${BASE_URL}/menu`,
-    servesCuisine: ["Momos", "Tandoori Momos", "Pizza", "Spring Rolls", "Shakes", "Coffee"],
-    sameAs: [LINKS.instagram, LINKS.zomato, LINKS.swiggy, LINKS.district, LINKS.magicpin],
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": orgId,
+        name: SITE.name,
+        slogan: SITE.tagline,
+        url: BASE_URL,
+        logo: `${BASE_URL}/images/cafe-log.webp`,
+        telephone: CONTACT.phoneE164,
+        sameAs: [LINKS.instagram, LINKS.zomato, LINKS.swiggy, LINKS.district, LINKS.magicpin],
+      },
+      ...LOCATIONS.map((loc) => ({
+        "@type": "Restaurant",
+        "@id": `${BASE_URL}/#restaurant-${loc.id}`,
+        name: `${SITE.name}, ${loc.name}`,
+        description: SITE.description,
+        parentOrganization: { "@id": orgId },
+        url: BASE_URL,
+        image: [`${BASE_URL}/images/cafe1.webp`, `${BASE_URL}/images/cafe2.webp`, `${BASE_URL}/images/cafe3.webp`],
+        telephone: CONTACT.phoneE164,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: loc.full.split(`, ${loc.locality}`)[0],
+          addressLocality: `${loc.locality}, New Delhi`,
+          addressRegion: "Delhi",
+          postalCode: loc.postalCode,
+          addressCountry: "IN",
+        },
+        hasMap: loc.directions,
+        hasMenu: `${BASE_URL}/menu`,
+        servesCuisine: ["Momos", "Tandoori Momos", "Pizza", "Spring Rolls", "Shakes", "Coffee"],
+      })),
+    ],
   };
 }
 

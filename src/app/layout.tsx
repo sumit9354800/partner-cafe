@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { PhotoRibbon } from "@/components/layout/PhotoRibbon";
 import { SiteLoader } from "@/components/layout/SiteLoader";
 import { MotionProvider } from "@/components/shared/MotionProvider";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
     default: "Partner's Cafe Tilak Nagar | Taste of Brotherhood — Cafe in West Delhi",
-    template: "%s | Partner's Cafe, Tilak Nagar",
+    template: "%s | Partner's Cafe, Tilak Nagar & Janakpuri",
   },
   description: SITE.description,
   applicationName: SITE.name,
@@ -43,6 +44,9 @@ export const metadata: Metadata = {
     "Best Cafe in Tilak Nagar",
     "Food Cafe in West Delhi",
     "Partner's Cafe Delhi",
+    "Partner's Cafe Janakpuri",
+    "Cafe in Janakpuri",
+    "Momos in Janakpuri",
     "Momos in Tilak Nagar",
   ],
   openGraph: {
@@ -91,6 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main" className="flex-1">
             {children}
           </main>
+          <PhotoRibbon />
           <Footer />
           <WhatsAppButton />
           <ScrollToTop />

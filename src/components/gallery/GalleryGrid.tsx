@@ -6,12 +6,22 @@ import Image from "next/image";
 import { AnimatePresence } from "framer-motion";
 import * as m from "framer-motion/m";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
-import type { SiteImage } from "@/types";
+import type { GalleryCategory, GalleryImage } from "@/types";
+import { cn } from "@/lib/utils";
 
 /** Masonry gallery with an accessible, keyboard-navigable lightbox. */
 const subscribe = () => () => {};
 
-export function GalleryGrid({ images }: { images: SiteImage[] }) {
+const FILTERS: Array<{ value: GalleryCategory | "all"; label: string }> = [
+  { value: "all", label: "All" },
+  { value: "food", label: "Food" },
+  { value: "drinks", label: "Drinks" },
+  { value: "cafe", label: "The Cafe" },
+];
+
+export function GalleryGrid({ images: allImages }: { images: GalleryImage[] }) {
+  const [filter, setFilter] = useState<GalleryCategory | "all">("all");
+  const images = filter === "all" ? allImages : allImages.filter((img) => img.category === filter);
   // Portal target is only available in the browser.
   const mounted = useSyncExternalStore(
     subscribe,
@@ -52,7 +62,28 @@ export function GalleryGrid({ images }: { images: SiteImage[] }) {
 
   return (
     <>
-      <ul className="columns-1 gap-5 sm:columns-2 lg:columns-3">
+      <div role="group" aria-label="Filter photos" className="mb-10 flex flex-wrap justify-center gap-2">
+        {FILTERS.map((f) => (
+          <button
+            key={f.value}
+            type="button"
+            aria-pressed={filter === f.value}
+            onClick={() => setFilter(f.value)}
+            className={cn(
+              "rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300",
+              filter === f.value
+                ? "bg-charcoal text-cream"
+                : "border border-charcoal/15 text-charcoal/70 hover:border-charcoal hover:text-charcoal",
+            )}
+          >
+            {f.label}
+            <span className="ml-2 text-xs opacity-60">
+              {f.value === "all" ? allImages.length : allImages.filter((i) => i.category === f.value).length}
+            </span>
+          </button>
+        ))}
+      </div>
+      <ul key={filter} className="columns-1 gap-5 sm:columns-2 lg:columns-3">
         {images.map((image, i) => (
           <li key={image.alt} className="mb-5 break-inside-avoid">
             <m.button

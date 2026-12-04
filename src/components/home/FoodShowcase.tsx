@@ -7,6 +7,7 @@ import type { SiteImage } from "@/types";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Reveal } from "@/components/shared/Reveal";
+import { CountUp } from "@/components/shared/CountUp";
 
 function countItems() {
   let momoStyles = 0;
@@ -21,6 +22,18 @@ function countItems() {
   }
   return { momoStyles, rolls, drinks };
 }
+
+const TILES = [
+  { image: IMAGES.food2, label: "Crunch in every bite", href: "/menu#momos", aria: "See momo styles on the menu" },
+  {
+    image: IMAGES.coldCoffee,
+    label: "Cold coffee",
+    href: "/menu#beverages",
+    aria: "See coffees and shakes on the menu",
+  },
+  { image: IMAGES.cheesePull, label: "Toasty & cheesy", href: "/gallery", aria: "See more food photos in the gallery" },
+  { image: IMAGES.food3, label: "Pizza to share", href: "/menu#pizza", aria: "See pizzas on the menu" },
+];
 
 function ShowcaseCard({
   image,
@@ -49,8 +62,8 @@ function ShowcaseCard({
         className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/10 to-transparent"
         aria-hidden="true"
       />
-      <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8">
-        <span className={cn("display text-cream", large ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl")}>
+      <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 sm:p-7">
+        <span className={cn("display text-cream", large ? "text-3xl sm:text-5xl" : "text-xl sm:text-2xl lg:text-3xl")}>
           {label}
         </span>
         <span
@@ -94,54 +107,48 @@ export function FoodShowcase() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-12 lg:grid-rows-2">
-          <Reveal className="lg:col-span-7 lg:row-span-2">
+        <div className="mt-14 grid gap-4 sm:gap-5 lg:grid-cols-12">
+          <Reveal className="lg:col-span-6">
             <Link href="/menu#momos" aria-label="See our momos on the menu" className="block h-full">
               <ShowcaseCard
                 image={IMAGES.food1}
                 label="Momos, made your way"
                 large
-                sizes="(min-width: 1024px) 58vw, 100vw"
-                className="aspect-[4/3] h-full lg:aspect-auto lg:min-h-[36rem]"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="aspect-[4/3] h-full lg:aspect-auto lg:min-h-[40rem]"
               />
             </Link>
           </Reveal>
-          <Reveal className="lg:col-span-5" delay={0.1}>
-            <Link href="/menu#momos" aria-label="See momo styles on the menu" className="block h-full">
-              <ShowcaseCard
-                image={IMAGES.food2}
-                label="Crunch in every bite"
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="aspect-[16/10] h-full lg:aspect-auto"
-              />
-            </Link>
-          </Reveal>
-          <Reveal className="grid gap-5 sm:grid-cols-2 lg:col-span-5" delay={0.2}>
-            <Link href="/menu#pizza" aria-label="See pizzas on the menu" className="block">
-              <ShowcaseCard
-                image={IMAGES.food3}
-                label="Pizza to share"
-                sizes="(min-width: 1024px) 20vw, 50vw"
-                className="aspect-square h-full lg:aspect-auto"
-              />
-            </Link>
-            <div className="flex flex-col justify-between rounded-[2rem] border border-gold/25 p-7">
-              <p className="text-xs font-semibold tracking-[0.25em] text-gold uppercase">On the menu</p>
-              <ul className="mt-6 space-y-3">
-                {[
-                  [momoStyles, "momo styles"],
-                  [rolls, "spring rolls"],
-                  [drinks, "coffees, shakes & mojitos"],
-                ].map(([n, label]) => (
-                  <li key={label} className="flex items-baseline gap-3">
-                    <span className="font-display text-4xl text-cream">{n}</span>
-                    <span className="text-sm text-cream/60">{label}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+          <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:col-span-6">
+            {TILES.map((tile, i) => (
+              <Reveal key={tile.label} delay={0.08 * (i + 1)}>
+                <Link href={tile.href} aria-label={tile.aria} className="block h-full">
+                  <ShowcaseCard
+                    image={tile.image}
+                    label={tile.label}
+                    sizes="(min-width: 1024px) 25vw, 50vw"
+                    className="aspect-[4/5] h-full"
+                  />
+                </Link>
+              </Reveal>
+            ))}
+          </div>
         </div>
+
+        <Reveal className="mt-5">
+          <ul className="grid divide-y divide-cream/10 rounded-[2rem] border border-gold/25 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {[
+              [momoStyles, "ways to have your momos"],
+              [rolls, "spring rolls to choose from"],
+              [drinks, "coffees, shakes & mojitos"],
+            ].map(([n, label]) => (
+              <li key={label} className="flex items-baseline gap-4 px-7 py-6">
+                <CountUp value={Number(n)} className="font-display text-5xl text-gold tabular-nums" />
+                <span className="text-sm text-cream/65">{label}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

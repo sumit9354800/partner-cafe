@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GALLERY } from "@/data/images";
+import { GALLERY, IMAGES } from "@/data/images";
 import { LINKS } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/shared/PageHero";
@@ -20,6 +20,7 @@ export default function GalleryPage() {
       <PageHero
         eyebrow="Gallery"
         crumb={{ name: "Gallery", path: "/gallery" }}
+        image={IMAGES.interiorGuests}
         title={
           <>
             A look <em className="text-gold">inside</em>

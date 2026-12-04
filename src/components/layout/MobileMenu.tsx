@@ -6,7 +6,7 @@ import { AnimatePresence } from "framer-motion";
 import * as m from "framer-motion/m";
 import { Phone } from "lucide-react";
 import { NAV_ITEMS } from "@/data/navigation";
-import { LINKS, CONTACT, ADDRESS } from "@/lib/constants";
+import { LINKS, CONTACT, LOCATIONS } from "@/lib/constants";
 import { cn, isActivePath } from "@/lib/utils";
 import { InstagramIcon, BrandArcs } from "@/components/shared/Icons";
 
@@ -137,7 +137,13 @@ export function MobileMenu({ pathname }: { pathname: string }) {
                   <InstagramIcon className="size-5" />
                 </a>
               </div>
-              <p className="text-sm leading-relaxed text-cream/50">{ADDRESS.full}</p>
+              <ul className="space-y-3 text-sm leading-relaxed text-cream/50">
+                {LOCATIONS.map((loc) => (
+                  <li key={loc.id}>
+                    <span className="font-semibold text-cream/80">{loc.name}:</span> {loc.full.replace(/, India$/, "")}
+                  </li>
+                ))}
+              </ul>
             </m.div>
           </m.div>
         )}

@@ -40,6 +40,7 @@ export type MenuListSection = {
   id: string;
   title: string;
   subtitle?: string;
+  blurb?: string;
   note?: string;
   image?: SiteImage;
   groups: MenuGroup[];
@@ -51,6 +52,7 @@ export type MenuMatrixSection = {
   id: string;
   title: string;
   subtitle?: string;
+  blurb?: string;
   note?: string;
   image?: SiteImage;
   /** Column headers, e.g. "Steam", "Fried"... */
@@ -69,6 +71,12 @@ export type MenuSection = MenuListSection | MenuMatrixSection;
 export type SiteImage = {
   src: StaticImageData;
   alt: string;
+  /** CSS object-position for crops, e.g. "50% 70%". */
+  position?: string;
   /** Short caption without invented dish names. */
   caption?: string;
 };
+
+export type GalleryCategory = "food" | "drinks" | "cafe";
+
+export type GalleryImage = SiteImage & { category: GalleryCategory };

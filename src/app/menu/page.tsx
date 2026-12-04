@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Info } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { MENU, MENU_CATEGORIES, MENU_LAST_UPDATED_NOTE } from "@/data/menu";
+import { BRAND_LOGOS, IMAGES } from "@/data/images";
 import { pageMetadata } from "@/lib/seo";
 import { LINKS } from "@/lib/constants";
 import { PageHero } from "@/components/shared/PageHero";
 import { DietMark } from "@/components/shared/DietMark";
-import { ButtonLink } from "@/components/shared/Button";
 import { MenuCategoryNav } from "@/components/menu/MenuCategoryNav";
 import { MenuSections } from "@/components/menu/MenuSections";
+import { CravingCards } from "@/components/menu/CravingCards";
 
 export const metadata: Metadata = pageMetadata({
   title: "Menu — Momos, Tandoori Momos, Pizza, Rolls & Shakes",
@@ -17,6 +19,35 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const MENU_ROOT_ID = "menu-root";
+
+const ORDER = [
+  {
+    href: LINKS.zomato,
+    label: "Order on Zomato",
+    tile: "bg-[#E23744]",
+    logo: <Image src={BRAND_LOGOS.zomato.src} alt="Zomato" sizes="120px" className="h-auto w-24" />,
+  },
+  {
+    href: LINKS.swiggy,
+    label: "Order on Swiggy",
+    tile: "bg-white",
+    logo: (
+      <Image
+        src={BRAND_LOGOS.swiggy.src}
+        alt="Swiggy"
+        width={BRAND_LOGOS.swiggy.width}
+        height={BRAND_LOGOS.swiggy.height}
+        className="h-auto w-24"
+      />
+    ),
+  },
+  {
+    href: LINKS.district,
+    label: "Explore on District",
+    tile: "bg-[#5E31CA]",
+    logo: <Image src={BRAND_LOGOS.district.src} alt="District" sizes="100px" className="h-auto w-20" />,
+  },
+];
 
 export default function MenuPage() {
   return (
@@ -30,6 +61,7 @@ export default function MenuPage() {
           </>
         }
         description="Momos six ways, tandoori momos, spring rolls, pizza, platters and a full bar of coffees, shakes and virgin mojitos."
+        image={IMAGES.food2}
       >
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-cream/70">
           <span className="inline-flex items-center gap-2 rounded-full bg-cream px-3 py-1.5 text-charcoal">
@@ -42,36 +74,65 @@ export default function MenuPage() {
         </div>
       </PageHero>
 
-      <MenuCategoryNav categories={MENU_CATEGORIES} rootId={MENU_ROOT_ID} />
+      <CravingCards sections={MENU} />
 
-      <div id={MENU_ROOT_ID} data-filter="all" className="bg-cream py-20 sm:py-28">
-        <div className="container-x">
-          <MenuSections sections={MENU} />
+      <div className="mt-12">
+        <MenuCategoryNav categories={MENU_CATEGORIES} rootId={MENU_ROOT_ID} />
 
-          <aside className="mt-24 flex flex-col gap-8 rounded-[2rem] bg-charcoal p-8 text-cream sm:p-12 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex gap-4">
-              <Info className="mt-1 size-5 shrink-0 text-gold" aria-hidden="true" />
-              <div>
-                <p className="font-display text-2xl">Good to know</p>
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-cream/65">{MENU_LAST_UPDATED_NOTE}</p>
-                <a
-                  href="/images/menu-card.webp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:underline"
-                >
+        <div id={MENU_ROOT_ID} data-filter="all" className="bg-cream py-16 sm:py-24">
+          <div className="container-x">
+            <MenuSections sections={MENU} />
+
+            <aside className="mt-24 grid overflow-hidden rounded-[2.5rem] bg-charcoal text-cream lg:grid-cols-12">
+              <a
+                href="/images/menu-card.webp"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative min-h-72 overflow-hidden lg:col-span-4"
+              >
+                <Image
+                  src={IMAGES.menuCard.src}
+                  alt={IMAGES.menuCard.alt}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  placeholder="blur"
+                  className="object-cover transition-transform duration-[1.2s] ease-premium group-hover:scale-105"
+                />
+                <span className="absolute inset-x-4 bottom-4 inline-flex items-center justify-center gap-1.5 rounded-full bg-charcoal/85 px-4 py-2.5 text-sm font-semibold text-gold backdrop-blur-sm">
                   View our printed menu card <ArrowUpRight className="size-4" aria-hidden="true" />
                   <span className="sr-only"> (opens in a new tab)</span>
-                </a>
+                </span>
+              </a>
+              <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-8">
+                <p className="eyebrow text-gold">Hungry already?</p>
+                <p className="display mt-4 text-4xl sm:text-5xl">
+                  Order online or <em className="text-gold">drop by</em>
+                </p>
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-cream/60">{MENU_LAST_UPDATED_NOTE}</p>
+                <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+                  {ORDER.map((o) => (
+                    <li key={o.href}>
+                      <a
+                        href={o.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-cream/15 transition-colors hover:border-gold"
+                      >
+                        <span className={`flex h-16 w-28 shrink-0 items-center justify-center ${o.tile}`}>
+                          {o.logo}
+                        </span>
+                        <span className="pr-4 text-right text-xs font-semibold text-cream/80 group-hover:text-gold">
+                          {o.label.split(" on ")[0]}
+                          <ArrowUpRight className="ml-1 inline size-3.5" aria-hidden="true" />
+                        </span>
+                        <span className="sr-only">{o.label} (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <ButtonLink href={LINKS.zomato}>Order on Zomato</ButtonLink>
-              <ButtonLink href={LINKS.swiggy} variant="outline-light">
-                Order on Swiggy
-              </ButtonLink>
-            </div>
-          </aside>
+            </aside>
+          </div>
         </div>
       </div>
     </>
