@@ -112,12 +112,23 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-cream/10 py-8 text-xs text-cream/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © <CopyrightYear /> {SITE.name}. All rights reserved.
-          </p>
-          <p className="tracking-[0.2em] uppercase">{SITE.tagline}</p>
-        </div>
+      <div className="flex flex-col gap-3 border-t border-cream/10 py-8 text-xs text-cream/45 sm:flex-row sm:items-center sm:justify-between">
+  <p>
+    © <CopyrightYear /> {SITE.name}. All rights reserved.
+  </p>
+  <p className="tracking-[0.2em] uppercase">{SITE.tagline}</p>
+  <p>
+    Made with ❤️ by{" "}
+    <a
+      href="https://www.alfasolution.net/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-semibold text-gold underline-offset-4 transition-colors hover:text-gold-300 hover:underline"
+    >
+      Alfa Solution
+    </a>
+  </p>
+</div>
       </div>
     </footer>
   );
