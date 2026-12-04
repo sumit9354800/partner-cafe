@@ -43,7 +43,7 @@ export function Navbar() {
               scrolled ? "size-11" : "size-14",
             )}
           />
-          <span className="hidden flex-col leading-none sm:flex">
+          <span className="flex flex-col leading-none">
             <span className="font-display text-xl text-cream">Partner&apos;s Cafe</span>
             <span className="mt-1 text-[0.62rem] font-semibold tracking-[0.3em] text-gold uppercase">West Delhi</span>
           </span>
