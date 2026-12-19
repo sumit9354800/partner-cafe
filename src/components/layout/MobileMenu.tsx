@@ -141,11 +141,11 @@ export function MobileMenu({ pathname }: { pathname: string }) {
                   className="relative mt-10 space-y-6"
                 >
                   <Link
-                    href="/#order-online"
+                    href="/menu"
                     onClick={() => setOpen(false)}
                     className="flex w-full items-center justify-center rounded-full bg-gold py-4 font-semibold text-charcoal"
                   >
-                    Order Online
+                    Order Now
                   </Link>
                   <div className="flex gap-3">
                     <a

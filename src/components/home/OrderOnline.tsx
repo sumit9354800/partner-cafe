@@ -60,7 +60,7 @@ export function OrderOnline() {
         <SectionHeading
           align="center"
           tone="light"
-          eyebrow="Order online"
+          eyebrow="Prefer an app?"
           title={
             <span id="order-title">
               Your Favourite Food Is <br className="hidden sm:block" />

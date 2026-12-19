@@ -17,7 +17,9 @@ function RotatingBadge() {
           <path id="badge-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
         </defs>
         <text fontSize="7" letterSpacing="1" fill="currentColor" fontWeight={600}>
-          <textPath href="#badge-circle" textLength="286" lengthAdjust="spacing">{text}</textPath>
+          <textPath href="#badge-circle" textLength="286" lengthAdjust="spacing">
+            {text}
+          </textPath>
         </text>
       </svg>
       <Image src={IMAGES.logo.src} alt="" sizes="64px" className="size-14 rounded-full sm:size-16" />
@@ -35,7 +37,7 @@ export function Hero() {
         className="pointer-events-none absolute top-1/3 right-[8%] size-72 rounded-full bg-gold/10 blur-[120px]"
       />
 
-      <div className="container-x relative grid min-h-[100svh] items-center gap-14 pt-32 pb-20 lg:grid-cols-12 lg:gap-8 lg:pt-28">
+      <div className="container-x relative grid min-h-[100svh] items-center gap-14 pt-32 pb-32 lg:grid-cols-12 lg:gap-8 lg:pt-28">
         <div className="lg:col-span-6 xl:col-span-6">
           <p className="eyebrow rise text-gold" style={delay(0.15)}>
             Tilak Nagar · Janakpuri · New Delhi
@@ -65,15 +67,15 @@ export function Hero() {
                 />
               }
             >
-              Explore Our Menu
+              Order Now
             </ButtonLink>
             <ButtonLink
-              href="/#order-online"
+              href="/orders"
               variant="outline-light"
               size="lg"
               icon={<ShoppingBag className="size-4" aria-hidden="true" />}
             >
-              Order Online
+              Track Order
             </ButtonLink>
           </div>
           <div

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
@@ -9,6 +10,10 @@ import { MotionProvider } from "@/components/shared/MotionProvider";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { ScrollToTop } from "@/components/shared/ScrollToTop";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { ToastProvider } from "@/components/shop/Toaster";
+import { ProductSheetProvider } from "@/components/shop/ProductSheet";
+import { CartBar } from "@/components/shop/CartBar";
+import { BottomNav } from "@/components/shop/BottomNav";
 import { BASE_URL, SITE } from "@/lib/constants";
 import { restaurantSchema } from "@/lib/seo";
 
@@ -82,7 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: loaderScript }} />
       </head>
-      <body className="flex min-h-dvh flex-col">
+      <body className="flex min-h-dvh flex-col pb-16 lg:pb-0">
         <SiteLoader />
         <a
           href="#main"
@@ -91,14 +96,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <MotionProvider>
-          <Navbar />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <PhotoRibbon />
-          <Footer />
-          <WhatsAppButton />
-          <ScrollToTop />
+          <ToastProvider>
+            <ProductSheetProvider>
+              <Suspense fallback={null}>
+                <Navbar />
+              </Suspense>
+              <main id="main" className="flex-1">
+                {children}
+              </main>
+              <PhotoRibbon />
+              <Footer />
+              <ScrollToTop />
+              <Suspense fallback={null}>
+                <CartBar />
+                <WhatsAppButton />
+                <BottomNav />
+              </Suspense>
+            </ProductSheetProvider>
+          </ToastProvider>
         </MotionProvider>
         <JsonLd data={restaurantSchema()} />
       </body>

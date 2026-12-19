@@ -3,7 +3,11 @@ import { BASE_URL } from "@/lib/constants";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/" },
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/cart", "/checkout", "/account", "/orders", "/login", "/register"],
+    },
     sitemap: `${BASE_URL}/sitemap.xml`,
     host: BASE_URL,
   };

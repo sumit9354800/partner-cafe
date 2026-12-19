@@ -4,16 +4,23 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShoppingBag } from "lucide-react";
+import { ShoppingBag, UserRound } from "lucide-react";
+import { useAuth, useCart } from "@/hooks/useShop";
 import { NAV_ITEMS } from "@/data/navigation";
 import { IMAGES } from "@/data/images";
 import { cn, isActivePath } from "@/lib/utils";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 
+const HERO_PAGES = ["/", "/about", "/menu", "/gallery", "/contact"];
+
 /** Sticky site header. Becomes a solid, compact bar once the page is scrolled. */
 export function Navbar() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolledState, setScrolled] = useState(false);
+  const { count } = useCart();
+  const { user } = useAuth();
+  // Pages without a dark hero banner get a solid header from the start.
+  const scrolled = scrolledState || !HERO_PAGES.includes(pathname);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -76,13 +83,34 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <Link
-            href="/#order-online"
+            href={user ? "/account" : "/login"}
+            aria-label={user ? `Your account, ${user.name}` : "Log in"}
+            className="hidden size-11 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:border-gold hover:text-gold lg:flex"
+          >
+            <UserRound className="size-5" aria-hidden="true" />
+          </Link>
+          <Link
+            href="/cart"
+            aria-label={`Cart, ${count} items`}
+            className="relative flex size-11 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:border-gold hover:text-gold"
+          >
+            <ShoppingBag className="size-5" aria-hidden="true" />
+            {count > 0 && (
+              <span
+                key={count}
+                className="animate-pop absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[0.65rem] font-bold text-charcoal"
+              >
+                {count}
+              </span>
+            )}
+          </Link>
+          <Link
+            href="/menu"
             className="hidden items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-charcoal transition-all duration-500 ease-premium hover:bg-gold-300 hover:shadow-[0_10px_30px_-10px_rgba(217,164,65,0.8)] sm:inline-flex"
           >
-            <ShoppingBag className="size-4" aria-hidden="true" />
-            Order Online
+            Order Now
           </Link>
           <MobileMenu pathname={pathname} />
         </div>

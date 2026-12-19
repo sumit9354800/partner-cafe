@@ -15,17 +15,23 @@ type PageHeroProps = {
   aside?: ReactNode;
   /** Full-bleed banner photo behind the heading. */
   image?: SiteImage;
+  /** Shorter banner, for pages where content should start sooner. */
+  compact?: boolean;
 };
 
 const delay = (s: number) => ({ ["--delay" as string]: `${s}s` });
 
 /** Header banner used at the top of inner pages. */
-export function PageHero({ eyebrow, title, description, crumb, children, aside, image }: PageHeroProps) {
+export function PageHero({ eyebrow, title, description, crumb, children, aside, image, compact }: PageHeroProps) {
   return (
     <section
       className={cn(
         "grain relative isolate overflow-hidden bg-charcoal text-cream",
-        image ? "flex min-h-[78svh] items-end pt-40 pb-20 sm:min-h-[82svh] sm:pb-24" : "pt-36 pb-20 sm:pt-44 sm:pb-28",
+        image
+          ? compact
+            ? "flex min-h-[46svh] items-end pt-32 pb-12 sm:min-h-[52svh] sm:pb-14"
+            : "flex min-h-[78svh] items-end pt-40 pb-20 sm:min-h-[82svh] sm:pb-24"
+          : "pt-36 pb-20 sm:pt-44 sm:pb-28",
       )}
     >
       {image && (
@@ -82,7 +88,7 @@ export function PageHero({ eyebrow, title, description, crumb, children, aside, 
         {aside}
       </div>
 
-      {image && (
+      {image && !compact && (
         <span
           aria-hidden="true"
           className="rise absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[0.6rem] font-semibold tracking-[0.3em] text-cream/50 uppercase sm:flex"
