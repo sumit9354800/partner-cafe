@@ -20,12 +20,12 @@ export function AppPage({
   wide?: boolean;
 }) {
   return (
-    <div className="min-h-[70svh] bg-cream pt-24 pb-20 sm:pt-28">
+    <div className="min-h-[70svh] bg-night pt-24 pb-20 sm:pt-28">
       <div className={cn("container-x", !wide && "max-w-6xl")}>
         {back && (
           <Link
             href={back.href}
-            className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-charcoal/55 transition-colors hover:text-charcoal"
+            className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-muted transition-colors hover:text-white"
           >
             <ChevronLeft className="size-4" aria-hidden="true" /> {back.label}
           </Link>
@@ -33,7 +33,7 @@ export function AppPage({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="display text-4xl leading-tight sm:text-5xl">{title}</h1>
-            {subtitle && <p className="mt-2 text-charcoal/60">{subtitle}</p>}
+            {subtitle && <p className="mt-2 text-muted">{subtitle}</p>}
           </div>
           {actions}
         </div>

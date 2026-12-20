@@ -32,7 +32,7 @@ export function ScrollToTop() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.35 }}
-          className="fixed right-8 bottom-28 z-40 hidden size-11 lg:flex items-center justify-center rounded-full border border-gold/40 bg-charcoal/90 text-gold shadow-lg backdrop-blur-sm transition-colors hover:bg-gold hover:text-charcoal"
+          className="fixed right-8 bottom-28 z-40 hidden size-11 lg:flex items-center justify-center rounded-full border border-coral/40 bg-night/90 text-coral shadow-lg backdrop-blur-sm transition-colors hover:bg-coral hover:text-white"
         >
           <ArrowUp className="size-4" aria-hidden="true" />
         </m.button>

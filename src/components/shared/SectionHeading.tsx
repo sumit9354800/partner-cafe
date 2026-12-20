@@ -26,16 +26,14 @@ export function SectionHeading({
   return (
     <Reveal className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && (
-        <p
-          className={cn("eyebrow mb-5", onDark ? "text-gold" : "text-gold-700", align === "center" && "justify-center")}
-        >
+        <p className={cn("eyebrow mb-5", onDark ? "text-coral" : "text-coral", align === "center" && "justify-center")}>
           {eyebrow}
         </p>
       )}
       <Tag
         className={cn(
           "display text-[2.4rem] leading-[1.05] sm:text-5xl lg:text-[3.6rem]",
-          onDark ? "text-cream" : "text-charcoal",
+          onDark ? "text-white" : "text-white",
         )}
       >
         {title}
@@ -44,7 +42,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mt-6 text-base leading-relaxed sm:text-lg",
-            onDark ? "text-cream/70" : "text-charcoal/70",
+            onDark ? "text-muted" : "text-muted",
             align === "center" && "mx-auto max-w-2xl",
           )}
         >

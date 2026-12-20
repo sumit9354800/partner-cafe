@@ -68,9 +68,9 @@ export function ContactForm() {
     <form onSubmit={onSubmit} noValidate aria-describedby={`${formId}-note`} className="space-y-6">
       <p
         id={`${formId}-note`}
-        className="flex gap-3 rounded-2xl border border-gold/40 bg-gold/10 p-4 text-sm leading-relaxed text-charcoal/80"
+        className="flex gap-3 rounded-2xl border border-coral/40 bg-coral/10 p-4 text-sm leading-relaxed text-white/90"
       >
-        <Info className="mt-0.5 size-4 shrink-0 text-gold-700" aria-hidden="true" />
+        <Info className="mt-0.5 size-4 shrink-0 text-coral" aria-hidden="true" />
         <span>
           <strong className="font-semibold">Frontend demo form:</strong> this website doesn&apos;t store or email
           messages. When you press send, your message opens in WhatsApp, ready to send to the cafe.
@@ -95,10 +95,10 @@ export function ContactForm() {
             "aria-invalid": error ? true : undefined,
             "aria-describedby": error ? `${id}-error` : undefined,
             className: cn(
-              "peer w-full rounded-2xl border bg-white/70 px-5 pt-7 pb-3 text-charcoal outline-none transition-all duration-300 placeholder:text-transparent focus:bg-white focus:ring-4",
+              "peer w-full rounded-2xl border bg-surface px-5 pt-7 pb-3 text-white outline-none transition-all duration-300 placeholder:text-transparent focus:bg-surface focus:ring-4",
               error
-                ? "border-rose focus:border-rose focus:ring-rose/15"
-                : "border-charcoal/15 focus:border-gold focus:ring-gold/20",
+                ? "border-coral focus:border-coral focus:ring-coral/15"
+                : "border-line focus:border-coral focus:ring-coral/20",
             ),
             placeholder: f.label,
           };
@@ -130,16 +130,16 @@ export function ContactForm() {
               )}
               <label
                 htmlFor={id}
-                className="pointer-events-none absolute top-2.5 left-5 text-xs font-semibold tracking-wide text-charcoal/55 transition-all"
+                className="pointer-events-none absolute top-2.5 left-5 text-xs font-semibold tracking-wide text-muted transition-all"
               >
                 {f.label}
-                <span className="text-rose" aria-hidden="true">
+                <span className="text-coral" aria-hidden="true">
                   {" "}
                   *
                 </span>
               </label>
               {error && (
-                <p id={`${id}-error`} className="mt-2 pl-2 text-sm text-rose" role="alert">
+                <p id={`${id}-error`} className="mt-2 pl-2 text-sm text-coral" role="alert">
                   {error}
                 </p>
               )}
@@ -151,17 +151,17 @@ export function ContactForm() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-charcoal px-8 py-4 font-semibold text-cream transition-all duration-500 ease-premium hover:bg-gold hover:text-charcoal active:scale-[0.98]"
+          className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-coral px-8 py-4 font-semibold text-white transition-all duration-500 ease-premium hover:bg-coral-600 active:scale-[0.98]"
         >
           Send via WhatsApp
           <Send className="size-4 transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true" />
         </button>
-        <p className="text-xs text-charcoal/50">All fields are required.</p>
+        <p className="text-xs text-muted">All fields are required.</p>
       </div>
 
       <div aria-live="polite">
         {status === "ready" && (
-          <p className="flex gap-3 rounded-2xl bg-veg/10 p-4 text-sm leading-relaxed text-charcoal/80">
+          <p className="flex gap-3 rounded-2xl bg-veg/10 p-4 text-sm leading-relaxed text-white/90">
             <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-veg" aria-hidden="true" />
             <span>
               Your message is ready in WhatsApp — just tap send there to deliver it. If WhatsApp didn&apos;t open,{" "}

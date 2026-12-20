@@ -43,11 +43,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 transition={{ duration: 0.3 }}
                 className={cn(
                   "flex items-center gap-2.5 rounded-full px-5 py-3 text-sm font-semibold shadow-xl",
-                  t.tone === "success" ? "bg-charcoal text-cream" : "bg-rose text-white",
+                  t.tone === "success" ? "bg-elevated text-white" : "bg-coral text-white",
                 )}
               >
                 {t.tone === "success" ? (
-                  <CheckCircle2 className="size-4 text-gold" aria-hidden="true" />
+                  <CheckCircle2 className="size-4 text-coral" aria-hidden="true" />
                 ) : (
                   <AlertCircle className="size-4" aria-hidden="true" />
                 )}

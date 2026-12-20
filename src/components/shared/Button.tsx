@@ -3,23 +3,24 @@ import type { ComponentProps, ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type Variant = "gold" | "outline-light" | "outline-dark" | "dark" | "ghost-light";
+type Variant = "coral" | "outline-light" | "outline-dark" | "dark" | "ghost-light";
 type Size = "md" | "lg";
 
 const base =
-  "group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full font-semibold tracking-wide transition-all duration-500 ease-premium focus-visible:outline-gold active:scale-[0.98]";
+  "group relative inline-flex items-center justify-center gap-2.5 rounded-xl font-display font-bold transition-all duration-300 focus-visible:outline-coral active:scale-[0.98]";
 
+/** coral = primary action (Order, Add to cart). Everything else stays neutral. */
 const variants: Record<Variant, string> = {
-  gold: "bg-gold text-charcoal shadow-[0_10px_30px_-12px_rgba(217,164,65,0.7)] hover:bg-gold-300 hover:shadow-[0_16px_40px_-14px_rgba(217,164,65,0.9)]",
-  dark: "bg-charcoal text-cream hover:bg-charcoal-700",
-  "outline-light": "border border-cream/30 text-cream hover:border-gold hover:text-gold",
-  "outline-dark": "border border-charcoal/25 text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-cream",
-  "ghost-light": "text-cream/85 hover:text-gold",
+  coral: "bg-coral text-white hover:bg-coral-600",
+  dark: "border border-line bg-elevated text-white hover:border-coral",
+  "outline-light": "border border-white/25 text-white hover:border-coral hover:text-coral-300",
+  "outline-dark": "border border-white/25 text-white hover:border-coral hover:text-coral-300",
+  "ghost-light": "text-white/90 hover:text-coral-300",
 };
 
 const sizes: Record<Size, string> = {
-  md: "px-6 py-3 text-sm",
-  lg: "px-8 py-4 text-[0.95rem]",
+  md: "px-5 py-3 text-[0.95rem]",
+  lg: "px-7 py-4 text-base",
 };
 
 type ButtonLinkProps = {
@@ -37,7 +38,7 @@ type ButtonLinkProps = {
 export function ButtonLink({
   href,
   children,
-  variant = "gold",
+  variant = "coral",
   size = "md",
   className,
   icon,

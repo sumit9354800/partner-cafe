@@ -99,7 +99,8 @@ export function usePrefs() {
   const prefs = useStore(prefsStore);
   const setFulfilment = useCallback((fulfilment: FulfilmentMode) => prefsStore.set((p) => ({ ...p, fulfilment })), []);
   const setOutlet = useCallback((outletId: string) => prefsStore.set((p) => ({ ...p, outletId })), []);
-  return { ...prefs, setFulfilment, setOutlet };
+  const markChosen = useCallback(() => prefsStore.set((p) => ({ ...p, chosen: true })), []);
+  return { ...prefs, setFulfilment, setOutlet, markChosen };
 }
 
 /* ---------------------------------- Orders ---------------------------------- */

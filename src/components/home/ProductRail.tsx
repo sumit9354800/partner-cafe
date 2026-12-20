@@ -19,14 +19,11 @@ export function ProductRail({
     .filter((p) => p.orderable && (!filter || filter(p.name)))
     .slice(0, limit);
   return (
-    <section aria-label={typeof title === "string" ? title : undefined} className="bg-cream pt-16">
+    <section aria-label={typeof title === "string" ? title : undefined} className="bg-night pt-16">
       <div className="container-x">
         <div className="flex items-end justify-between gap-6">
           <h2 className="display text-3xl sm:text-4xl">{title}</h2>
-          <Link
-            href={`/menu#cat-${categoryId}`}
-            className="shrink-0 text-sm font-semibold text-charcoal/60 hover:text-charcoal"
-          >
+          <Link href={`/menu#cat-${categoryId}`} className="shrink-0 text-sm font-semibold text-muted hover:text-white">
             See all →
           </Link>
         </div>

@@ -25,7 +25,7 @@ export function HeroSlideshow({ slides, className }: { slides: SiteImage[]; clas
 
   return (
     <div
-      className={cn("group relative overflow-hidden bg-charcoal-800", className)}
+      className={cn("group relative overflow-hidden bg-elevated", className)}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -70,7 +70,7 @@ export function HeroSlideshow({ slides, className }: { slides: SiteImage[]; clas
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-charcoal/80 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 to-transparent bg-night/60"
       />
 
       <div className="absolute right-5 bottom-5 left-[46%] flex flex-col items-end gap-2 text-right sm:right-7 sm:bottom-7">
@@ -81,7 +81,7 @@ export function HeroSlideshow({ slides, className }: { slides: SiteImage[]; clas
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.4 }}
-            className="font-display text-xl text-cream italic sm:text-2xl"
+            className="font-display text-xl text-white sm:text-2xl"
             aria-live="polite"
           >
             {current.caption}
@@ -100,7 +100,7 @@ export function HeroSlideshow({ slides, className }: { slides: SiteImage[]; clas
               <span
                 className={cn(
                   "block h-1.5 rounded-full transition-all duration-500",
-                  i === index ? "w-7 bg-gold" : "w-1.5 bg-cream/50 hover:bg-cream",
+                  i === index ? "w-7 bg-coral" : "w-1.5 bg-night/50 hover:bg-night",
                 )}
               />
             </button>

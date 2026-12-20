@@ -29,7 +29,7 @@ export function CartBar() {
           >
             <Link
               href="/cart"
-              className="flex items-center justify-between rounded-2xl bg-veg px-5 py-3.5 text-white shadow-[0_20px_40px_-15px_rgba(46,139,87,0.8)]"
+              className="flex items-center justify-between rounded-xl bg-coral px-5 py-3.5 font-display text-white"
             >
               <span className="flex items-center gap-3">
                 <ShoppingBag className="size-5" aria-hidden="true" />

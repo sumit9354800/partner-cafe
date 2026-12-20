@@ -14,23 +14,28 @@ import { ToastProvider } from "@/components/shop/Toaster";
 import { ProductSheetProvider } from "@/components/shop/ProductSheet";
 import { CartBar } from "@/components/shop/CartBar";
 import { BottomNav } from "@/components/shop/BottomNav";
+import { ServiceModal } from "@/components/shop/ServiceModal";
 import { BASE_URL, SITE } from "@/lib/constants";
 import { restaurantSchema } from "@/lib/seo";
 
-const fraunces = localFont({
-  src: [
-    { path: "../fonts/fraunces-latin-opsz-normal.woff2", style: "normal" },
-    { path: "../fonts/fraunces-latin-opsz-italic.woff2", style: "italic" },
-  ],
-  variable: "--font-fraunces",
+const montserrat = localFont({
+  src: "../fonts/montserrat-latin-wght-normal.woff2",
+  variable: "--font-montserrat",
   weight: "100 900",
   display: "swap",
 });
 
-const manrope = localFont({
-  src: "../fonts/manrope-latin-wght-normal.woff2",
-  variable: "--font-manrope",
-  weight: "200 800",
+const inter = localFont({
+  src: "../fonts/inter-latin-wght-normal.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
+  display: "swap",
+});
+
+const bebas = localFont({
+  src: "../fonts/bebas-neue-latin-400-normal.woff2",
+  variable: "--font-bebas",
+  weight: "400",
   display: "swap",
 });
 
@@ -73,7 +78,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#211E1D",
+  themeColor: "#1C1A1B",
   width: "device-width",
   initialScale: 1,
 };
@@ -83,7 +88,11 @@ const loaderScript = `try{if(sessionStorage.getItem('pc-loader')){document.docum
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${fraunces.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html
+      lang="en-IN"
+      className={`${montserrat.variable} ${inter.variable} ${bebas.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: loaderScript }} />
       </head>
@@ -91,7 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteLoader />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-gold focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-charcoal"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-coral focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to content
         </a>
@@ -110,6 +119,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Suspense fallback={null}>
                 <CartBar />
                 <WhatsAppButton />
+                <ServiceModal />
                 <BottomNav />
               </Suspense>
             </ProductSheetProvider>

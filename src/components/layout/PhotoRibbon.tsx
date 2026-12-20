@@ -9,16 +9,16 @@ export function PhotoRibbon() {
   const photos = GALLERY.filter((g) => g.src !== IMAGES.menuCard.src);
   const row = [...photos, ...photos];
   return (
-    <section aria-label="Photos from Partner's Cafe" className="relative overflow-hidden bg-charcoal pt-16">
-      <div className="container-x mb-8 flex items-center justify-between gap-4 text-cream">
+    <section aria-label="Photos from Partner's Cafe" className="relative overflow-hidden bg-surface pt-16">
+      <div className="container-x mb-8 flex items-center justify-between gap-4 text-white">
         <p className="font-display text-2xl sm:text-3xl">
-          Seen at <em className="text-gold">Partner&apos;s</em>
+          Seen at <em className="text-cream">Partner&apos;s</em>
         </p>
         <a
           href={LINKS.instagram}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-cream/70 transition-colors hover:text-gold"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-coral"
         >
           <InstagramIcon className="size-4" /> {LINKS.instagramHandle}
           <span className="sr-only"> (opens in a new tab)</span>

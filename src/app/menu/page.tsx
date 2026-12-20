@@ -27,7 +27,7 @@ const ORDER = [
   {
     href: LINKS.swiggy,
     label: "Swiggy",
-    tile: "bg-white",
+    tile: "bg-surface",
     logo: (
       <Image
         src={BRAND_LOGOS.swiggy.src}
@@ -56,16 +56,16 @@ export default function MenuPage() {
         image={IMAGES.food2}
         title={
           <>
-            Hungry? <em className="text-gold">Let&apos;s fix that.</em>
+            Hungry? <em className="text-cream">Let&apos;s fix that.</em>
           </>
         }
         description="Pick your favourites, choose delivery or pickup, and pay cash when your food arrives."
       >
-        <div className="flex flex-wrap items-center gap-3 text-sm text-cream/75">
-          <span className="inline-flex items-center gap-2 rounded-full bg-cream px-3 py-1.5 text-charcoal">
+        <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
+          <span className="inline-flex items-center gap-2 rounded-full bg-night px-3 py-1.5 text-white">
             <DietMark diet="veg" /> Veg
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full bg-cream px-3 py-1.5 text-charcoal">
+          <span className="inline-flex items-center gap-2 rounded-full bg-night px-3 py-1.5 text-white">
             <DietMark diet="non-veg" /> Non-veg
           </span>
           <span>Cash on Delivery · Pay at Outlet</span>
@@ -74,7 +74,7 @@ export default function MenuPage() {
 
       {/* Order type on phones/tablets (desktop shows it beside the cart) */}
       <div className="container-x pt-6 lg:hidden">
-        <div className="rounded-[1.5rem] border border-charcoal/10 bg-white p-4">
+        <div className="rounded-[1.5rem] border border-line bg-surface p-4">
           <FulfilmentSwitch />
         </div>
       </div>
@@ -82,7 +82,7 @@ export default function MenuPage() {
       <ShopMenu />
 
       <section className="container-x pb-20" aria-label="More ways to order">
-        <div className="grid overflow-hidden rounded-[2.5rem] bg-charcoal text-cream lg:grid-cols-12">
+        <div className="grid overflow-hidden rounded-[2.5rem] bg-elevated text-white lg:grid-cols-12">
           <a
             href="/images/menu-card.webp"
             target="_blank"
@@ -97,17 +97,17 @@ export default function MenuPage() {
               placeholder="blur"
               className="object-cover transition-transform duration-[1.2s] ease-premium group-hover:scale-105"
             />
-            <span className="absolute inset-x-4 bottom-4 inline-flex items-center justify-center gap-1.5 rounded-full bg-charcoal/85 px-4 py-2.5 text-sm font-semibold text-gold backdrop-blur-sm">
+            <span className="absolute inset-x-4 bottom-4 inline-flex items-center justify-center gap-1.5 rounded-full bg-night/85 px-4 py-2.5 text-sm font-semibold text-coral backdrop-blur-sm">
               View our printed menu card <ArrowUpRight className="size-4" aria-hidden="true" />
               <span className="sr-only"> (opens in a new tab)</span>
             </span>
           </a>
           <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-8">
-            <p className="eyebrow text-gold">Also on</p>
+            <p className="eyebrow text-coral">Also on</p>
             <p className="display mt-4 text-4xl sm:text-5xl">
-              Prefer an app? <em className="text-gold">We&apos;re there too.</em>
+              Prefer an app? <em className="text-cream">We&apos;re there too.</em>
             </p>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-cream/60">{MENU_LAST_UPDATED_NOTE}</p>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">{MENU_LAST_UPDATED_NOTE}</p>
             <ul className="mt-8 grid grid-cols-3 gap-3">
               {ORDER.map((o) => (
                 <li key={o.href}>
@@ -115,7 +115,7 @@ export default function MenuPage() {
                     href={o.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex h-16 items-center justify-center rounded-2xl ${o.tile} ring-1 ring-cream/10 transition-transform duration-500 ease-premium hover:-translate-y-1`}
+                    className={`flex h-16 items-center justify-center rounded-2xl ${o.tile} ring-1 ring-line transition-transform duration-500 ease-premium hover:-translate-y-1`}
                   >
                     {o.logo}
                     <span className="sr-only">Order on {o.label} (opens in a new tab)</span>

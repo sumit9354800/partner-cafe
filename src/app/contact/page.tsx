@@ -62,7 +62,7 @@ const ORDER = [
   {
     href: LINKS.swiggy,
     label: "Swiggy",
-    tile: "bg-white",
+    tile: "bg-surface",
     logo: (
       <Image
         src={BRAND_LOGOS.swiggy.src}
@@ -90,13 +90,13 @@ export default function ContactPage() {
         image={IMAGES.storefront}
         title={
           <>
-            Let&apos;s <em className="text-gold">talk food</em>
+            Let&apos;s <em className="text-cream">talk food</em>
           </>
         }
         description="Questions, group plans or a craving that can't wait — call, WhatsApp, or drop by either of our outlets."
       />
 
-      <section className="bg-cream py-20 sm:py-28" aria-label="Contact options">
+      <section className="bg-night py-20 sm:py-28" aria-label="Contact options">
         <div className="container-x">
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {QUICK_ACTIONS.map((a, i) => (
@@ -104,15 +104,13 @@ export default function ContactPage() {
                 <a
                   href={a.href}
                   {...(a.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group flex h-full items-center gap-4 rounded-[1.5rem] border border-charcoal/10 bg-white/60 p-5 transition-all duration-500 ease-premium hover:-translate-y-1 hover:border-gold hover:bg-white hover:shadow-[0_20px_40px_-28px_rgba(33,30,29,0.6)]"
+                  className="group flex h-full items-center gap-4 rounded-[1.5rem] border border-line bg-surface p-5 transition-all duration-500 ease-premium hover:-translate-y-1 hover:border-coral hover:bg-surface"
                 >
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-charcoal text-gold transition-colors duration-500 group-hover:bg-gold group-hover:text-charcoal">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-elevated text-coral transition-colors duration-500 group-hover:bg-coral group-hover:text-white">
                     {a.icon}
                   </span>
                   <span>
-                    <span className="block text-xs font-semibold tracking-[0.2em] text-charcoal/50 uppercase">
-                      {a.label}
-                    </span>
+                    <span className="block text-xs font-semibold tracking-[0.2em] text-muted uppercase">{a.label}</span>
                     <span className="mt-0.5 block font-semibold">{a.value}</span>
                   </span>
                   {a.external && <span className="sr-only"> (opens in a new tab)</span>}
@@ -124,9 +122,9 @@ export default function ContactPage() {
           {/* Outlets */}
           <div id="outlets" className="mt-20">
             <Reveal>
-              <p className="eyebrow text-gold-700">Our outlets</p>
+              <p className="eyebrow text-coral">Our outlets</p>
               <h2 className="display mt-4 text-4xl sm:text-5xl">
-                Two tables, <em className="text-rose">one family</em>
+                Two tables, <em className="text-cream">one family</em>
               </h2>
             </Reveal>
             <ul className="mt-10 grid gap-5 md:grid-cols-2">
@@ -134,8 +132,8 @@ export default function ContactPage() {
                 const photo = OUTLET_IMAGES[loc.id];
                 return (
                   <Reveal as="li" key={loc.id} delay={i * 0.1}>
-                    <article className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-charcoal/10 bg-white">
-                      <div className="relative h-56 overflow-hidden bg-charcoal">
+                    <article className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-line bg-surface">
+                      <div className="relative h-56 overflow-hidden bg-elevated">
                         {photo ? (
                           <Image
                             src={photo.src}
@@ -147,25 +145,23 @@ export default function ContactPage() {
                           />
                         ) : (
                           <>
-                            <BrandArcs className="absolute -top-10 -right-10 size-80 text-gold/25 transition-transform duration-700 group-hover:rotate-6" />
+                            <BrandArcs className="absolute -top-10 -right-10 size-80 text-white/10 transition-transform duration-700 group-hover:rotate-6" />
                             <Image
                               src={IMAGES.logo.src}
                               alt=""
                               sizes="120px"
-                              className="absolute top-1/2 left-10 size-28 -translate-y-1/2 rounded-2xl ring-1 ring-cream/10"
+                              className="absolute top-1/2 left-10 size-28 -translate-y-1/2 rounded-2xl ring-1 ring-line"
                             />
                           </>
                         )}
-                        <span className="absolute top-4 left-4 rounded-full bg-gold px-4 py-1.5 text-xs font-bold tracking-wide text-charcoal">
+                        <span className="absolute top-4 left-4 rounded-full bg-coral px-4 py-1.5 text-xs font-bold tracking-wide text-white">
                           Outlet {String(i + 1).padStart(2, "0")}
                         </span>
                       </div>
                       <div className="flex flex-1 flex-col p-7">
                         <h3 className="display text-3xl">{loc.name}</h3>
-                        <p className="mt-1 text-xs font-semibold tracking-[0.2em] text-gold-700 uppercase">
-                          {loc.area}
-                        </p>
-                        <address className="mt-4 flex-1 leading-relaxed text-charcoal/70 not-italic">
+                        <p className="mt-1 text-xs font-semibold tracking-[0.2em] text-coral uppercase">{loc.area}</p>
+                        <address className="mt-4 flex-1 leading-relaxed text-muted not-italic">
                           {loc.lines.map((line) => (
                             <span key={line} className="block">
                               {line}
@@ -177,14 +173,14 @@ export default function ContactPage() {
                             href={loc.directions}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-gold hover:text-charcoal"
+                            className="inline-flex items-center gap-2 rounded-full bg-coral px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-600"
                           >
                             <Navigation className="size-4" aria-hidden="true" /> Directions
                             <span className="sr-only"> to {loc.name} outlet (opens in a new tab)</span>
                           </a>
                           <a
                             href={LINKS.tel}
-                            className="inline-flex items-center gap-2 rounded-full border border-charcoal/15 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-charcoal"
+                            className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold transition-colors hover:border-coral"
                           >
                             <Phone className="size-4" aria-hidden="true" /> Call
                           </a>
@@ -199,9 +195,9 @@ export default function ContactPage() {
 
           {/* Form + order */}
           <div className="mt-20 grid gap-8 lg:grid-cols-12">
-            <Reveal className="rounded-[2rem] border border-charcoal/10 bg-cream-200 p-6 sm:p-10 lg:col-span-7">
+            <Reveal className="rounded-[2rem] border border-line bg-surface p-6 sm:p-10 lg:col-span-7">
               <h2 className="display text-4xl">Send us a message</h2>
-              <p className="mt-3 mb-8 text-charcoal/60">We&apos;d love to hear from you.</p>
+              <p className="mt-3 mb-8 text-muted">We&apos;d love to hear from you.</p>
               <ContactForm />
             </Reveal>
             <div className="flex flex-col gap-6 lg:col-span-5">
@@ -214,12 +210,9 @@ export default function ContactPage() {
                   placeholder="blur"
                   className="object-cover"
                 />
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent"
-                  aria-hidden="true"
-                />
-                <p className="absolute inset-x-6 bottom-6 font-display text-3xl text-cream">
-                  Can&apos;t make it in? <em className="text-gold">We deliver.</em>
+                <div className="absolute inset-0 to-transparent bg-night/60" aria-hidden="true" />
+                <p className="absolute inset-x-6 bottom-6 font-display text-3xl text-white">
+                  Can&apos;t make it in? <em className="text-cream">We deliver.</em>
                 </p>
               </Reveal>
               <Reveal delay={0.15}>
@@ -230,7 +223,7 @@ export default function ContactPage() {
                         href={o.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`flex h-20 items-center justify-center rounded-2xl ${o.tile} ring-1 ring-charcoal/10 transition-transform duration-500 ease-premium hover:-translate-y-1`}
+                        className={`flex h-20 items-center justify-center rounded-2xl ${o.tile} ring-1 ring-line transition-transform duration-500 ease-premium hover:-translate-y-1`}
                       >
                         {o.logo}
                         <span className="sr-only">Order on {o.label} (opens in a new tab)</span>
@@ -244,7 +237,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-cream pb-24 sm:pb-32" aria-labelledby="contact-map-title">
+      <section className="bg-night pb-24 sm:pb-32" aria-labelledby="contact-map-title">
         <div className="container-x">
           <Reveal>
             <OutletExplorer headingId="contact-map-title" />

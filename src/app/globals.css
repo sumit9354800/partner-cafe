@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --color-charcoal: #211e1d;
-  --color-charcoal-800: #2b2725;
-  --color-charcoal-700: #3a3532;
-  --color-cream: #f8f4ec;
-  --color-cream-200: #efe8da;
-  --color-cream-300: #e3d9c6;
-  --color-gold: #d9a441;
-  --color-gold-300: #e8c47c;
-  --color-gold-700: #a87a26;
-  --color-rose: #c83d58;
-  --color-veg: #2e8b57;
-  --color-nonveg: #b3261e;
+  /* Brand palette (taken from the logo) */
+  --color-night: #1c1a1b; /* page background (charcoal black) */
+  --color-surface: #262324; /* cards & sections (soft black) */
+  --color-elevated: #322e30; /* hover / raised surfaces */
+  --color-line: #3d383a; /* borders & dividers */
+  --color-muted: #b5afb1; /* secondary text */
+  --color-coral: #ec4560; /* brand accent: CTAs, active states, badges only */
+  --color-coral-600: #d6334e;
+  --color-coral-300: #f3788b;
+  --color-cream: #f6ede3; /* optional light highlight */
+  --color-veg: #22a45d;
+  --color-nonveg: #e5484d;
 
-  --font-display: var(--font-fraunces), "Georgia", serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-impact: var(--font-bebas), var(--font-montserrat), sans-serif;
 
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -48,15 +49,23 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-cream font-sans text-charcoal antialiased;
+    @apply bg-night font-sans text-[1rem] leading-relaxed text-white antialiased;
     text-rendering: optimizeLegibility;
   }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
   ::selection {
-    background: var(--color-gold);
-    color: var(--color-charcoal);
+    background: var(--color-coral);
+    color: #fff;
   }
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-coral);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -71,28 +80,28 @@
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-3 text-[0.72rem] font-semibold tracking-[0.28em] uppercase;
+    @apply inline-flex items-center gap-3 font-display text-[0.8rem] font-semibold tracking-[0.12em] uppercase;
   }
   .eyebrow::before {
     content: "";
     @apply block h-px w-8 bg-current opacity-60;
   }
   .display {
-    @apply font-display font-[350] tracking-[-0.02em];
-    font-variation-settings: "opsz" 144;
+    @apply font-display font-extrabold tracking-[-0.02em];
+  }
+  /* Emphasis inside headings: upright, warm cream (coral is kept for actions) */
+  .display em,
+  h1 em,
+  h2 em {
+    font-style: normal;
+  }
+  /* Bebas Neue for big impact words: hero lines and section tags like MENU */
+  .impact {
+    @apply font-impact font-normal tracking-[0.02em] uppercase;
   }
   .grain {
     position: relative;
     isolation: isolate;
-  }
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
@@ -192,17 +201,33 @@ html.loader-seen .site-loader {
 
 /* ---------- Hero banners ---------- */
 @keyframes kenburns {
-  from { transform: scale(1.12); }
-  to { transform: scale(1); }
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 .hero-kenburns {
   animation: kenburns 2.8s var(--ease-premium) both;
 }
 @keyframes scroll-cue {
-  0% { transform: scaleY(0); transform-origin: top; }
-  50% { transform: scaleY(1); transform-origin: top; }
-  51% { transform: scaleY(1); transform-origin: bottom; }
-  100% { transform: scaleY(0); transform-origin: bottom; }
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
 }
 .scroll-cue {
   animation: scroll-cue 2.2s ease-in-out infinite;

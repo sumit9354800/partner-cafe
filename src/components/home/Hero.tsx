@@ -11,8 +11,8 @@ const delay = (s: number) => ({ ["--delay" as string]: `${s}s` });
 function RotatingBadge() {
   const text = `${SITE.statement.toUpperCase()} • ${SITE.tagline.toUpperCase()} • `;
   return (
-    <div className="relative flex size-32 items-center justify-center rounded-full bg-charcoal ring-1 ring-gold/30 sm:size-36">
-      <svg viewBox="0 0 120 120" className="absolute inset-0 animate-spin-slow text-gold" aria-hidden="true">
+    <div className="relative flex size-32 items-center justify-center rounded-full bg-surface ring-1 ring-line sm:size-36">
+      <svg viewBox="0 0 120 120" className="absolute inset-0 animate-spin-slow text-white" aria-hidden="true">
         <defs>
           <path id="badge-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
         </defs>
@@ -29,31 +29,30 @@ function RotatingBadge() {
 
 export function Hero() {
   return (
-    <section className="grain relative overflow-hidden bg-charcoal text-cream" aria-labelledby="hero-title">
-      {/* Decorative brand arcs */}
-      <BrandArcs className="pointer-events-none absolute top-24 -left-48 size-[40rem] animate-float text-gold/[0.08]" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 right-[8%] size-72 rounded-full bg-gold/10 blur-[120px]"
+    <section className="relative overflow-hidden bg-night text-white" aria-labelledby="hero-title">
+      {/* Concentric arcs from the logo as a quiet background pattern */}
+      <BrandArcs
+        className="pointer-events-none absolute top-16 -left-56 size-[44rem] text-white/10"
+        strokeWidth={1.2}
       />
 
       <div className="container-x relative grid min-h-[100svh] items-center gap-14 pt-32 pb-32 lg:grid-cols-12 lg:gap-8 lg:pt-28">
         <div className="lg:col-span-6 xl:col-span-6">
-          <p className="eyebrow rise text-gold" style={delay(0.15)}>
+          <p className="eyebrow rise text-coral" style={delay(0.15)}>
             Tilak Nagar · Janakpuri · New Delhi
           </p>
           <h1
             id="hero-title"
-            className="display rise mt-7 text-[3.6rem] leading-[0.95] sm:text-7xl lg:text-[5.6rem] xl:text-[6.4rem]"
+            className="impact rise mt-6 text-[4.4rem] leading-[0.88] sm:text-8xl lg:text-[6.6rem] xl:text-[7.6rem]"
             style={delay(0.25)}
           >
             Taste of <br />
-            <em className="font-normal text-gold italic">Brotherhood</em>
+            <span className="text-coral">Brotherhood</span>
           </h1>
-          <p className="rise mt-8 font-display text-xl text-cream/90 italic sm:text-2xl" style={delay(0.4)}>
+          <p className="rise mt-7 font-display text-xl font-bold text-white sm:text-2xl" style={delay(0.4)}>
             Good Food. Great Moments. Stronger Connections.
           </p>
-          <p className="rise mt-5 max-w-lg leading-relaxed text-cream/65 sm:text-lg" style={delay(0.5)}>
+          <p className="rise mt-4 max-w-lg text-base leading-relaxed text-muted sm:text-lg" style={delay(0.5)}>
             Discover delicious food, refreshing moments, and the warmth of togetherness at Partner&apos;s Cafe.
           </p>
           <div className="rise mt-10 flex flex-wrap gap-4" style={delay(0.6)}>
@@ -79,10 +78,10 @@ export function Hero() {
             </ButtonLink>
           </div>
           <div
-            className="rise mt-14 flex items-center gap-4 text-xs font-semibold tracking-[0.25em] text-cream/50 uppercase"
+            className="rise mt-12 flex items-center gap-4 font-display text-[0.8rem] font-medium tracking-[0.12em] text-muted uppercase"
             style={delay(0.75)}
           >
-            <span className="h-px w-10 bg-gold/60" />
+            <span className="h-px w-10 bg-white/30" />
             {SITE.statement}
           </div>
         </div>
@@ -92,11 +91,11 @@ export function Hero() {
           <div className="rise relative mx-auto max-w-xl lg:mr-0 lg:ml-auto" style={delay(0.35)}>
             <HeroSlideshow
               slides={[IMAGES.food1, IMAGES.sandwiches, IMAGES.food2, IMAGES.cheesePull, IMAGES.friesAndCoffee]}
-              className="aspect-[4/5] rounded-[2.5rem] rounded-tl-[9rem] ring-1 ring-cream/10 sm:rounded-tl-[12rem] lg:aspect-auto lg:h-[min(70svh,40rem)]"
+              className="aspect-[4/5] rounded-[2rem] ring-1 ring-line lg:aspect-auto lg:h-[min(70svh,40rem)]"
             />
 
             <div className="rise absolute -bottom-10 -left-2 w-[42%] sm:-left-12 sm:w-[46%]" style={delay(0.7)}>
-              <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] ring-8 ring-charcoal">
+              <div className="relative aspect-square overflow-hidden rounded-[2rem] ring-8 ring-night">
                 <Image
                   src={IMAGES.coldCoffee.src}
                   alt={IMAGES.coldCoffee.alt}
@@ -111,11 +110,6 @@ export function Hero() {
             <div className="rise absolute -top-10 left-2 sm:-top-8 sm:-right-8 sm:left-auto" style={delay(0.9)}>
               <RotatingBadge />
             </div>
-
-            <span
-              aria-hidden="true"
-              className="absolute top-1/2 -right-5 hidden h-40 w-px bg-gradient-to-b from-transparent via-gold/70 to-transparent lg:block"
-            />
           </div>
         </div>
       </div>

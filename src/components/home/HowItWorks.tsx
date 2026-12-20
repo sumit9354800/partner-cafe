@@ -17,10 +17,10 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section aria-labelledby="how-title" className="bg-cream py-20 sm:py-24">
+    <section aria-labelledby="how-title" className="bg-night py-20 sm:py-24">
       <div className="container-x">
         <h2 id="how-title" className="display text-center text-4xl sm:text-5xl">
-          Ordering is <em className="text-rose">easy</em>
+          Ordering is <em className="text-cream">easy</em>
         </h2>
         <ol className="mt-12 grid gap-5 md:grid-cols-3">
           {STEPS.map(({ icon: Icon, title, text }, i) => (
@@ -28,14 +28,14 @@ export function HowItWorks() {
               as="li"
               key={title}
               delay={i * 0.1}
-              className="relative rounded-[1.75rem] border border-charcoal/10 bg-white p-7"
+              className="relative rounded-[1.75rem] border border-line bg-surface p-7"
             >
-              <span className="absolute top-6 right-7 font-display text-5xl text-charcoal/8">0{i + 1}</span>
-              <span className="flex size-14 items-center justify-center rounded-2xl bg-charcoal text-gold">
+              <span className="absolute top-6 right-7 font-display text-5xl text-white/10">0{i + 1}</span>
+              <span className="flex size-14 items-center justify-center rounded-2xl bg-elevated text-coral">
                 <Icon className="size-6" strokeWidth={1.6} aria-hidden="true" />
               </span>
               <h3 className="mt-6 font-display text-2xl">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-charcoal/60">{text}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
             </Reveal>
           ))}
         </ol>

@@ -20,7 +20,7 @@ export function RequireAuth({ children }: { children: (user: User) => ReactNode 
   if (!ready || !user) {
     return (
       <div className="flex justify-center py-24" role="status">
-        <Loader2 className="size-7 animate-spin text-gold" aria-hidden="true" />
+        <Loader2 className="size-7 animate-spin text-coral" aria-hidden="true" />
         <span className="sr-only">Loading…</span>
       </div>
     );

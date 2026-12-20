@@ -11,7 +11,12 @@ export const usersStore = createPersistentStore<StoredUser[]>("users", []);
 export const sessionStore = createPersistentStore<{ userId: string } | null>("session", null);
 export const ordersStore = createPersistentStore<Order[]>("orders", []);
 export const cartStore = createPersistentStore<CartLine[]>("cart", []);
-export const prefsStore = createPersistentStore<{ fulfilment: FulfilmentMode; outletId: string }>("prefs", {
+export const prefsStore = createPersistentStore<{
+  fulfilment: FulfilmentMode;
+  outletId: string;
+  /** True once the visitor has picked a service in the "Select service" sheet. */
+  chosen?: boolean;
+}>("prefs", {
   fulfilment: "delivery",
   outletId: LOCATIONS[0].id,
 });

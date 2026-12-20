@@ -49,7 +49,7 @@ function ShowcaseCard({
   large?: boolean;
 }) {
   return (
-    <figure className={cn("group relative overflow-hidden rounded-[2rem] bg-charcoal-800", className)}>
+    <figure className={cn("group relative overflow-hidden rounded-[2rem] bg-elevated", className)}>
       <Image
         src={image.src}
         alt={image.alt}
@@ -58,16 +58,13 @@ function ShowcaseCard({
         placeholder="blur"
         className="object-cover transition-transform duration-[1.4s] ease-premium group-hover:scale-[1.06]"
       />
-      <div
-        className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/10 to-transparent"
-        aria-hidden="true"
-      />
+      <div className="absolute inset-0 to-transparent bg-night/60" aria-hidden="true" />
       <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 sm:p-7">
-        <span className={cn("display text-cream", large ? "text-3xl sm:text-5xl" : "text-xl sm:text-2xl lg:text-3xl")}>
+        <span className={cn("display text-white", large ? "text-3xl sm:text-5xl" : "text-xl sm:text-2xl lg:text-3xl")}>
           {label}
         </span>
         <span
-          className="flex size-11 shrink-0 translate-y-2 items-center justify-center rounded-full bg-gold text-charcoal opacity-0 transition-all duration-500 ease-premium group-hover:translate-y-0 group-hover:opacity-100"
+          className="flex size-11 shrink-0 translate-y-2 items-center justify-center rounded-full bg-coral text-white opacity-0 transition-all duration-500 ease-premium group-hover:translate-y-0 group-hover:opacity-100"
           aria-hidden="true"
         >
           <ArrowUpRight className="size-5" />
@@ -80,14 +77,14 @@ function ShowcaseCard({
 export function FoodShowcase() {
   const { momoStyles, rolls, drinks } = countItems();
   return (
-    <section className="grain relative bg-charcoal py-24 text-cream sm:py-32" aria-labelledby="showcase-title">
+    <section className="grain relative bg-surface py-24 text-white sm:py-32" aria-labelledby="showcase-title">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading
             eyebrow="From our kitchen"
             title={
               <span id="showcase-title">
-                Made for <em className="text-gold">Food Lovers</em>
+                Made for <em className="text-cream">Food Lovers</em>
               </span>
             }
             description="Plates built for sharing, and flavours that keep you coming back."
@@ -96,7 +93,7 @@ export function FoodShowcase() {
           <Reveal>
             <Link
               href="/menu"
-              className="group inline-flex items-center gap-2 border-b border-gold/50 pb-1 text-sm font-semibold tracking-wide text-gold transition-colors hover:border-gold"
+              className="group inline-flex items-center gap-2 border-b border-coral/50 pb-1 text-sm font-semibold tracking-wide text-coral transition-colors hover:border-coral"
             >
               View the full menu
               <ArrowUpRight
@@ -136,15 +133,15 @@ export function FoodShowcase() {
         </div>
 
         <Reveal className="mt-5">
-          <ul className="grid divide-y divide-cream/10 rounded-[2rem] border border-gold/25 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <ul className="grid divide-y divide-line rounded-[2rem] border border-coral/25 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {[
               [momoStyles, "ways to have your momos"],
               [rolls, "spring rolls to choose from"],
               [drinks, "coffees, shakes & mojitos"],
             ].map(([n, label]) => (
               <li key={label} className="flex items-baseline gap-4 px-7 py-6">
-                <CountUp value={Number(n)} className="font-display text-5xl text-gold tabular-nums" />
-                <span className="text-sm text-cream/65">{label}</span>
+                <CountUp value={Number(n)} className="font-display text-5xl text-coral tabular-nums" />
+                <span className="text-sm text-muted">{label}</span>
               </li>
             ))}
           </ul>

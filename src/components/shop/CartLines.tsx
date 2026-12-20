@@ -10,7 +10,7 @@ import { QtyStepper } from "@/components/shop/QtyStepper";
 export function CartLines({ compact = false }: { compact?: boolean }) {
   const { items, setQty } = useCart();
   return (
-    <ul className="divide-y divide-charcoal/8">
+    <ul className="divide-y divide-line">
       {items.map((item) => {
         const key = lineKey(item.productId, item.variantId);
         return (
@@ -18,8 +18,8 @@ export function CartLines({ compact = false }: { compact?: boolean }) {
             {item.diet && <DietMark diet={item.diet} className="mt-1" />}
             <div className="min-w-0 flex-1">
               <p className={compact ? "text-sm font-semibold" : "font-semibold"}>{item.name}</p>
-              {item.variantLabel !== "Regular" && <p className="text-xs text-charcoal/55">{item.variantLabel}</p>}
-              <p className="mt-0.5 text-xs text-charcoal/45 tabular-nums">{rupees(item.unitPrice)} each</p>
+              {item.variantLabel !== "Regular" && <p className="text-xs text-muted">{item.variantLabel}</p>}
+              <p className="mt-0.5 text-xs text-muted tabular-nums">{rupees(item.unitPrice)} each</p>
             </div>
             <div className="flex flex-col items-end gap-1.5">
               <QtyStepper

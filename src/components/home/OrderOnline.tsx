@@ -21,7 +21,7 @@ const PLATFORMS = [
     action: "Order via Swiggy",
     text: "Get your favourites delivered to your door.",
     href: LINKS.swiggy,
-    tile: "bg-white",
+    tile: "bg-surface",
     logo: (
       <Image
         src={BRAND_LOGOS.swiggy.src}
@@ -53,7 +53,7 @@ export function OrderOnline() {
   return (
     <section
       id="order-online"
-      className="grain relative bg-charcoal py-24 text-cream sm:py-32"
+      className="grain relative bg-surface py-24 text-white sm:py-32"
       aria-labelledby="order-title"
     >
       <div className="container-x">
@@ -64,7 +64,7 @@ export function OrderOnline() {
           title={
             <span id="order-title">
               Your Favourite Food Is <br className="hidden sm:block" />
-              <em className="text-gold">Just a Click Away</em>
+              <em className="text-cream">Just a Click Away</em>
             </span>
           }
           description="Craving momos at home? Order from your favourite app and we'll get cooking."
@@ -77,7 +77,7 @@ export function OrderOnline() {
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-cream/12 bg-charcoal-800 transition-all duration-700 ease-premium hover:-translate-y-1.5 hover:border-gold/60 hover:shadow-[0_30px_60px_-30px_rgba(217,164,65,0.45)]"
+                className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-line bg-elevated transition-all duration-700 ease-premium hover:-translate-y-1.5 hover:border-coral/60"
               >
                 <span className={`relative flex h-44 items-center justify-center overflow-hidden ${p.tile}`}>
                   <span className="transition-transform duration-700 ease-premium group-hover:scale-105">{p.logo}</span>
@@ -85,9 +85,9 @@ export function OrderOnline() {
                 <span className="flex flex-1 items-end justify-between gap-4 p-7">
                   <span>
                     <span className="display block text-3xl">{p.action}</span>
-                    <span className="mt-2 block text-sm leading-relaxed text-cream/55">{p.text}</span>
+                    <span className="mt-2 block text-sm leading-relaxed text-muted">{p.text}</span>
                   </span>
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-cream/20 transition-all duration-500 group-hover:rotate-45 group-hover:border-gold group-hover:bg-gold group-hover:text-charcoal">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line transition-all duration-500 group-hover:rotate-45 group-hover:border-coral group-hover:bg-coral group-hover:text-white">
                     <ArrowUpRight className="size-5" aria-hidden="true" />
                   </span>
                 </span>

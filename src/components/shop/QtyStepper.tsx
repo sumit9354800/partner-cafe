@@ -19,7 +19,7 @@ export function QtyStepper({ qty, onDecrement, onIncrement, label, size = "md", 
   return (
     <div
       className={cn(
-        "inline-flex items-center overflow-hidden rounded-xl bg-charcoal font-bold text-cream shadow-[0_8px_20px_-10px_rgba(33,30,29,0.7)]",
+        "inline-flex items-center overflow-hidden rounded-xl bg-coral font-display font-bold text-white",
         size === "sm" ? "h-8 text-sm" : "h-10",
         className,
       )}
@@ -29,7 +29,7 @@ export function QtyStepper({ qty, onDecrement, onIncrement, label, size = "md", 
         onClick={onDecrement}
         aria-label={`Remove one ${label}`}
         className={cn(
-          "flex h-full items-center justify-center text-gold hover:bg-white/10",
+          "flex h-full items-center justify-center text-white hover:bg-coral-600",
           size === "sm" ? "w-8" : "w-10",
         )}
       >
@@ -44,7 +44,7 @@ export function QtyStepper({ qty, onDecrement, onIncrement, label, size = "md", 
         disabled={atMax}
         aria-label={`Add one more ${label}`}
         className={cn(
-          "flex h-full items-center justify-center text-gold hover:bg-white/10 disabled:opacity-40",
+          "flex h-full items-center justify-center text-white hover:bg-coral-600 disabled:opacity-40",
           size === "sm" ? "w-8" : "w-10",
         )}
       >

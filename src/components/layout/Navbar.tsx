@@ -11,7 +11,7 @@ import { IMAGES } from "@/data/images";
 import { cn, isActivePath } from "@/lib/utils";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 
-const HERO_PAGES = ["/", "/about", "/menu", "/gallery", "/contact"];
+const HERO_PAGES = ["/", "/about", "/menu", "/gallery", "/contact", "/outlets"];
 
 /** Sticky site header. Becomes a solid, compact bar once the page is scrolled. */
 export function Navbar() {
@@ -34,7 +34,7 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-premium",
         scrolled
-          ? "border-b border-cream/10 bg-charcoal/92 py-3 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md"
+          ? "border-b border-line bg-night/92 py-3 backdrop-blur-md"
           : "border-b border-transparent bg-transparent py-5",
       )}
     >
@@ -46,13 +46,13 @@ export function Navbar() {
             priority
             sizes="56px"
             className={cn(
-              "rounded-xl ring-1 ring-cream/10 transition-all duration-500 ease-premium",
+              "rounded-xl ring-1 ring-line transition-all duration-500 ease-premium",
               scrolled ? "size-11" : "size-14",
             )}
           />
           <span className="flex flex-col leading-none">
-            <span className="font-display text-xl text-cream">Partner&apos;s Cafe</span>
-            <span className="mt-1 text-[0.62rem] font-semibold tracking-[0.3em] text-gold uppercase">West Delhi</span>
+            <span className="font-display text-xl text-white">Partner&apos;s Cafe</span>
+            <span className="mt-1 text-[0.62rem] font-semibold tracking-[0.3em] text-coral uppercase">West Delhi</span>
           </span>
         </Link>
 
@@ -66,14 +66,14 @@ export function Navbar() {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "group relative px-4 py-2 text-sm font-medium tracking-wide transition-colors",
-                    active ? "text-gold" : "text-cream/80 hover:text-cream",
+                    active ? "text-coral" : "text-white/90 hover:text-white",
                   )}
                 >
                   {item.label}
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "absolute inset-x-4 -bottom-0.5 h-px origin-left bg-gold transition-transform duration-500 ease-premium",
+                      "absolute inset-x-4 -bottom-0.5 h-px origin-left bg-coral transition-transform duration-500 ease-premium",
                       active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                     )}
                   />
@@ -87,20 +87,20 @@ export function Navbar() {
           <Link
             href={user ? "/account" : "/login"}
             aria-label={user ? `Your account, ${user.name}` : "Log in"}
-            className="hidden size-11 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:border-gold hover:text-gold lg:flex"
+            className="hidden size-11 items-center justify-center rounded-full border border-line text-white transition-colors hover:border-coral hover:text-coral lg:flex"
           >
             <UserRound className="size-5" aria-hidden="true" />
           </Link>
           <Link
             href="/cart"
             aria-label={`Cart, ${count} items`}
-            className="relative flex size-11 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:border-gold hover:text-gold"
+            className="relative flex size-11 items-center justify-center rounded-full border border-line text-white transition-colors hover:border-coral hover:text-coral"
           >
             <ShoppingBag className="size-5" aria-hidden="true" />
             {count > 0 && (
               <span
                 key={count}
-                className="animate-pop absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[0.65rem] font-bold text-charcoal"
+                className="animate-pop absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-coral px-1 text-[0.65rem] font-bold text-white"
               >
                 {count}
               </span>
@@ -108,7 +108,7 @@ export function Navbar() {
           </Link>
           <Link
             href="/menu"
-            className="hidden items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-charcoal transition-all duration-500 ease-premium hover:bg-gold-300 hover:shadow-[0_10px_30px_-10px_rgba(217,164,65,0.8)] sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-coral px-5 py-2.5 text-sm font-semibold text-white transition-all duration-500 ease-premium hover:bg-coral-600 sm:inline-flex"
           >
             Order Now
           </Link>

@@ -9,8 +9,8 @@ import { IMAGES } from "@/data/images";
 /** Compact card for horizontal product rails on the home page. */
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="group flex h-full w-48 shrink-0 snap-start flex-col overflow-hidden rounded-[1.5rem] border border-charcoal/8 bg-white sm:w-56">
-      <div className="relative aspect-[4/3] overflow-hidden bg-charcoal">
+    <article className="group flex h-full w-48 shrink-0 snap-start flex-col overflow-hidden rounded-[1.5rem] border border-line bg-surface sm:w-56">
+      <div className="relative aspect-[4/3] overflow-hidden bg-elevated">
         {product.image ? (
           <Image
             src={product.image.src}
@@ -23,7 +23,7 @@ export function ProductCard({ product }: { product: Product }) {
           />
         ) : (
           <>
-            <BrandArcs className="absolute -top-6 -right-6 size-40 text-gold/30" />
+            <BrandArcs className="absolute -top-6 -right-6 size-40 text-white/10" />
             <Image
               src={IMAGES.logo.src}
               alt=""
@@ -33,7 +33,7 @@ export function ProductCard({ product }: { product: Product }) {
           </>
         )}
         {product.diet && (
-          <span className="absolute top-3 left-3 rounded-md bg-white p-1">
+          <span className="absolute top-3 left-3 rounded-md bg-surface p-1">
             <DietMark diet={product.diet} />
           </span>
         )}
@@ -42,7 +42,7 @@ export function ProductCard({ product }: { product: Product }) {
         <h3 className="line-clamp-2 text-[0.95rem] leading-snug font-bold">{product.name}</h3>
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
           <p className="text-sm font-semibold tabular-nums">
-            {product.variants.length > 1 && <span className="block text-[0.65rem] text-charcoal/45">from</span>}
+            {product.variants.length > 1 && <span className="block text-[0.65rem] text-muted">from</span>}
             {rupees(product.fromPrice)}
           </p>
           <AddButton product={product} />

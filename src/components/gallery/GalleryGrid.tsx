@@ -72,8 +72,8 @@ export function GalleryGrid({ images: allImages }: { images: GalleryImage[] }) {
             className={cn(
               "rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300",
               filter === f.value
-                ? "bg-charcoal text-cream"
-                : "border border-charcoal/15 text-charcoal/70 hover:border-charcoal hover:text-charcoal",
+                ? "bg-elevated text-white"
+                : "border border-line text-muted hover:border-coral hover:text-white",
             )}
           >
             {f.label}
@@ -96,7 +96,7 @@ export function GalleryGrid({ images: allImages }: { images: GalleryImage[] }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.8, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[1.75rem] bg-charcoal-800 text-left"
+              className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[1.75rem] bg-elevated text-left"
               aria-label={`Open image: ${image.caption ?? image.alt}`}
             >
               <Image
@@ -107,12 +107,12 @@ export function GalleryGrid({ images: allImages }: { images: GalleryImage[] }) {
                 className="h-auto w-full transition-transform duration-[1.4s] ease-premium group-hover:scale-105"
               />
               <span
-                className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                className="absolute inset-0 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-night/60"
                 aria-hidden="true"
               />
-              <span className="absolute inset-x-0 bottom-0 flex items-center justify-between p-6 text-cream opacity-0 transition-all duration-500 group-hover:opacity-100">
+              <span className="absolute inset-x-0 bottom-0 flex items-center justify-between p-6 text-white opacity-0 transition-all duration-500 group-hover:opacity-100">
                 <span className="font-display text-xl">{image.caption}</span>
-                <span className="flex size-10 items-center justify-center rounded-full bg-gold text-charcoal">
+                <span className="flex size-10 items-center justify-center rounded-full bg-coral text-white">
                   <Expand className="size-4" aria-hidden="true" />
                 </span>
               </span>
@@ -129,7 +129,7 @@ export function GalleryGrid({ images: allImages }: { images: GalleryImage[] }) {
                 role="dialog"
                 aria-modal="true"
                 aria-label={current.caption ?? "Image viewer"}
-                className="fixed inset-0 z-[70] flex items-center justify-center bg-charcoal/95 p-4 backdrop-blur-sm sm:p-10"
+                className="fixed inset-0 z-[70] flex items-center justify-center bg-night/95 p-4 backdrop-blur-sm sm:p-10"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -140,7 +140,7 @@ export function GalleryGrid({ images: allImages }: { images: GalleryImage[] }) {
                   type="button"
                   onClick={close}
                   aria-label="Close image viewer"
-                  className="absolute top-5 right-5 z-10 flex size-12 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors hover:border-gold hover:text-gold"
+                  className="absolute top-5 right-5 z-10 flex size-12 items-center justify-center rounded-full border border-line text-white transition-colors hover:border-coral hover:text-coral"
                 >
                   <X className="size-5" aria-hidden="true" />
                 </button>
@@ -151,7 +151,7 @@ export function GalleryGrid({ images: allImages }: { images: GalleryImage[] }) {
                     step(-1);
                   }}
                   aria-label="Previous image"
-                  className="absolute left-3 z-10 flex size-12 items-center justify-center rounded-full border border-cream/25 bg-charcoal/60 text-cream transition-colors hover:border-gold hover:text-gold sm:left-8"
+                  className="absolute left-3 z-10 flex size-12 items-center justify-center rounded-full border border-line bg-night/60 text-white transition-colors hover:border-coral hover:text-coral sm:left-8"
                 >
                   <ChevronLeft className="size-5" aria-hidden="true" />
                 </button>
@@ -162,7 +162,7 @@ export function GalleryGrid({ images: allImages }: { images: GalleryImage[] }) {
                     step(1);
                   }}
                   aria-label="Next image"
-                  className="absolute right-3 z-10 flex size-12 items-center justify-center rounded-full border border-cream/25 bg-charcoal/60 text-cream transition-colors hover:border-gold hover:text-gold sm:right-8"
+                  className="absolute right-3 z-10 flex size-12 items-center justify-center rounded-full border border-line bg-night/60 text-white transition-colors hover:border-coral hover:text-coral sm:right-8"
                 >
                   <ChevronRight className="size-5" aria-hidden="true" />
                 </button>
@@ -181,9 +181,9 @@ export function GalleryGrid({ images: allImages }: { images: GalleryImage[] }) {
                     sizes="90vw"
                     className="h-auto max-h-[78vh] w-auto rounded-2xl object-contain"
                   />
-                  <figcaption className="mt-5 text-center text-sm text-cream/70">
+                  <figcaption className="mt-5 text-center text-sm text-muted">
                     {current.caption}
-                    <span className="ml-3 text-cream/40">
+                    <span className="ml-3 text-muted">
                       {index + 1} / {images.length}
                     </span>
                   </figcaption>

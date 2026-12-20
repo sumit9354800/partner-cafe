@@ -69,8 +69,8 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const otherHref = `${isRegister ? "/login" : "/register"}${next !== "/menu" ? `?next=${encodeURIComponent(next)}` : ""}`;
 
   return (
-    <div className="grid min-h-[100svh] bg-cream lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden bg-charcoal lg:block">
+    <div className="grid min-h-[100svh] bg-night lg:grid-cols-2">
+      <div className="relative hidden overflow-hidden bg-elevated lg:block">
         <Image
           src={isRegister ? IMAGES.interiorEvening.src : IMAGES.friesAndCoffee.src}
           alt=""
@@ -80,11 +80,11 @@ export function AuthForm({ mode }: { mode: Mode }) {
           placeholder="blur"
           className="object-cover opacity-70"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent" />
-        <div className="absolute inset-x-12 bottom-14 text-cream">
-          <p className="eyebrow text-gold">Partner&apos;s Cafe</p>
+        <div className="absolute inset-0 to-transparent bg-night/60" />
+        <div className="absolute inset-x-12 bottom-14 text-white">
+          <p className="eyebrow text-coral">Partner&apos;s Cafe</p>
           <p className="display mt-4 text-5xl leading-tight">
-            Good food is better <em className="text-gold">together.</em>
+            Good food is better <em className="text-cream">together.</em>
           </p>
         </div>
       </div>
@@ -92,7 +92,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
       <div className="flex items-center justify-center px-5 pt-28 pb-16 sm:px-10">
         <div className="w-full max-w-md">
           <h1 className="display text-4xl sm:text-5xl">{isRegister ? "Create account" : "Welcome back"}</h1>
-          <p className="mt-2 text-charcoal/60">
+          <p className="mt-2 text-muted">
             {isRegister
               ? "Order faster, save addresses and track your orders."
               : "Log in to order and track your food."}
@@ -100,7 +100,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
           <form onSubmit={submit} noValidate className="mt-8 space-y-4">
             {errors.form && (
-              <p role="alert" className="rounded-2xl bg-rose/10 px-4 py-3 text-sm font-semibold text-rose">
+              <p role="alert" className="rounded-2xl bg-coral/10 px-4 py-3 text-sm font-semibold text-coral">
                 {errors.form}
               </p>
             )}
@@ -146,16 +146,16 @@ export function AuthForm({ mode }: { mode: Mode }) {
             <button
               type="submit"
               disabled={busy}
-              className="flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-charcoal py-4 font-bold text-cream transition-colors hover:bg-gold hover:text-charcoal disabled:opacity-60"
+              className="flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-coral py-4 font-bold text-white transition-colors hover:bg-coral-600 disabled:opacity-60"
             >
               {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
               {isRegister ? "Create account" : "Log in"}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-charcoal/60">
+          <p className="mt-6 text-center text-sm text-muted">
             {isRegister ? "Already have an account?" : "New to Partner's Cafe?"}{" "}
-            <Link href={otherHref} className="font-bold text-charcoal underline-offset-4 hover:underline">
+            <Link href={otherHref} className="font-bold text-white underline-offset-4 hover:underline">
               {isRegister ? "Log in" : "Create an account"}
             </Link>
           </p>

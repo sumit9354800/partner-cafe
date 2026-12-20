@@ -24,14 +24,14 @@ export const STATUS_HINT: Record<OrderStatus, string> = {
 
 /** Tailwind classes for the status pill. */
 export const STATUS_TONE: Record<OrderStatus, string> = {
-  placed: "bg-gold/20 text-gold-700",
+  placed: "bg-coral/20 text-coral",
   confirmed: "bg-sky-100 text-sky-800",
   preparing: "bg-orange-100 text-orange-800",
   ready: "bg-emerald-100 text-emerald-800",
   "out-for-delivery": "bg-indigo-100 text-indigo-800",
   delivered: "bg-emerald-100 text-emerald-800",
   "picked-up": "bg-emerald-100 text-emerald-800",
-  cancelled: "bg-rose/15 text-rose",
+  cancelled: "bg-coral/15 text-coral",
 };
 
 export function statusSteps(mode: FulfilmentMode): OrderStatus[] {

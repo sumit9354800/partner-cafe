@@ -8,16 +8,16 @@ import { InstagramReel } from "@/components/shared/InstagramReel";
 export function InstagramSection() {
   return (
     <section
-      className="grain relative overflow-hidden bg-charcoal py-24 text-cream sm:py-32"
+      className="grain relative overflow-hidden bg-surface py-24 text-white sm:py-32"
       aria-labelledby="insta-title"
     >
       <div className="container-x grid items-center gap-16 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
-          <p className="eyebrow text-gold">{LINKS.instagramHandle}</p>
+          <p className="eyebrow text-coral">{LINKS.instagramHandle}</p>
           <h2 id="insta-title" className="display mt-5 text-[2.6rem] leading-[1.04] sm:text-6xl">
-            Follow the <em className="text-gold">Taste of Brotherhood</em>
+            Follow the <em className="text-cream">Taste of Brotherhood</em>
           </h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-cream/65">
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
             Fresh plates, new drinks and everyday moments from the cafe — watch our latest reels and follow along.
           </p>
           <div className="mt-10">

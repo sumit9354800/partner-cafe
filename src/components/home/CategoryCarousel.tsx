@@ -1,54 +1,44 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { CATEGORIES } from "@/lib/catalog";
+import { MASCOT } from "@/data/images";
 import { Reveal } from "@/components/shared/Reveal";
-import { BrandArcs } from "@/components/shared/Icons";
 
-/** Category tiles that jump straight into the ordering menu. */
+/** Swiggy-style round category shortcuts into the ordering menu. */
 export function CategoryCarousel() {
   return (
-    <section aria-labelledby="cats-title" className="bg-cream pt-20 sm:pt-24">
+    <section aria-labelledby="cats-title" className="bg-night pt-16 sm:pt-20">
       <div className="container-x">
         <div className="flex items-end justify-between gap-6">
-          <h2 id="cats-title" className="display text-4xl sm:text-5xl">
-            What are you <em className="text-rose">craving?</em>
+          <h2 id="cats-title" className="display text-3xl sm:text-4xl">
+            What&apos;s on your mind?
           </h2>
-          <Link href="/menu" className="hidden text-sm font-semibold text-charcoal/60 hover:text-charcoal sm:block">
+          <Link href="/menu" className="hidden shrink-0 text-sm font-semibold text-muted hover:text-white sm:block">
             Full menu →
           </Link>
         </div>
-        <ul className="no-scrollbar -mx-5 mt-8 flex snap-x gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6">
+        <ul className="no-scrollbar -mx-5 mt-8 flex snap-x gap-5 overflow-x-auto px-5 pb-2 sm:mx-0 sm:gap-8 sm:px-0 lg:justify-between">
           {CATEGORIES.map((c, i) => (
-            <Reveal as="li" key={c.id} delay={i * 0.05} className="w-40 shrink-0 snap-start sm:w-auto">
+            <Reveal as="li" key={c.id} delay={i * 0.05} className="shrink-0 snap-start">
               <Link
                 href={`/menu#cat-${c.id}`}
-                className="group relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-charcoal p-4 text-cream"
+                className="group flex w-24 flex-col items-center gap-3 text-center sm:w-32"
               >
-                {c.image ? (
-                  <>
-                    <Image
-                      src={c.image.src}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 160px"
-                      placeholder="blur"
-                      className="object-cover transition-transform duration-[1.2s] ease-premium group-hover:scale-110"
-                      style={{ objectPosition: c.image.position }}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent"
-                    />
-                  </>
-                ) : (
-                  <BrandArcs className="absolute -top-8 -right-10 size-48 text-gold/30" />
-                )}
-                <span className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-cream/15 backdrop-blur-sm transition-colors group-hover:bg-gold group-hover:text-charcoal">
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                <span className="relative size-24 overflow-hidden rounded-full border-2 border-line bg-surface transition-colors duration-300 group-hover:border-coral sm:size-32">
+                  <Image
+                    src={c.image?.src ?? MASCOT}
+                    alt=""
+                    fill
+                    sizes="128px"
+                    className={
+                      c.image
+                        ? "object-cover transition-transform duration-500 group-hover:scale-110"
+                        : "object-contain p-5"
+                    }
+                    style={{ objectPosition: c.image?.position }}
+                  />
                 </span>
-                <span className="relative font-display text-xl leading-tight">{c.shortTitle}</span>
-                <span className="relative text-xs text-cream/65">{c.productIds.length} items</span>
+                <span className="font-display text-sm leading-tight font-semibold sm:text-base">{c.shortTitle}</span>
               </Link>
             </Reveal>
           ))}

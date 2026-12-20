@@ -8,11 +8,11 @@ export function DemoNotice({ className }: { className?: string }) {
   return (
     <p
       className={cn(
-        "flex gap-2.5 rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 text-xs leading-relaxed text-charcoal/75",
+        "flex gap-2.5 rounded-xl border border-line bg-surface px-4 py-3 text-sm leading-relaxed text-muted",
         className,
       )}
     >
-      <FlaskConical className="mt-0.5 size-4 shrink-0 text-gold-700" aria-hidden="true" />
+      <FlaskConical className="mt-0.5 size-4 shrink-0 text-coral" aria-hidden="true" />
       <span>
         <strong className="font-semibold">Preview mode:</strong> online ordering is being set up. Accounts and orders
         are saved in this browser only and are not sent to the cafe yet.

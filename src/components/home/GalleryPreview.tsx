@@ -14,14 +14,14 @@ const TILES = [
 
 export function GalleryPreview() {
   return (
-    <section className="bg-cream py-24 sm:py-32" aria-labelledby="gallery-title">
+    <section className="bg-night py-24 sm:py-32" aria-labelledby="gallery-title">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading
             eyebrow="Gallery"
             title={
               <span id="gallery-title">
-                Moments from <em className="text-rose">our tables</em>
+                Moments from <em className="text-cream">our tables</em>
               </span>
             }
           />
@@ -49,9 +49,9 @@ export function GalleryPreview() {
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                className="absolute inset-0 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-night/60"
               />
-              <span className="absolute bottom-5 left-5 translate-y-2 font-display text-xl text-cream opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+              <span className="absolute bottom-5 left-5 translate-y-2 font-display text-xl text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                 {image.caption}
               </span>
             </Reveal>

@@ -34,7 +34,7 @@ export default function HomePage() {
         categoryId="momos"
         title={
           <>
-            Momos, <em className="text-rose">your way</em>
+            Momos, <em className="text-cream">your way</em>
           </>
         }
       />
@@ -43,7 +43,7 @@ export default function HomePage() {
         filter={(n) => /coffee|frappe|shake/i.test(n)}
         title={
           <>
-            Coffees <em className="text-rose">&amp; shakes</em>
+            Coffees <em className="text-cream">&amp; shakes</em>
           </>
         }
       />

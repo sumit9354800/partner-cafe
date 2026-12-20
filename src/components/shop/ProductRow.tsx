@@ -12,27 +12,28 @@ export function ProductRow({ product, showImage = false }: { product: Product; s
       : rupees(product.fromPrice)
     : product.priceNote;
   return (
-    <article
-      data-diet={product.diet}
-      className="group flex gap-4 border-b border-dashed border-charcoal/12 py-6 last:border-b-0 sm:gap-6"
-    >
+    <article data-diet={product.diet} className="group flex gap-3 border-b border-line py-5 last:border-b-0 sm:gap-6">
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           {product.diet && <DietMark diet={product.diet} />}
           {product.tag && (
-            <span className="text-[0.62rem] font-bold tracking-[0.18em] text-gold-700 uppercase">{product.tag}</span>
+            <span className="font-display text-[0.68rem] font-semibold tracking-[0.1em] text-muted uppercase">
+              {product.tag}
+            </span>
           )}
         </div>
-        <h3 className="mt-1.5 text-[1.05rem] leading-snug font-bold text-charcoal">{product.name}</h3>
-        <p className="mt-1 font-semibold tabular-nums text-charcoal/85">{price}</p>
+        <h3 className="mt-1.5 font-display text-base leading-snug font-semibold text-white sm:text-xl">
+          {product.name}
+        </h3>
+        <p className="mt-1 font-display text-lg font-bold tabular-nums text-white sm:text-xl">{price}</p>
         {product.description && (
-          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-charcoal/55">{product.description}</p>
+          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{product.description}</p>
         )}
       </div>
-      <div className="relative flex w-32 shrink-0 flex-col items-center sm:w-36">
+      <div className="relative flex w-[6.5rem] shrink-0 flex-col items-center sm:w-36">
         {showImage && product.image ? (
           <>
-            <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-cream-200">
+            <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-line bg-surface">
               <Image
                 src={product.image.src}
                 alt=""
@@ -43,7 +44,7 @@ export function ProductRow({ product, showImage = false }: { product: Product; s
                 style={{ objectPosition: product.image.position }}
               />
             </div>
-            <AddButton product={product} className="-mt-5" />
+            <AddButton product={product} className="relative z-10 -mt-5" />
           </>
         ) : (
           <AddButton product={product} className="mt-1" />

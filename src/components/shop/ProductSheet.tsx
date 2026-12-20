@@ -111,7 +111,7 @@ function CustomiseSheet({ product, onClose }: { product: Product; onClose: () =>
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6">
       <m.div
-        className="absolute inset-0 bg-charcoal/60 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-night/60 backdrop-blur-[2px]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -127,7 +127,7 @@ function CustomiseSheet({ product, onClose }: { product: Product; onClose: () =>
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: "100%", opacity: 0 }}
         transition={{ type: "spring", stiffness: 320, damping: 34 }}
-        className="relative flex max-h-[92svh] w-full max-w-lg flex-col overflow-hidden rounded-t-[2rem] bg-cream shadow-2xl sm:rounded-[2rem]"
+        className="relative flex max-h-[92svh] w-full max-w-lg flex-col overflow-hidden rounded-t-[2rem] bg-night shadow-2xl sm:rounded-[2rem]"
       >
         {product.image && (
           <div className="relative h-40 shrink-0 sm:h-48">
@@ -140,14 +140,14 @@ function CustomiseSheet({ product, onClose }: { product: Product; onClose: () =>
               className="object-cover"
               style={{ objectPosition: product.image.position }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-cream via-transparent to-transparent" />
+            <div className="absolute inset-0 via-transparent to-transparent bg-night/60" />
           </div>
         )}
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-4 right-4 z-10 flex size-10 items-center justify-center rounded-full bg-charcoal/80 text-cream backdrop-blur-sm hover:bg-charcoal"
+          className="absolute top-4 right-4 z-10 flex size-10 items-center justify-center rounded-full bg-night/80 text-white backdrop-blur-sm hover:bg-elevated"
         >
           <X className="size-5" aria-hidden="true" />
         </button>
@@ -159,13 +159,13 @@ function CustomiseSheet({ product, onClose }: { product: Product; onClose: () =>
               {product.name}
             </h2>
           </div>
-          {product.description && <p className="mt-2 text-sm text-charcoal/60">{product.description}</p>}
+          {product.description && <p className="mt-2 text-sm text-muted">{product.description}</p>}
 
           {product.options.map((group) => (
             <fieldset key={group.id} className="mt-6">
-              <legend className="mb-3 flex w-full items-center justify-between text-xs font-semibold tracking-[0.2em] text-charcoal/55 uppercase">
+              <legend className="mb-3 flex w-full items-center justify-between text-xs font-semibold tracking-[0.2em] text-muted uppercase">
                 {group.label}
-                <span className="rounded-full bg-charcoal/5 px-2 py-0.5 text-[0.6rem] tracking-wider">Required</span>
+                <span className="rounded-full bg-elevated px-2 py-0.5 text-[0.6rem] tracking-wider">Required</span>
               </legend>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {group.values.map((value) => {
@@ -182,13 +182,13 @@ function CustomiseSheet({ product, onClose }: { product: Product; onClose: () =>
                       className={cn(
                         "flex flex-col items-start rounded-2xl border px-4 py-3 text-left transition-all duration-200",
                         selected
-                          ? "border-gold bg-gold/15 ring-2 ring-gold/40"
-                          : "border-charcoal/12 bg-white hover:border-charcoal/30",
+                          ? "border-coral bg-coral/15 ring-2 ring-coral/40"
+                          : "border-line bg-surface hover:border-line",
                         "disabled:cursor-not-allowed disabled:opacity-35",
                       )}
                     >
                       <span className="text-sm font-semibold">{value}</span>
-                      <span className="text-xs text-charcoal/55">
+                      <span className="text-xs text-muted">
                         {v ? rupees(v.price) : fallbackLabel(product, group.id, value)}
                       </span>
                     </button>
@@ -199,7 +199,7 @@ function CustomiseSheet({ product, onClose }: { product: Product; onClose: () =>
           ))}
         </div>
 
-        <div className="flex items-center gap-3 border-t border-charcoal/10 bg-white px-6 py-4">
+        <div className="flex items-center gap-3 border-t border-line bg-surface px-6 py-4">
           <QtyStepper
             qty={qty}
             label={product.name}
@@ -211,7 +211,7 @@ function CustomiseSheet({ product, onClose }: { product: Product; onClose: () =>
             type="button"
             onClick={confirm}
             disabled={!variant}
-            className="flex h-12 flex-1 items-center justify-between rounded-2xl bg-gold px-5 font-bold text-charcoal transition-colors hover:bg-gold-300 disabled:opacity-50"
+            className="flex h-12 flex-1 items-center justify-between rounded-2xl bg-coral px-5 font-bold text-white transition-colors hover:bg-coral-600 disabled:opacity-50"
           >
             <span>Add item</span>
             <span className="tabular-nums">{variant ? rupees(variant.price * qty) : "—"}</span>

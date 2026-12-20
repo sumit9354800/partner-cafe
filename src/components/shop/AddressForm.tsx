@@ -68,7 +68,7 @@ export function AddressForm({
             onClick={() => setValues((v) => ({ ...v, label: l }))}
             className={cn(
               "rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
-              values.label === l ? "border-charcoal bg-charcoal text-cream" : "border-charcoal/15 bg-white",
+              values.label === l ? "border-white/70 bg-elevated text-white" : "border-line bg-surface",
             )}
           >
             {l}
@@ -135,7 +135,7 @@ export function AddressForm({
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex h-12 items-center gap-2 rounded-2xl bg-charcoal px-6 font-bold text-cream transition-colors hover:bg-gold hover:text-charcoal disabled:opacity-60"
+          className="inline-flex h-12 items-center gap-2 rounded-2xl bg-coral px-6 font-bold text-white transition-colors hover:bg-coral-600 disabled:opacity-60"
         >
           {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
           Save address
@@ -144,7 +144,7 @@ export function AddressForm({
           <button
             type="button"
             onClick={onCancel}
-            className="h-12 rounded-2xl px-5 font-semibold text-charcoal/60 hover:text-charcoal"
+            className="h-12 rounded-2xl px-5 font-semibold text-muted hover:text-white"
           >
             Cancel
           </button>

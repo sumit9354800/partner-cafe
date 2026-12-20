@@ -64,3 +64,19 @@ Admin panel, order status updates by the cafe, email/WhatsApp notifications to c
 Until then:
 - Orders stay in the customer's browser. The order page has a **"Send to cafe"** WhatsApp button so an order can still reach the cafe.
 - Passwords are hashed in the browser for the demo only. A real backend must hash on the server.
+
+## Brand theme
+
+The colours, taken from the logo, are defined in `src/app/globals.css` (`@theme`):
+
+| Token | Hex | Use |
+|---|---|---|
+| `night` | #1C1A1B | Page background |
+| `surface` | #262324 | Cards and sections |
+| `elevated` | #322E30 | Hover and raised surfaces |
+| `line` | #3D383A | Borders and dividers |
+| `muted` | #B5AFB1 | Secondary text |
+| `coral` | #EC4560 | **Only** for CTAs, active states, cart count and badges |
+| `cream` | #F6EDE3 | Heading emphasis, plus one light section (About CTA) |
+
+Fonts: Montserrat for headings, Inter for body text, Bebas Neue (`.impact`) for the big hero and page titles. The mascot (`public/images/mascot.png`, cut from the logo) appears in the loader, empty cart/orders, the 404 page, the footer and the "Select service" popup.

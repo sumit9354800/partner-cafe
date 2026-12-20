@@ -23,12 +23,12 @@ export default function GalleryPage() {
         image={IMAGES.interiorGuests}
         title={
           <>
-            A look <em className="text-gold">inside</em>
+            A look <em className="text-cream">inside</em>
           </>
         }
         description="Plates from our kitchen and a glimpse of the cafe on Mall Road. Tap any photo to view it larger."
       />
-      <section className="bg-cream py-20 sm:py-28" aria-label="Photo gallery">
+      <section className="bg-night py-20 sm:py-28" aria-label="Photo gallery">
         <div className="container-x">
           <GalleryGrid images={GALLERY} />
           <div className="mt-16 flex flex-col items-center gap-5 text-center">

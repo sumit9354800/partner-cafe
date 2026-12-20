@@ -35,7 +35,7 @@ export function CartView() {
           action={
             <Link
               href="/menu"
-              className="inline-flex items-center gap-2 rounded-2xl bg-charcoal px-6 py-3.5 font-bold text-cream hover:bg-gold hover:text-charcoal"
+              className="inline-flex items-center gap-2 rounded-2xl bg-coral px-6 py-3.5 font-bold text-white hover:bg-coral-600"
             >
               Browse the menu <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
@@ -54,7 +54,7 @@ export function CartView() {
         <button
           type="button"
           onClick={clear}
-          className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-charcoal/55 hover:bg-rose/10 hover:text-rose"
+          className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-muted hover:bg-coral/10 hover:text-coral"
         >
           <Trash2 className="size-4" aria-hidden="true" /> Clear cart
         </button>
@@ -62,7 +62,7 @@ export function CartView() {
     >
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="min-w-0 space-y-6">
-          <section aria-label="Items" className="rounded-[1.75rem] border border-charcoal/10 bg-white px-5 sm:px-7">
+          <section aria-label="Items" className="rounded-[1.75rem] border border-line bg-surface px-5 sm:px-7">
             <CartLines />
           </section>
 
@@ -79,23 +79,23 @@ export function CartView() {
         </div>
 
         <div className="space-y-5 lg:sticky lg:top-28 lg:self-start">
-          <section aria-label="Order type" className="rounded-[1.75rem] border border-charcoal/10 bg-white p-5">
+          <section aria-label="Order type" className="rounded-[1.75rem] border border-line bg-surface p-5">
             <FulfilmentSwitch />
           </section>
-          <section aria-labelledby="bill-title" className="rounded-[1.75rem] border border-charcoal/10 bg-white p-6">
+          <section aria-labelledby="bill-title" className="rounded-[1.75rem] border border-line bg-surface p-6">
             <h2 id="bill-title" className="mb-4 font-display text-2xl">
               Bill details
             </h2>
             <BillDetails totals={totals} fulfilment={fulfilment} />
             {short > 0 && (
-              <p className="mt-4 rounded-xl bg-rose/10 p-3 text-sm font-semibold text-rose">
+              <p className="mt-4 rounded-xl bg-coral/10 p-3 text-sm font-semibold text-coral">
                 Add {rupees(short)} more to order for delivery.
               </p>
             )}
             <Link
               href="/checkout"
               aria-disabled={short > 0}
-              className={`mt-6 flex h-13 items-center justify-between rounded-2xl bg-veg px-6 py-4 font-bold text-white transition-colors hover:bg-veg/90 ${short > 0 ? "pointer-events-none opacity-50" : ""}`}
+              className={`mt-6 flex h-13 items-center justify-between rounded-xl bg-coral px-6 py-4 font-display text-base font-bold text-white transition-colors hover:bg-coral-600 ${short > 0 ? "pointer-events-none opacity-50" : ""}`}
             >
               <span>{rupees(totals.grandTotal)}</span>
               <span className="flex items-center gap-1.5">

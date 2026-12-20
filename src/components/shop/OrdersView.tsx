@@ -32,10 +32,7 @@ function OrdersList() {
         title="No orders yet"
         text="When you place an order, you can track it here."
         action={
-          <Link
-            href="/menu"
-            className="rounded-2xl bg-charcoal px-6 py-3.5 font-bold text-cream hover:bg-gold hover:text-charcoal"
-          >
+          <Link href="/menu" className="rounded-2xl bg-coral px-6 py-3.5 font-bold text-white hover:bg-coral-600">
             Order now
           </Link>
         }
@@ -48,7 +45,7 @@ function OrdersList() {
     <div className="space-y-10">
       {active.length > 0 && (
         <section aria-labelledby="active-title">
-          <h2 id="active-title" className="mb-4 text-xs font-semibold tracking-[0.25em] text-charcoal/50 uppercase">
+          <h2 id="active-title" className="mb-4 text-xs font-semibold tracking-[0.25em] text-muted uppercase">
             In progress
           </h2>
           <ul className="grid gap-4 md:grid-cols-2">
@@ -60,7 +57,7 @@ function OrdersList() {
       )}
       {past.length > 0 && (
         <section aria-labelledby="past-title">
-          <h2 id="past-title" className="mb-4 text-xs font-semibold tracking-[0.25em] text-charcoal/50 uppercase">
+          <h2 id="past-title" className="mb-4 text-xs font-semibold tracking-[0.25em] text-muted uppercase">
             Past orders
           </h2>
           <ul className="grid gap-4 md:grid-cols-2">
@@ -93,12 +90,12 @@ export function OrderCard({ order, highlight }: { order: Order; highlight?: bool
 
   return (
     <li
-      className={`flex flex-col rounded-[1.75rem] border bg-white p-5 transition-shadow hover:shadow-[0_20px_40px_-30px_rgba(33,30,29,0.6)] ${highlight ? "border-gold/60" : "border-charcoal/10"}`}
+      className={`flex flex-col rounded-[1.75rem] border bg-surface p-5 transition-shadow ${highlight ? "border-coral/60" : "border-line"}`}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-bold">{order.id}</p>
-          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-charcoal/55">
+          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
             {order.fulfilment === "delivery" ? (
               <Bike className="size-3.5" aria-hidden="true" />
             ) : (
@@ -110,22 +107,22 @@ export function OrderCard({ order, highlight }: { order: Order; highlight?: bool
         </div>
         <StatusBadge status={order.status} />
       </div>
-      <p className="mt-4 line-clamp-2 text-sm text-charcoal/70">{summary}</p>
-      <div className="mt-5 flex items-center justify-between border-t border-dashed border-charcoal/12 pt-4">
+      <p className="mt-4 line-clamp-2 text-sm text-muted">{summary}</p>
+      <div className="mt-5 flex items-center justify-between border-t border-dashed border-line pt-4">
         <span className="font-bold tabular-nums">{rupees(order.totals.grandTotal)}</span>
         <div className="flex gap-2">
           {!isActiveOrder(order.status) && (
             <button
               type="button"
               onClick={reorder}
-              className="inline-flex items-center gap-1.5 rounded-full border border-charcoal/15 px-4 py-2 text-sm font-semibold hover:border-charcoal"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm font-semibold hover:border-coral"
             >
               <RotateCcw className="size-3.5" aria-hidden="true" /> Reorder
             </button>
           )}
           <Link
             href={`/orders/${order.id}`}
-            className="inline-flex items-center gap-1 rounded-full bg-charcoal px-4 py-2 text-sm font-semibold text-cream hover:bg-gold hover:text-charcoal"
+            className="inline-flex items-center gap-1 rounded-full bg-coral px-4 py-2 text-sm font-semibold text-white hover:bg-coral-600"
           >
             {isActiveOrder(order.status) ? "Track" : "Details"} <ChevronRight className="size-4" aria-hidden="true" />
           </Link>

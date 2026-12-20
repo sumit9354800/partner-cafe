@@ -67,7 +67,7 @@ export function MobileMenu({ pathname }: { pathname: string }) {
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? "Close menu" : "Open menu"}
-        className="relative z-[60] flex size-11 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:border-gold"
+        className="relative z-[60] flex size-11 items-center justify-center rounded-full border border-line text-white transition-colors hover:border-coral"
       >
         <span className="relative block h-3.5 w-5" aria-hidden="true">
           <span
@@ -104,9 +104,9 @@ export function MobileMenu({ pathname }: { pathname: string }) {
                 exit={{ clipPath: "circle(0% at calc(100% - 2.75rem) 2.75rem)" }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 ref={panelRef}
-                className="grain fixed inset-0 z-[45] flex flex-col overflow-y-auto overscroll-contain bg-charcoal px-6 pt-28 pb-10 text-cream lg:hidden"
+                className="grain fixed inset-0 z-[45] flex flex-col overflow-y-auto overscroll-contain bg-surface px-6 pt-28 pb-10 text-white lg:hidden"
               >
-                <BrandArcs className="pointer-events-none absolute -right-32 bottom-10 size-96 text-gold/10" />
+                <BrandArcs className="pointer-events-none absolute -right-32 bottom-10 size-96 text-white/10" />
                 <ul className="relative flex flex-col gap-1">
                   {NAV_ITEMS.map((item, i) => {
                     const active = isActivePath(pathname, item.href);
@@ -122,11 +122,11 @@ export function MobileMenu({ pathname }: { pathname: string }) {
                           onClick={() => setOpen(false)}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "flex items-baseline gap-4 border-b border-cream/10 py-4 font-display text-4xl font-light transition-colors",
-                            active ? "text-gold" : "text-cream hover:text-gold",
+                            "flex items-baseline gap-4 border-b border-line py-4 font-display text-4xl font-light transition-colors",
+                            active ? "text-coral" : "text-white hover:text-coral",
                           )}
                         >
-                          <span className="font-sans text-xs tracking-widest text-cream/40">0{i + 1}</span>
+                          <span className="font-sans text-xs tracking-widest text-muted">0{i + 1}</span>
                           {item.label}
                         </Link>
                       </m.li>
@@ -143,14 +143,14 @@ export function MobileMenu({ pathname }: { pathname: string }) {
                   <Link
                     href="/menu"
                     onClick={() => setOpen(false)}
-                    className="flex w-full items-center justify-center rounded-full bg-gold py-4 font-semibold text-charcoal"
+                    className="flex w-full items-center justify-center rounded-full bg-coral py-4 font-semibold text-white"
                   >
                     Order Now
                   </Link>
                   <div className="flex gap-3">
                     <a
                       href={LINKS.tel}
-                      className="flex flex-1 items-center justify-center gap-2 rounded-full border border-cream/20 py-3.5 text-sm"
+                      className="flex flex-1 items-center justify-center gap-2 rounded-full border border-line py-3.5 text-sm"
                     >
                       <Phone className="size-4" aria-hidden="true" /> {CONTACT.phoneDisplay}
                     </a>
@@ -159,15 +159,15 @@ export function MobileMenu({ pathname }: { pathname: string }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Instagram (opens in a new tab)"
-                      className="flex size-12 items-center justify-center rounded-full border border-cream/20"
+                      className="flex size-12 items-center justify-center rounded-full border border-line"
                     >
                       <InstagramIcon className="size-5" />
                     </a>
                   </div>
-                  <ul className="space-y-3 text-sm leading-relaxed text-cream/50">
+                  <ul className="space-y-3 text-sm leading-relaxed text-muted">
                     {LOCATIONS.map((loc) => (
                       <li key={loc.id}>
-                        <span className="font-semibold text-cream/80">{loc.name}:</span>{" "}
+                        <span className="font-semibold text-white/90">{loc.name}:</span>{" "}
                         {loc.full.replace(/, India$/, "")}
                       </li>
                     ))}

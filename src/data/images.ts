@@ -12,6 +12,7 @@ import friesAndCoffee from "../../public/images/cafe10.webp";
 import cheesePull from "../../public/images/cafe11.webp";
 import interiorEvening from "../../public/images/cafe12.webp";
 import menuCard from "../../public/images/menu-card.webp";
+import mascot from "../../public/images/mascot.png";
 import zomatoLogo from "../../public/images/brands/zomato.webp";
 import districtLogo from "../../public/images/brands/district.webp";
 import type { GalleryImage, SiteImage } from "@/types";
@@ -89,6 +90,9 @@ export const IMAGES = {
     caption: "Our in-store menu card",
   },
 } satisfies Record<string, SiteImage>;
+
+/** The skull mascot from the logo, for loaders, empty states and stickers. */
+export const MASCOT = mascot;
 
 export const BRAND_LOGOS = {
   zomato: { src: zomatoLogo, alt: "Zomato" },

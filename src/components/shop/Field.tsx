@@ -20,10 +20,10 @@ export function Field({ label, error, hint, className, type = "text", textarea, 
   const isPassword = type === "password";
   const describedBy = [error && `${id}-err`, hint && `${id}-hint`].filter(Boolean).join(" ") || undefined;
   const inputClass = cn(
-    "peer w-full rounded-2xl border bg-white px-4 pt-6 pb-2.5 text-[0.95rem] text-charcoal outline-none transition-all placeholder:text-transparent focus:ring-4",
+    "peer w-full rounded-2xl border bg-surface px-4 pt-6 pb-2.5 text-[0.95rem] text-white outline-none transition-all placeholder:text-transparent focus:ring-4",
     error
-      ? "border-rose focus:border-rose focus:ring-rose/15"
-      : "border-charcoal/15 focus:border-gold focus:ring-gold/20",
+      ? "border-coral focus:border-coral focus:ring-coral/15"
+      : "border-line focus:border-coral focus:ring-coral/20",
     isPassword && "pr-12",
   );
   return (
@@ -51,7 +51,7 @@ export function Field({ label, error, hint, className, type = "text", textarea, 
       )}
       <label
         htmlFor={id}
-        className="pointer-events-none absolute top-2 left-4 text-[0.7rem] font-semibold tracking-wide text-charcoal/55"
+        className="pointer-events-none absolute top-2 left-4 text-[0.7rem] font-semibold tracking-wide text-muted"
       >
         {label}
       </label>
@@ -60,18 +60,18 @@ export function Field({ label, error, hint, className, type = "text", textarea, 
           type="button"
           onClick={() => setShow((s) => !s)}
           aria-label={show ? "Hide password" : "Show password"}
-          className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full text-charcoal/50 hover:bg-charcoal/5 hover:text-charcoal"
+          className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full text-muted hover:bg-elevated hover:text-white"
         >
           {show ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
         </button>
       )}
       {error && (
-        <p id={`${id}-err`} className="mt-1.5 pl-1 text-sm text-rose">
+        <p id={`${id}-err`} className="mt-1.5 pl-1 text-sm text-coral">
           {error}
         </p>
       )}
       {hint && !error && (
-        <p id={`${id}-hint`} className="mt-1.5 pl-1 text-xs text-charcoal/50">
+        <p id={`${id}-hint`} className="mt-1.5 pl-1 text-xs text-muted">
           {hint}
         </p>
       )}

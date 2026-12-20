@@ -36,8 +36,8 @@ const FEATURES: Array<{ title: string; text: string; icon: LucideIcon; image: Si
 
 export function WhyChooseUs() {
   return (
-    <section className="relative overflow-hidden bg-cream-200 py-24 sm:py-32" aria-labelledby="why-title">
-      <BrandArcs className="pointer-events-none absolute -top-20 -right-40 size-[38rem] text-gold/15" />
+    <section className="relative overflow-hidden bg-surface py-24 sm:py-32" aria-labelledby="why-title">
+      <BrandArcs className="pointer-events-none absolute -top-20 -right-40 size-[38rem] text-white/10" />
       <div className="container-x relative grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
@@ -46,7 +46,7 @@ export function WhyChooseUs() {
               title={
                 <span id="why-title">
                   Come hungry, <br />
-                  <em className="text-rose">leave as family</em>
+                  <em className="text-cream">leave as family</em>
                 </span>
               }
               description="Everything we do is shaped by one simple belief: food tastes better when it's shared."
@@ -70,17 +70,17 @@ export function WhyChooseUs() {
               as="li"
               key={title}
               delay={i * 0.08}
-              className="group grid grid-cols-[auto_1fr] gap-6 border-t border-charcoal/15 py-9 last:border-b sm:gap-10"
+              className="group grid grid-cols-[auto_1fr] gap-6 border-t border-line py-9 last:border-b sm:gap-10"
             >
-              <span className="font-display text-sm text-gold-700">0{i + 1}</span>
+              <span className="font-display text-sm text-coral">0{i + 1}</span>
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <h3 className="display text-3xl transition-colors duration-500 group-hover:text-rose sm:text-4xl">
+                  <h3 className="display text-3xl transition-colors duration-500 group-hover:text-coral sm:text-4xl">
                     {title}
                   </h3>
-                  <p className="mt-3 max-w-md leading-relaxed text-charcoal/65">{text}</p>
+                  <p className="mt-3 max-w-md leading-relaxed text-muted">{text}</p>
                 </div>
-                <span className="relative size-24 shrink-0 overflow-hidden rounded-[1.25rem] ring-1 ring-charcoal/10 transition-all duration-700 ease-premium group-hover:rotate-[-4deg] group-hover:shadow-[0_20px_40px_-20px_rgba(33,30,29,0.6)] sm:size-28">
+                <span className="relative size-24 shrink-0 overflow-hidden rounded-[1.25rem] ring-1 ring-line transition-all duration-700 ease-premium group-hover:rotate-[-4deg] sm:size-28">
                   <Image
                     src={image.src}
                     alt=""
@@ -90,7 +90,7 @@ export function WhyChooseUs() {
                     className="object-cover transition-transform duration-700 ease-premium group-hover:scale-110"
                     style={{ objectPosition: image.position }}
                   />
-                  <span className="absolute right-1.5 bottom-1.5 flex size-8 items-center justify-center rounded-full bg-cream/95 text-charcoal transition-colors duration-500 group-hover:bg-gold">
+                  <span className="absolute right-1.5 bottom-1.5 flex size-8 items-center justify-center rounded-full bg-night/95 text-white transition-colors duration-500 group-hover:bg-coral">
                     <Icon className="size-4" strokeWidth={1.6} aria-hidden="true" />
                   </span>
                 </span>

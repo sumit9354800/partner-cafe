@@ -25,7 +25,7 @@ export function AddButton({ product, className }: { product: Product; className?
     return (
       <span
         className={cn(
-          "inline-flex h-10 items-center rounded-xl border border-dashed border-charcoal/20 px-3 text-xs font-semibold text-charcoal/50",
+          "inline-flex h-10 items-center rounded-xl border border-dashed border-line px-3 text-xs font-semibold text-muted",
           className,
         )}
       >
@@ -56,7 +56,7 @@ export function AddButton({ product, className }: { product: Product; className?
           onIncrement={addOne}
           max={customisable ? undefined : STORE.maxQtyPerLine}
         />
-        {customisable && <span className="mt-1 text-[0.6rem] font-semibold text-charcoal/45">Customisable</span>}
+        {customisable && <span className="mt-1 text-[0.6rem] font-semibold text-muted">Customisable</span>}
       </div>
     );
   }
@@ -67,12 +67,12 @@ export function AddButton({ product, className }: { product: Product; className?
         type="button"
         onClick={addOne}
         aria-label={`Add ${product.name}`}
-        className="group inline-flex h-10 min-w-[6.5rem] items-center justify-center gap-1.5 rounded-xl border border-charcoal/15 bg-white px-4 text-sm font-extrabold tracking-wide text-veg shadow-[0_8px_20px_-12px_rgba(33,30,29,0.5)] transition-all duration-300 hover:border-veg hover:bg-veg hover:text-white active:scale-95"
+        className="group inline-flex h-10 min-w-[6rem] items-center justify-center gap-1.5 rounded-xl bg-coral px-4 font-display text-[0.95rem] font-bold tracking-wide text-white transition-colors duration-200 hover:bg-coral-600 active:scale-95"
       >
         ADD
         <Plus className="size-4 transition-transform group-hover:rotate-90" aria-hidden="true" />
       </button>
-      {customisable && <span className="mt-1 text-[0.6rem] font-semibold text-charcoal/45">Customisable</span>}
+      {customisable && <span className="mt-1 text-[0.6rem] font-semibold text-muted">Customisable</span>}
     </div>
   );
 }

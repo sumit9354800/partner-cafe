@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, ArrowUpRight } from "lucide-react";
 import { NAV_ITEMS } from "@/data/navigation";
-import { IMAGES } from "@/data/images";
+import { IMAGES, MASCOT } from "@/data/images";
 import { ORDER_PLATFORMS, SOCIAL_LINKS } from "@/data/social-links";
 import { CONTACT, LINKS, LOCATIONS, SITE } from "@/lib/constants";
 import { BrandArcs } from "@/components/shared/Icons";
@@ -14,7 +14,7 @@ function ExternalItem({ href, label }: { href: string; label: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group inline-flex items-center gap-1.5 text-cream/70 transition-colors hover:text-gold"
+      className="group inline-flex items-center gap-1.5 text-muted transition-colors hover:text-coral"
     >
       {label}
       <ArrowUpRight
@@ -28,16 +28,19 @@ function ExternalItem({ href, label }: { href: string; label: string }) {
 
 export function Footer() {
   return (
-    <footer className="grain relative overflow-hidden bg-charcoal text-cream">
-      <BrandArcs className="pointer-events-none absolute -bottom-40 -left-40 size-[36rem] text-gold/[0.07]" />
+    <footer className="grain relative overflow-hidden bg-surface text-white">
+      <BrandArcs className="pointer-events-none absolute -bottom-40 -left-40 size-[36rem] text-white/10" />
       <div className="container-x relative">
-        <div className="flex flex-col items-start justify-between gap-10 border-b border-cream/10 py-16 md:flex-row md:items-end">
-          <p className="display max-w-2xl text-4xl leading-tight sm:text-5xl">
-            Good food is better <em className="text-gold">together.</em>
-          </p>
+        <div className="flex flex-col items-start justify-between gap-10 border-b border-line py-16 md:flex-row md:items-end">
+          <div className="flex items-center gap-5">
+            <Image src={MASCOT} alt="" sizes="80px" className="h-16 w-auto -rotate-12 sm:h-20" />
+            <p className="display max-w-2xl text-3xl leading-tight sm:text-5xl">
+              Good food is better <em className="text-cream">together.</em>
+            </p>
+          </div>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full border border-cream/25 px-6 py-3 text-sm font-semibold transition-colors hover:border-gold hover:text-gold"
+            className="inline-flex items-center gap-2 rounded-xl border border-line px-6 py-3 text-sm font-semibold transition-colors hover:border-coral"
           >
             Plan your visit <ArrowUpRight className="size-4" aria-hidden="true" />
           </Link>
@@ -49,20 +52,20 @@ export function Footer() {
               src={IMAGES.logo.src}
               alt={IMAGES.logo.alt}
               sizes="96px"
-              className="size-24 rounded-2xl ring-1 ring-cream/10"
+              className="size-24 rounded-2xl ring-1 ring-line"
             />
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-cream/60">
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-muted">
               {SITE.name} — neighbourhood cafes in Tilak Nagar and Janakpuri, New Delhi. A place to share good food with
-              friends and family. <span className="text-gold">{SITE.statement}.</span>
+              friends and family. <span className="text-coral">{SITE.statement}.</span>
             </p>
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="text-xs font-semibold tracking-[0.25em] text-gold uppercase">Explore</h2>
+            <h2 className="text-xs font-semibold tracking-[0.25em] text-coral uppercase">Explore</h2>
             <ul className="mt-5 space-y-3 text-sm">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-cream/70 transition-colors hover:text-gold">
+                  <Link href={item.href} className="text-muted transition-colors hover:text-coral">
                     {item.label}
                   </Link>
                 </li>
@@ -71,7 +74,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="text-xs font-semibold tracking-[0.25em] text-gold uppercase">Order &amp; Follow</h2>
+            <h2 className="text-xs font-semibold tracking-[0.25em] text-coral uppercase">Order &amp; Follow</h2>
             <ul className="mt-5 space-y-3 text-sm">
               {ORDER_PLATFORMS.map((p) => (
                 <li key={p.href}>
@@ -87,7 +90,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-4">
-            <h2 className="text-xs font-semibold tracking-[0.25em] text-gold uppercase">Visit</h2>
+            <h2 className="text-xs font-semibold tracking-[0.25em] text-coral uppercase">Visit</h2>
             <address className="mt-5 space-y-5 text-sm not-italic">
               {LOCATIONS.map((loc) => (
                 <a
@@ -95,24 +98,24 @@ export function Footer() {
                   href={loc.directions}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex gap-3 text-cream/70 transition-colors hover:text-gold"
+                  className="flex gap-3 text-muted transition-colors hover:text-coral"
                 >
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-coral" aria-hidden="true" />
                   <span>
-                    <span className="block font-semibold text-cream">{loc.name}</span>
+                    <span className="block font-semibold text-white">{loc.name}</span>
                     {loc.full.replace(/, India$/, "")}
                   </span>
                 </a>
               ))}
-              <a href={LINKS.tel} className="flex gap-3 text-cream/70 transition-colors hover:text-gold">
-                <Phone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+              <a href={LINKS.tel} className="flex gap-3 text-muted transition-colors hover:text-coral">
+                <Phone className="mt-0.5 size-4 shrink-0 text-coral" aria-hidden="true" />
                 {CONTACT.phoneDisplay}
               </a>
             </address>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-cream/10 py-8 text-xs text-cream/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-line py-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © <CopyrightYear /> {SITE.name}. All rights reserved.
           </p>
@@ -123,7 +126,7 @@ export function Footer() {
               href="https://www.alfasolution.net/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-gold underline-offset-4 transition-colors hover:text-gold-300 hover:underline"
+              className="font-semibold text-coral underline-offset-4 transition-colors hover:text-coral hover:underline"
             >
               Alfa Solution
             </a>
