@@ -5,6 +5,8 @@ export type NavItem = {
   href: string;
 };
 
+
+
 export type ExternalLink = {
   label: string;
   href: string;
