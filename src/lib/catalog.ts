@@ -1,11 +1,23 @@
 import { MENU } from "@/data/menu";
 import { IMAGES } from "@/data/images";
-import type { Price } from "@/types";
-import type { Category, OptionGroup, Product, Variant } from "@/types/shop";
+import type { Price, SiteImage } from "@/types";
+import type {
+  Catalog,
+  CatalogRecord,
+  CategoryRecord,
+  OptionGroup,
+  Photo,
+  Product,
+  ProductRecord,
+  Variant,
+} from "@/types/shop";
 
 /**
- * Builds the online-ordering catalog from the menu data in `src/data/menu.ts`,
- * so prices are edited in one place only.
+ * The menu catalog.
+ *
+ * - `SEED_CATALOG` is built from `src/data/menu.ts` and is what a fresh site starts with.
+ * - The admin CMS edits a stored copy (see services/stores.ts → catalogStore).
+ * - `resolveCatalog()` turns stored records into UI-ready products (photos, "from" prices).
  */
 
 export function slugify(text: string) {
@@ -15,6 +27,31 @@ export function slugify(text: string) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 }
+
+/* --------------------------------- Photos ---------------------------------- */
+
+const ASSET_KEY = new Map<SiteImage, string>(Object.entries(IMAGES).map(([k, v]) => [v as SiteImage, k]));
+
+export function assetPhoto(image?: SiteImage): Photo | undefined {
+  const key = image && ASSET_KEY.get(image);
+  return key ? { asset: key } : undefined;
+}
+
+/** Bundled images the CMS offers to pick from. */
+export const ASSET_CHOICES = Object.entries(IMAGES)
+  .filter(([k]) => !["logo", "menuCard"].includes(k))
+  .map(([key, img]) => ({ key, image: img as SiteImage }));
+
+export function resolvePhoto(photo: Photo | undefined, alt: string): SiteImage | undefined {
+  if (!photo) return undefined;
+  if ("asset" in photo) return (IMAGES as Record<string, SiteImage>)[photo.asset];
+  return {
+    src: { src: photo.data, width: photo.width, height: photo.height, blurDataURL: photo.blur },
+    alt,
+  };
+}
+
+/* ---------------------------------- Seed ----------------------------------- */
 
 const SIZE_GROUP: OptionGroup = { id: "size", label: "Portion", values: ["Half", "Full"] };
 
@@ -29,32 +66,25 @@ function sizeVariants(price: { half: number; full: number }, extra: Record<strin
 }
 
 function variantsForPrice(price: Price): { variants: Variant[]; options: OptionGroup[]; note?: string } {
-  if (typeof price === "number") {
+  if (typeof price === "number")
     return { variants: [{ id: "regular", label: "Regular", price, attrs: {} }], options: [] };
-  }
-  if (typeof price === "string") {
+  if (typeof price === "string")
     return { variants: [], options: [], note: price === "MRP" ? "At MRP · buy at outlet" : price };
-  }
   return { variants: sizeVariants(price), options: [SIZE_GROUP] };
 }
 
-/**
- * Only use a photo on a product when it genuinely shows that kind of item
- * (a pizza photo on pizzas, the cold-coffee photo on coffees).
- */
-function photoFor(sectionId: string, name: string) {
-  if (sectionId === "pizza") return IMAGES.food3;
-  if (sectionId === "beverages" && /coffee|frappe/i.test(name)) return IMAGES.coldCoffee;
+/** Only use a photo on a product when it genuinely shows that kind of item. */
+function seedPhotoFor(sectionId: string, name: string): Photo | undefined {
+  if (sectionId === "pizza") return { asset: "food3" };
+  if (sectionId === "beverages" && /coffee|frappe/i.test(name)) return { asset: "coldCoffee" };
   return undefined;
 }
 
-function buildCatalog() {
-  const products: Product[] = [];
-  const categories: Category[] = [];
+function buildSeed(): CatalogRecord {
+  const products: ProductRecord[] = [];
+  const categories: CategoryRecord[] = [];
 
   for (const section of MENU) {
-    const productIds: string[] = [];
-
     if (section.kind === "matrix") {
       const styleGroup: OptionGroup = { id: "style", label: "Style", values: section.styles };
       const single = new Set(section.singlePriceStyles ?? []);
@@ -72,90 +102,87 @@ function buildCatalog() {
               attrs: { style, size: "Full" },
             });
         });
-        const id = slugify(`${section.id}-${row.name}`);
-        const name = `${row.name} ${section.title}`;
         products.push({
-          id,
-          name,
+          id: slugify(`${section.id}-${row.name}`),
+          name: `${row.name} ${section.title}`,
           categoryId: section.id,
           diet: row.diet,
           description: `${styleList.join(", ")} or a full platter. Half or full portion.`,
-          image: section.image,
+          photo: assetPhoto(section.image),
           options: [styleGroup, SIZE_GROUP],
           variants,
-          fromPrice: Math.min(...variants.map((v) => v.price)),
-          orderable: variants.length > 0,
+          available: true,
         });
-        productIds.push(id);
       }
     } else {
       for (const group of section.groups) {
         for (const item of group.items) {
           if (item.hidden) continue;
           const { variants, options, note } = variantsForPrice(item.price);
-          const id = slugify(`${section.id}-${item.name}`);
           products.push({
-            id,
+            id: slugify(`${section.id}-${item.name}`),
             name: item.name,
             categoryId: section.id,
             diet: item.diet,
             tag: group.title ? (item.tag ? `${group.title} · ${item.tag}` : group.title) : item.tag,
             description: options.length ? "Available as a half or full portion." : undefined,
-            image: photoFor(section.id, item.name),
+            photo: seedPhotoFor(section.id, item.name),
             options,
             variants,
-            fromPrice: variants.length ? Math.min(...variants.map((v) => v.price)) : 0,
-            orderable: variants.length > 0,
+            available: true,
             priceNote: note,
           });
-          productIds.push(id);
         }
       }
     }
-
     categories.push({
       id: section.id,
       title: section.title,
       shortTitle: section.title.split(",")[0],
       blurb: section.blurb,
-      image: section.image,
-      productIds,
+      photo: assetPhoto(section.image),
     });
   }
-
-  return { products, categories };
+  return { version: 1, categories, products };
 }
 
-const CATALOG = buildCatalog();
+export const SEED_CATALOG: CatalogRecord = buildSeed();
 
-export const PRODUCTS: Product[] = CATALOG.products;
-export const CATEGORIES: Category[] = CATALOG.categories;
+/* -------------------------------- Resolving -------------------------------- */
 
-const PRODUCT_INDEX = new Map(PRODUCTS.map((p) => [p.id, p]));
-
-export function getProduct(id: string) {
-  return PRODUCT_INDEX.get(id);
+export function resolveProduct(p: ProductRecord): Product {
+  return {
+    ...p,
+    image: resolvePhoto(p.photo, p.name),
+    fromPrice: p.variants.length ? Math.min(...p.variants.map((v) => v.price)) : 0,
+    orderable: p.variants.length > 0,
+  };
 }
 
-export function getVariant(productId: string, variantId: string) {
-  return getProduct(productId)?.variants.find((v) => v.id === variantId);
+export function resolveCatalog(record: CatalogRecord): Catalog {
+  const ids = new Set(record.categories.map((c) => c.id));
+  return {
+    categories: record.categories.map((c) => ({ ...c, image: resolvePhoto(c.photo, c.title) })),
+    products: record.products.filter((p) => ids.has(p.categoryId)).map(resolveProduct),
+  };
 }
 
-export function productsInCategory(categoryId: string) {
-  return PRODUCTS.filter((p) => p.categoryId === categoryId);
+/* --------------------------------- Lookups --------------------------------- */
+
+export function findProduct(catalog: { products: ProductRecord[] }, id: string) {
+  return catalog.products.find((p) => p.id === id);
+}
+
+export function findVariant(catalog: { products: ProductRecord[] }, productId: string, variantId: string) {
+  return findProduct(catalog, productId)?.variants.find((v) => v.id === variantId);
 }
 
 /** True when the customer has to pick options before adding to cart. */
-export function needsCustomisation(product: Product) {
+export function needsCustomisation(product: ProductRecord) {
   return product.variants.length > 1;
 }
 
-export function searchProducts(query: string) {
-  const q = query.trim().toLowerCase();
-  if (!q) return PRODUCTS;
-  return PRODUCTS.filter((p) =>
-    [p.name, p.tag, p.description, ...p.options.flatMap((o) => o.values)]
-      .filter(Boolean)
-      .some((t) => t!.toLowerCase().includes(q)),
-  );
+/** Can be added to the cart right now. */
+export function isBuyable(product: Product) {
+  return product.orderable && product.available;
 }

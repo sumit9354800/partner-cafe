@@ -17,33 +17,65 @@ export type OptionGroup = {
   values: string[];
 };
 
-export type Product = {
+/** A photo: either one of the site's bundled images (by key) or an uploaded one. */
+export type Photo =
+  | { asset: string }
+  | {
+      /** Compressed image as a data: URL */
+      data: string;
+      width: number;
+      height: number;
+      /** Tiny blurred preview as a data: URL */
+      blur: string;
+    };
+
+/** A menu item exactly as stored (and edited in the admin CMS). */
+export type ProductRecord = {
   id: string;
   name: string;
   categoryId: string;
   diet?: Diet;
   description?: string;
+  /** Small grey label, e.g. "Shakes · Special". */
   tag?: string;
-  image?: SiteImage;
+  /** Coral badge, e.g. "Bestseller", "Spicy", "New". */
+  badge?: string;
+  photo?: Photo;
   /** Option groups the customer chooses from (empty for single-price items). */
   options: OptionGroup[];
   variants: Variant[];
-  /** Lowest price across variants, for "from ₹…" labels. */
-  fromPrice: number;
-  /** False for items that can only be bought at the outlet (e.g. "MRP" items). */
-  orderable: boolean;
-  /** Text shown instead of a price when not orderable. */
+  /** False when the cafe marks it sold out. */
+  available: boolean;
+  /** Shown instead of a price for items sold only at the outlet (e.g. "At MRP"). */
   priceNote?: string;
 };
 
-export type Category = {
+export type CategoryRecord = {
   id: string;
   title: string;
   shortTitle: string;
   blurb?: string;
-  image?: SiteImage;
-  productIds: string[];
+  photo?: Photo;
 };
+
+export type CatalogRecord = {
+  version: 1;
+  categories: CategoryRecord[];
+  products: ProductRecord[];
+};
+
+/** A product ready for the UI: photo resolved and prices summarised. */
+export type Product = ProductRecord & {
+  image?: SiteImage;
+  /** Lowest price across variants, for "from ₹…" labels. */
+  fromPrice: number;
+  /** False for items that can only be bought at the outlet. */
+  orderable: boolean;
+};
+
+export type Category = CategoryRecord & { image?: SiteImage };
+
+export type Catalog = { categories: Category[]; products: Product[] };
 
 /* ----------------------------------- Cart ----------------------------------- */
 
@@ -106,6 +138,8 @@ export type OrderItem = {
 
 export type OrderTotals = {
   itemTotal: number;
+  /** Coupon discount in ₹ (missing on older orders = 0). */
+  discount?: number;
   /** null = not configured yet; confirmed by the cafe. */
   deliveryFee: number | null;
   packagingFee: number | null;
@@ -124,6 +158,7 @@ export type Order = {
   contact: { name: string; phone: string; email: string };
   instructions?: string;
   paymentMethod: PaymentMethod;
+  coupon?: { code: string; discount: number };
   items: OrderItem[];
   totals: OrderTotals;
 };
@@ -131,3 +166,41 @@ export type Order = {
 /* --------------------------------- Results ---------------------------------- */
 
 export type Result<T> = { ok: true; data: T } | { ok: false; error: string; field?: string };
+
+/* ---------------------------------- Admin ----------------------------------- */
+
+export type AdminAccount = {
+  id: string;
+  name: string;
+  email: string;
+  passwordHash: string;
+  salt: string;
+  createdAt: string;
+};
+
+export type ShopSettings = {
+  deliveryFee: number | null;
+  freeDeliveryAbove: number | null;
+  packagingFee: number | null;
+  minOrderForDelivery: number | null;
+  /** Outlet id → accepting online orders right now. */
+  outletsOpen: Record<string, boolean>;
+};
+
+export type Coupon = {
+  id: string;
+  /** Upper-case code the customer types, e.g. MOMO50 */
+  code: string;
+  description: string;
+  type: "flat" | "percent";
+  /** ₹ for flat, % for percent */
+  value: number;
+  /** Cap for percent coupons, in ₹ */
+  maxDiscount: number | null;
+  minOrder: number | null;
+  /** ISO date (end of day) after which it stops working */
+  expiresOn: string | null;
+  oncePerCustomer: boolean;
+  active: boolean;
+  createdAt: string;
+};

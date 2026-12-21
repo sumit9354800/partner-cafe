@@ -1,14 +1,30 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Plus } from "lucide-react";
 import { STORE } from "@/config/store";
 import { needsCustomisation } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
-import { useCart } from "@/hooks/useShop";
+import { useAvailability, useCart } from "@/hooks/useShop";
 import type { Product } from "@/types/shop";
 import { QtyStepper } from "@/components/shop/QtyStepper";
 import { useProductSheet } from "@/components/shop/ProductSheet";
 import { useToast } from "@/components/shop/Toaster";
+
+/** Keeps every button the same height: the note line is always there, just invisible when empty. */
+function Frame({ children, note, className }: { children: ReactNode; note?: string; className?: string }) {
+  return (
+    <div className={cn("flex flex-col items-center", className)}>
+      {children}
+      <span
+        className={cn("mt-1 text-[0.65rem] leading-4 font-semibold text-muted", !note && "invisible")}
+        aria-hidden={!note}
+      >
+        {note ?? "–"}
+      </span>
+    </div>
+  );
+}
 
 /**
  * ADD button that turns into a stepper. Products with options open the
@@ -16,23 +32,22 @@ import { useToast } from "@/components/shop/Toaster";
  */
 export function AddButton({ product, className }: { product: Product; className?: string }) {
   const { lines, add, setQty, qtyOfProduct } = useCart();
+  const isAvailable = useAvailability();
   const openSheet = useProductSheet();
   const toast = useToast();
   const qty = qtyOfProduct(product.id);
   const customisable = needsCustomisation(product);
 
-  if (!product.orderable) {
-    return (
-      <span
-        className={cn(
-          "inline-flex h-10 items-center rounded-xl border border-dashed border-line px-3 text-xs font-semibold text-muted",
-          className,
-        )}
-      >
-        At outlet
+  const pill = (label: string) => (
+    <Frame className={className}>
+      <span className="inline-flex h-10 min-w-[6rem] items-center justify-center rounded-xl border border-dashed border-line px-3 text-xs font-semibold text-muted">
+        {label}
       </span>
-    );
-  }
+    </Frame>
+  );
+
+  if (!product.orderable) return pill("At outlet");
+  if (!isAvailable(product.id)) return pill("Sold out");
 
   const addOne = () => {
     if (customisable) return openSheet(product);
@@ -46,23 +61,25 @@ export function AddButton({ product, className }: { product: Product; className?
     if (last) setQty(last.key, last.qty - 1);
   };
 
+  const note = customisable ? "Customisable" : undefined;
+
   if (qty > 0) {
     return (
-      <div className={cn("flex flex-col items-center", className)}>
+      <Frame note={note} className={className}>
         <QtyStepper
           qty={qty}
           label={product.name}
           onDecrement={removeOne}
           onIncrement={addOne}
           max={customisable ? undefined : STORE.maxQtyPerLine}
+          className="min-w-[6rem] justify-between"
         />
-        {customisable && <span className="mt-1 text-[0.6rem] font-semibold text-muted">Customisable</span>}
-      </div>
+      </Frame>
     );
   }
 
   return (
-    <div className={cn("flex flex-col items-center", className)}>
+    <Frame note={note} className={className}>
       <button
         type="button"
         onClick={addOne}
@@ -72,7 +89,6 @@ export function AddButton({ product, className }: { product: Product; className?
         ADD
         <Plus className="size-4 transition-transform group-hover:rotate-90" aria-hidden="true" />
       </button>
-      {customisable && <span className="mt-1 text-[0.6rem] font-semibold text-muted">Customisable</span>}
-    </div>
+    </Frame>
   );
 }

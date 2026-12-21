@@ -16,6 +16,11 @@ export function ProductRow({ product, showImage = false }: { product: Product; s
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           {product.diet && <DietMark diet={product.diet} />}
+          {product.badge && (
+            <span className="rounded-md bg-coral px-2 py-0.5 text-[0.65rem] font-bold tracking-wide text-white uppercase">
+              {product.badge}
+            </span>
+          )}
           {product.tag && (
             <span className="font-display text-[0.68rem] font-semibold tracking-[0.1em] text-muted uppercase">
               {product.tag}

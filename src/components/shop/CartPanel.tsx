@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 import { computeTotals } from "@/lib/pricing";
-import { useCart, useHydrated, usePrefs } from "@/hooks/useShop";
+import { useCart, useHydrated, usePrefs, useSettings } from "@/hooks/useShop";
 import { CartLines } from "@/components/shop/CartLines";
 import { BillDetails } from "@/components/shop/BillDetails";
 
@@ -12,7 +12,8 @@ export function CartPanel() {
   const hydrated = useHydrated();
   const { items, itemTotal, count } = useCart();
   const { fulfilment } = usePrefs();
-  const totals = computeTotals(itemTotal, fulfilment);
+  const settings = useSettings();
+  const totals = computeTotals(itemTotal, fulfilment, settings);
 
   return (
     <aside aria-label="Your cart" className="rounded-[1.75rem] border border-line bg-surface p-6">

@@ -3,7 +3,7 @@
 import { Bike, ShoppingBag } from "lucide-react";
 import { LOCATIONS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import { usePrefs } from "@/hooks/useShop";
+import { usePrefs, useSettings } from "@/hooks/useShop";
 import type { FulfilmentMode } from "@/types/shop";
 
 const MODES: Array<{ id: FulfilmentMode; label: string; sub: string; icon: typeof Bike }> = [
@@ -14,6 +14,7 @@ const MODES: Array<{ id: FulfilmentMode; label: string; sub: string; icon: typeo
 /** Delivery / pickup toggle plus outlet chooser. */
 export function FulfilmentSwitch({ tone = "light", className }: { tone?: "light" | "dark"; className?: string }) {
   const { fulfilment, outletId, setFulfilment, setOutlet } = usePrefs();
+  const { outletsOpen } = useSettings();
   const dark = tone === "dark";
   return (
     <div className={cn("space-y-3", className)}>
@@ -63,6 +64,7 @@ export function FulfilmentSwitch({ tone = "light", className }: { tone?: "light"
           {LOCATIONS.map((l) => (
             <option key={l.id} value={l.id}>
               Partner&apos;s Cafe, {l.name}
+              {outletsOpen[l.id] ? "" : " (not taking orders now)"}
             </option>
           ))}
         </select>

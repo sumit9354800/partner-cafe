@@ -1,6 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { productsInCategory } from "@/lib/catalog";
+import { useCatalog } from "@/hooks/useShop";
 import { ProductCard } from "@/components/shop/ProductCard";
 
 /** Horizontal row of orderable products from one category. */
@@ -8,15 +10,19 @@ export function ProductRail({
   categoryId,
   title,
   limit = 10,
-  filter,
+  nameMatch,
 }: {
   categoryId: string;
   title: ReactNode;
   limit?: number;
-  filter?: (name: string) => boolean;
+  /** Only show items whose name matches this (case-insensitive regex source). */
+  nameMatch?: string;
 }) {
-  const products = productsInCategory(categoryId)
-    .filter((p) => p.orderable && (!filter || filter(p.name)))
+  const { products: all } = useCatalog();
+  const products = all
+    .filter(
+      (p) => p.categoryId === categoryId && p.orderable && (!nameMatch || new RegExp(nameMatch, "i").test(p.name)),
+    )
     .slice(0, limit);
   return (
     <section aria-label={typeof title === "string" ? title : undefined} className="bg-night pt-16">

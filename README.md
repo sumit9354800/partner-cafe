@@ -58,9 +58,30 @@ Requires Node.js 20.9+.
 - `src/hooks/useShop.ts`: React hooks for auth, cart, preferences and orders.
 - `src/components/shop/`: all ordering UI.
 
+## Admin dashboard (`/admin`)
+
+The first visit to `/admin` creates the **owner account**. After that it shows a login screen.
+
+| Page | What it does |
+|---|---|
+| Dashboard | New / in-progress / today's orders, today's sales, live orders, orders chart for the last 7 days, top items |
+| Orders | Tabs (New, In progress, Completed, Cancelled, All), search, outlet/type filters, **Export CSV** (opens in Excel / Google Sheets). Opening an order shows the customer, address, items, bill and history, with buttons to Accept → Preparing → Out for delivery / Ready → Delivered / Picked up, cancel with a reason, call or WhatsApp the customer, and print an 80mm kitchen ticket |
+| **Menu (CMS)** | Add, edit, duplicate, delete and reorder **items** and **categories**. Upload photos (compressed automatically) or pick a site photo. Pricing can be one price, Half/Full, or custom options (for example Style × Portion, like momos) with a price grid. Also: diet type, badge (Bestseller, Spicy, New…), sold-out switch, "sold only at outlet", menu backup download/restore, and reset to the original menu card |
+| **Offers** | Coupon codes: flat ₹ or % off, maximum discount, minimum order, expiry date, once per customer, on/off. Active offers show on the homepage and checkout, and usage is counted |
+| Customers | Registered customers with order count, amount spent and last order |
+| Settings | Pause or resume each outlet, set delivery fee, packaging charge, minimum order and free-delivery limit, change the admin password |
+
+### New-order alerts
+While any order is still "Order placed" (not accepted or cancelled), the dashboard keeps going:
+- A **loud alarm** repeats every 2.5 seconds. It has 4 loudness levels (default "Very loud") and a **Test sound** button, from the speaker icon in the top bar.
+- The browser tab title flashes, phones vibrate, and **desktop notifications** pop up (turn them on in the same panel).
+- **Keep screen on** stops the counter tablet from sleeping.
+
+Browsers only allow sound after a click, so press **Turn on sound** once each time you open the dashboard, and keep the tab open.
+
 ### Not built yet (next phase)
 
-Admin panel, order status updates by the cafe, email/WhatsApp notifications to customer and admin, the repeating new-order sound, and a real database.
+Email/WhatsApp notifications to customer and admin, and a real database and server. Until then the admin panel only sees orders placed **in the same browser**, so use it on the same device for testing.
 Until then:
 - Orders stay in the customer's browser. The order page has a **"Send to cafe"** WhatsApp button so an order can still reach the cafe.
 - Passwords are hashed in the browser for the demo only. A real backend must hash on the server.

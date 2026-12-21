@@ -9,7 +9,10 @@ import { LOCATIONS } from "@/lib/constants";
 import { computeTotals, rupees, shortfallForDelivery } from "@/lib/pricing";
 import { validateEmail, validateName, validatePhone } from "@/lib/shop-validation";
 import { cn } from "@/lib/utils";
-import { useCart, usePrefs } from "@/hooks/useShop";
+import { useCart, usePrefs, useSettings, useStore } from "@/hooks/useShop";
+import { couponsStore, ordersStore } from "@/services/stores";
+import { evaluateCoupon } from "@/lib/coupons";
+import { CouponBox } from "@/components/shop/CouponBox";
 import { placeOrder } from "@/services/orders";
 import type { User } from "@/types/shop";
 import { AppPage } from "@/components/shop/AppPage";
@@ -46,6 +49,7 @@ function Checkout({ user }: { user: User }) {
   const toast = useToast();
   const { lines, items, itemTotal, count, clear } = useCart();
   const { fulfilment, outletId } = usePrefs();
+  const settings = useSettings();
   const outlet = LOCATIONS.find((l) => l.id === outletId) ?? LOCATIONS[0];
 
   const [addressId, setAddressId] = useState<string | undefined>(user.addresses[0]?.id);
@@ -54,14 +58,27 @@ function Checkout({ user }: { user: User }) {
   const [contactErrors, setContactErrors] = useState<Partial<Record<keyof typeof contact, string>>>({});
   const [instructions, setInstructions] = useState("");
   const [error, setError] = useState<string>();
+  const [couponCode, setCouponCode] = useState<string | null>(null);
+  const coupons = useStore(couponsStore);
+  const allOrders = useStore(ordersStore);
   const [busy, setBusy] = useState(false);
 
   const address = useMemo(
     () => user.addresses.find((a) => a.id === addressId) ?? user.addresses[0],
     [user.addresses, addressId],
   );
-  const totals = computeTotals(itemTotal, fulfilment);
-  const short = fulfilment === "delivery" ? shortfallForDelivery(itemTotal) : 0;
+  const couponResult = couponCode
+    ? evaluateCoupon(
+        coupons.find((c) => c.code === couponCode),
+        itemTotal,
+        user.id,
+        allOrders,
+      )
+    : null;
+  const discount = couponResult?.ok ? couponResult.data : 0;
+  const totals = computeTotals(itemTotal, fulfilment, settings, discount);
+  const short = fulfilment === "delivery" ? shortfallForDelivery(itemTotal, settings) : 0;
+  const outletOpen = settings.outletsOpen[outlet.id];
   const payment = fulfilment === "delivery" ? "cod" : "pay-at-outlet";
 
   if (items.length === 0 && !busy) {
@@ -108,6 +125,7 @@ function Checkout({ user }: { user: User }) {
       address: fulfilment === "delivery" ? address : undefined,
       contact,
       instructions: instructions.trim() || undefined,
+      couponCode: couponResult?.ok ? (couponCode ?? undefined) : undefined,
     });
     if (!res.ok) {
       setBusy(false);
@@ -123,7 +141,7 @@ function Checkout({ user }: { user: User }) {
     <button
       type="button"
       onClick={submit}
-      disabled={busy || short > 0}
+      disabled={busy || short > 0 || !outletOpen}
       className="flex h-14 w-full items-center justify-between rounded-xl bg-coral px-6 font-display text-base font-bold text-white transition-colors hover:bg-coral-600 disabled:opacity-60"
     >
       <span className="tabular-nums">{rupees(totals.grandTotal)}</span>
@@ -261,7 +279,11 @@ function Checkout({ user }: { user: User }) {
             </div>
           </Step>
 
-          <Step n={4} title="Payment">
+          <Step n={4} title="Offers">
+            <CouponBox itemTotal={itemTotal} userId={user.id} code={couponCode} onChange={setCouponCode} />
+          </Step>
+
+          <Step n={5} title="Payment">
             <div className="flex items-center gap-4 rounded-2xl border-2 border-coral bg-coral/10 p-4">
               <span className="flex size-11 items-center justify-center rounded-full bg-elevated text-coral">
                 <Banknote className="size-5" aria-hidden="true" />
@@ -298,6 +320,12 @@ function Checkout({ user }: { user: User }) {
             {error && (
               <p role="alert" className="mt-4 rounded-xl bg-coral/10 p-3 text-sm font-semibold text-coral">
                 {error}
+              </p>
+            )}
+            {!outletOpen && (
+              <p role="alert" className="mt-4 rounded-xl bg-coral/10 p-3 text-sm font-semibold text-coral-300">
+                The {outlet.name} outlet isn&apos;t taking online orders right now. Please choose the other outlet in
+                step 1.
               </p>
             )}
             {short > 0 && (

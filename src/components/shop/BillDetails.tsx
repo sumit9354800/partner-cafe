@@ -17,6 +17,12 @@ export function BillDetails({ totals, fulfilment }: { totals: OrderTotals; fulfi
         <span className="text-muted">Item total</span>
         <span className="tabular-nums">{rupees(totals.itemTotal)}</span>
       </div>
+      {(totals.discount ?? 0) > 0 && (
+        <div className="flex justify-between">
+          <span className="text-muted">Coupon discount</span>
+          <span className="font-semibold text-veg tabular-nums">−{rupees(totals.discount ?? 0)}</span>
+        </div>
+      )}
       {fulfilment === "delivery" && (
         <div className="flex justify-between">
           <span className="text-muted">Delivery fee</span>

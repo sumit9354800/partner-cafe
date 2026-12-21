@@ -1,20 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Suspense } from "react";
 import localFont from "next/font/local";
 import "./globals.css";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { PhotoRibbon } from "@/components/layout/PhotoRibbon";
 import { SiteLoader } from "@/components/layout/SiteLoader";
 import { MotionProvider } from "@/components/shared/MotionProvider";
-import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
-import { ScrollToTop } from "@/components/shared/ScrollToTop";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { ToastProvider } from "@/components/shop/Toaster";
-import { ProductSheetProvider } from "@/components/shop/ProductSheet";
-import { CartBar } from "@/components/shop/CartBar";
-import { BottomNav } from "@/components/shop/BottomNav";
-import { ServiceModal } from "@/components/shop/ServiceModal";
 import { BASE_URL, SITE } from "@/lib/constants";
 import { restaurantSchema } from "@/lib/seo";
 
@@ -86,17 +76,18 @@ export const viewport: Viewport = {
 /** Hides the intro loader on repeat page loads within the same browser session. */
 const loaderScript = `try{if(sessionStorage.getItem('pc-loader')){document.documentElement.classList.add('loader-seen')}else{sessionStorage.setItem('pc-loader','1')}}catch(e){}`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en-IN"
+      data-scroll-behavior="smooth"
       className={`${montserrat.variable} ${inter.variable} ${bebas.variable}`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: loaderScript }} />
       </head>
-      <body className="flex min-h-dvh flex-col pb-16 lg:pb-0">
+      <body className="flex min-h-dvh flex-col">
         <SiteLoader />
         <a
           href="#main"
@@ -105,25 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <MotionProvider>
-          <ToastProvider>
-            <ProductSheetProvider>
-              <Suspense fallback={null}>
-                <Navbar />
-              </Suspense>
-              <main id="main" className="flex-1">
-                {children}
-              </main>
-              <PhotoRibbon />
-              <Footer />
-              <ScrollToTop />
-              <Suspense fallback={null}>
-                <CartBar />
-                <WhatsAppButton />
-                <ServiceModal />
-                <BottomNav />
-              </Suspense>
-            </ProductSheetProvider>
-          </ToastProvider>
+          <ToastProvider>{children}</ToastProvider>
         </MotionProvider>
         <JsonLd data={restaurantSchema()} />
       </body>

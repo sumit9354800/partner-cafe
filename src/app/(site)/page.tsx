@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/home/Marquee";
 import { OrderStarter } from "@/components/home/OrderStarter";
+import { OffersStrip } from "@/components/home/OffersStrip";
 import { CategoryCarousel } from "@/components/home/CategoryCarousel";
 import { ProductRail } from "@/components/home/ProductRail";
 import { HowItWorks } from "@/components/home/HowItWorks";
@@ -29,6 +30,7 @@ export default function HomePage() {
     <>
       <Hero />
       <OrderStarter />
+      <OffersStrip />
       <CategoryCarousel />
       <ProductRail
         categoryId="momos"
@@ -40,7 +42,7 @@ export default function HomePage() {
       />
       <ProductRail
         categoryId="beverages"
-        filter={(n) => /coffee|frappe|shake/i.test(n)}
+        nameMatch="coffee|frappe|shake"
         title={
           <>
             Coffees <em className="text-cream">&amp; shakes</em>

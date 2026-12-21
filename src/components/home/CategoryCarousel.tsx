@@ -1,11 +1,16 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { CATEGORIES } from "@/lib/catalog";
+import { useCatalog } from "@/hooks/useShop";
 import { MASCOT } from "@/data/images";
 import { Reveal } from "@/components/shared/Reveal";
 
 /** Swiggy-style round category shortcuts into the ordering menu. */
 export function CategoryCarousel() {
+  const { categories: all, products } = useCatalog();
+  // Hide categories that have no items yet
+  const categories = all.filter((c) => products.some((p) => p.categoryId === c.id));
   return (
     <section aria-labelledby="cats-title" className="bg-night pt-16 sm:pt-20">
       <div className="container-x">
@@ -18,7 +23,7 @@ export function CategoryCarousel() {
           </Link>
         </div>
         <ul className="no-scrollbar -mx-5 mt-8 flex snap-x gap-5 overflow-x-auto px-5 pb-2 sm:mx-0 sm:gap-8 sm:px-0 lg:justify-between">
-          {CATEGORIES.map((c, i) => (
+          {categories.map((c, i) => (
             <Reveal as="li" key={c.id} delay={i * 0.05} className="shrink-0 snap-start">
               <Link
                 href={`/menu#cat-${c.id}`}

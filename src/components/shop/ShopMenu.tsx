@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { Search, X, SearchX } from "lucide-react";
-import { CATEGORIES, PRODUCTS } from "@/lib/catalog";
+import { useCatalog } from "@/hooks/useShop";
 import { MASCOT } from "@/data/images";
 import { cn } from "@/lib/utils";
 import type { Diet } from "@/types";
@@ -21,22 +21,27 @@ const STICKY_OFFSET = 140;
 export function ShopMenu() {
   const [query, setQuery] = useState("");
   const [diet, setDiet] = useState<DietFilter>("all");
-  const [active, setActive] = useState(CATEGORIES[0].id);
+  const { categories, products: allProducts } = useCatalog();
+  const [active, setActive] = useState(categories[0]?.id ?? "");
 
   const sections = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return CATEGORIES.map((cat) => {
-      const products = PRODUCTS.filter((p) => p.categoryId === cat.id).filter((p) => {
-        if (diet === "veg" && p.diet !== "veg") return false;
-        if (diet === "non-veg" && p.diet !== "non-veg") return false;
-        if (!q) return true;
-        return [p.name, p.tag, ...p.options.flatMap((o) => o.values)]
-          .filter(Boolean)
-          .some((t) => t!.toLowerCase().includes(q));
-      });
-      return { cat, products };
-    }).filter((s) => s.products.length > 0);
-  }, [query, diet]);
+    return categories
+      .map((cat) => {
+        const products = allProducts
+          .filter((p) => p.categoryId === cat.id)
+          .filter((p) => {
+            if (diet === "veg" && p.diet !== "veg") return false;
+            if (diet === "non-veg" && p.diet !== "non-veg") return false;
+            if (!q) return true;
+            return [p.name, p.tag, ...p.options.flatMap((o) => o.values)]
+              .filter(Boolean)
+              .some((t) => t!.toLowerCase().includes(q));
+          });
+        return { cat, products };
+      })
+      .filter((s) => s.products.length > 0);
+  }, [query, diet, categories, allProducts]);
 
   const resultCount = sections.reduce((n, s) => n + s.products.length, 0);
 
@@ -146,7 +151,7 @@ export function ShopMenu() {
 
       <div className="container-x grid grid-cols-[4.75rem_minmax(0,1fr)] gap-4 pt-5 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-6 lg:grid-cols-[14rem_minmax(0,1fr)_21rem] lg:gap-10 lg:pt-8 xl:grid-cols-[15rem_minmax(0,1fr)_22rem]">
         {/* Category rail */}
-        <nav aria-label="Menu categories" className="border-r-2 border-[#3D383A] pr-1">
+        <nav aria-label="Menu categories" className="border-r-2 border-line pr-1">
           <ul
             className="no-scrollbar sticky max-h-[calc(100svh-13rem)] space-y-1 overflow-y-auto lg:max-h-none"
             style={{ top: STICKY_OFFSET + 12 }}

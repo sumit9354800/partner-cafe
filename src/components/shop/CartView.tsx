@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { ShoppingBag, Trash2, ArrowRight } from "lucide-react";
 import { computeTotals, rupees, shortfallForDelivery } from "@/lib/pricing";
-import { useCart, useHydrated, usePrefs } from "@/hooks/useShop";
-import { PRODUCTS } from "@/lib/catalog";
+import { useCart, useCatalog, useHydrated, usePrefs, useSettings } from "@/hooks/useShop";
 import { AppPage } from "@/components/shop/AppPage";
 import { CartLines } from "@/components/shop/CartLines";
 import { BillDetails } from "@/components/shop/BillDetails";
@@ -13,15 +12,16 @@ import { FulfilmentSwitch } from "@/components/shop/FulfilmentSwitch";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { DemoNotice } from "@/components/shop/DemoNotice";
 
-/** Simple add-ons suggested in the cart: drinks that are quick to add. */
-const ADD_ONS = PRODUCTS.filter((p) => p.categoryId === "beverages" && p.orderable).slice(0, 8);
-
 export function CartView() {
   const hydrated = useHydrated();
+  const { products } = useCatalog();
+  // Quick add-ons: drinks that are in stock
+  const addOns = products.filter((p) => p.categoryId === "beverages" && p.orderable && p.available).slice(0, 8);
   const { items, itemTotal, count, clear } = useCart();
   const { fulfilment } = usePrefs();
-  const totals = computeTotals(itemTotal, fulfilment);
-  const short = fulfilment === "delivery" ? shortfallForDelivery(itemTotal) : 0;
+  const settings = useSettings();
+  const totals = computeTotals(itemTotal, fulfilment, settings);
+  const short = fulfilment === "delivery" ? shortfallForDelivery(itemTotal, settings) : 0;
 
   if (!hydrated) return <AppPage title="Your cart">{null}</AppPage>;
 
@@ -71,7 +71,7 @@ export function CartView() {
               Add a drink?
             </h2>
             <div className="no-scrollbar -mx-5 mt-4 flex snap-x gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0">
-              {ADD_ONS.map((p) => (
+              {addOns.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
             </div>

@@ -4,7 +4,17 @@ import { useCallback, useMemo, useSyncExternalStore } from "react";
 import type { PersistentStore } from "@/lib/storage";
 import { STORE } from "@/config/store";
 import { priceLines } from "@/lib/pricing";
-import { cartStore, ordersStore, prefsStore, sessionStore, usersStore } from "@/services/stores";
+import { findProduct, resolveCatalog } from "@/lib/catalog";
+import {
+  cartStore,
+  catalogStore,
+  ordersStore,
+  prefsStore,
+  sessionStore,
+  settingsStore,
+  usersStore,
+} from "@/services/stores";
+import { resolveSettings } from "@/lib/settings";
 import * as authApi from "@/services/auth";
 import { ordersForUser } from "@/services/orders";
 import type { FulfilmentMode, User } from "@/types/shop";
@@ -58,9 +68,16 @@ export function lineKey(productId: string, variantId: string) {
   return `${productId}::${variantId}`;
 }
 
+/** The live menu (as edited in the admin CMS), ready for the UI. */
+export function useCatalog() {
+  const record = useStore(catalogStore);
+  return useMemo(() => resolveCatalog(record), [record]);
+}
+
 export function useCart() {
   const lines = useStore(cartStore);
-  const items = useMemo(() => priceLines(lines), [lines]);
+  const catalog = useStore(catalogStore);
+  const items = useMemo(() => priceLines(lines, catalog), [lines, catalog]);
   const itemTotal = useMemo(() => items.reduce((s, i) => s + i.lineTotal, 0), [items]);
   const count = useMemo(() => items.reduce((s, i) => s + i.qty, 0), [items]);
 
@@ -109,4 +126,18 @@ export function useMyOrders() {
   const { user } = useAuth();
   const orders = useStore(ordersStore);
   return useMemo(() => (user ? ordersForUser(orders, user.id) : []), [orders, user]);
+}
+
+/* ------------------------ Settings & availability --------------------------- */
+
+/** Live shop settings (fees, minimums, open outlets) as set by the cafe. */
+export function useSettings() {
+  const saved = useStore(settingsStore);
+  return useMemo(() => resolveSettings(saved), [saved]);
+}
+
+/** Whether a product is in stock (the cafe can mark items sold out). */
+export function useAvailability() {
+  const catalog = useStore(catalogStore);
+  return useCallback((productId: string) => findProduct(catalog, productId)?.available !== false, [catalog]);
 }

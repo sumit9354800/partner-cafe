@@ -6,7 +6,8 @@ import { ChevronRight, ReceiptText, RotateCcw, Bike, Store } from "lucide-react"
 import { LOCATIONS } from "@/lib/constants";
 import { formatDateTime, isActiveOrder } from "@/lib/order-status";
 import { rupees } from "@/lib/pricing";
-import { useCart, useMyOrders } from "@/hooks/useShop";
+import { useCart, useMyOrders, useStore } from "@/hooks/useShop";
+import { catalogStore } from "@/services/stores";
 import { AppPage } from "@/components/shop/AppPage";
 import { RequireAuth } from "@/components/shop/RequireAuth";
 import { EmptyState } from "@/components/shop/EmptyState";
@@ -73,13 +74,14 @@ function OrdersList() {
 
 export function OrderCard({ order, highlight }: { order: Order; highlight?: boolean }) {
   const { add } = useCart();
+  const catalog = useStore(catalogStore);
   const toast = useToast();
   const router = useRouter();
   const outlet = LOCATIONS.find((l) => l.id === order.outletId);
   const summary = order.items.map((i) => `${i.qty} × ${i.name}`).join(", ");
 
   const reorder = () => {
-    const lines = reorderableLines(order);
+    const lines = reorderableLines(order, catalog);
     lines.forEach((l) => add(l.productId, l.variantId, l.qty));
     toast(
       lines.length ? "Items added to your cart" : "These items are no longer on the menu",

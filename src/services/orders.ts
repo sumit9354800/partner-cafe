@@ -4,8 +4,11 @@ import { computeTotals, priceLines, shortfallForDelivery, rupees } from "@/lib/p
 import { sanitize } from "@/lib/validation";
 import { delay } from "@/lib/storage";
 import { normalisePhone, validateAddress, validateEmail, validateName, validatePhone } from "@/lib/shop-validation";
-import { ordersStore } from "@/services/stores";
-import type { Address, CartLine, FulfilmentMode, Order, PaymentMethod, Result } from "@/types/shop";
+import { catalogStore, couponsStore, ordersStore, settingsStore } from "@/services/stores";
+import { evaluateCoupon, normaliseCode } from "@/lib/coupons";
+import { findProduct } from "@/lib/catalog";
+import { resolveSettings } from "@/lib/settings";
+import type { Address, CartLine, FulfilmentMode, Order, OrderStatus, PaymentMethod, Result } from "@/types/shop";
 
 /**
  * Order service (browser demo). Prices are always recalculated from the
@@ -20,6 +23,7 @@ export type PlaceOrderInput = {
   address?: Address;
   contact: { name: string; phone: string; email: string };
   instructions?: string;
+  couponCode?: string;
 };
 
 function newOrderId() {
@@ -34,10 +38,21 @@ function newOrderId() {
 export async function placeOrder(input: PlaceOrderInput): Promise<Result<Order>> {
   await delay(900);
 
-  const items = priceLines(input.lines);
+  const catalog = catalogStore.get();
+  const items = priceLines(input.lines, catalog);
   if (items.length === 0) return { ok: false, error: "Your cart is empty." };
 
-  if (!LOCATIONS.some((l) => l.id === input.outletId)) return { ok: false, error: "Please choose an outlet." };
+  const outlet = LOCATIONS.find((l) => l.id === input.outletId);
+  if (!outlet) return { ok: false, error: "Please choose an outlet." };
+  const settings = resolveSettings(settingsStore.get());
+  if (!settings.outletsOpen[outlet.id])
+    return {
+      ok: false,
+      error: `The ${outlet.name} outlet isn't taking online orders right now. Try the other outlet.`,
+    };
+
+  const soldOut = items.find((i) => findProduct(catalog, i.productId)?.available === false);
+  if (soldOut) return { ok: false, error: `${soldOut.name} is sold out right now. Please remove it from your cart.` };
 
   const nameErr = validateName(input.contact.name);
   if (nameErr) return { ok: false, error: nameErr, field: "name" };
@@ -53,8 +68,17 @@ export async function placeOrder(input: PlaceOrderInput): Promise<Result<Order>>
     const addrErrors = validateAddress(input.address);
     if (Object.keys(addrErrors).length)
       return { ok: false, error: "Please check the delivery address.", field: "address" };
-    const short = shortfallForDelivery(itemTotal);
+    const short = shortfallForDelivery(itemTotal, settings);
     if (short > 0) return { ok: false, error: `Add ${rupees(short)} more for delivery.` };
+  }
+
+  let coupon: Order["coupon"];
+  if (input.couponCode) {
+    const code = normaliseCode(input.couponCode);
+    const found = couponsStore.get().find((c) => c.code === code);
+    const res = evaluateCoupon(found, itemTotal, input.userId, ordersStore.get());
+    if (!res.ok) return { ok: false, error: res.error, field: "coupon" };
+    coupon = { code, discount: res.data };
   }
 
   const paymentMethod: PaymentMethod = input.fulfilment === "delivery" ? "cod" : "pay-at-outlet";
@@ -75,8 +99,9 @@ export async function placeOrder(input: PlaceOrderInput): Promise<Result<Order>>
     },
     instructions: input.instructions ? sanitize(input.instructions).slice(0, 300) : undefined,
     paymentMethod,
+    coupon,
     items,
-    totals: computeTotals(itemTotal, input.fulfilment),
+    totals: computeTotals(itemTotal, input.fulfilment, settings, coupon?.discount ?? 0),
   };
 
   ordersStore.set((list) => [order, ...list]);
@@ -102,6 +127,57 @@ export async function cancelOrder(orderId: string, userId: string): Promise<Resu
     ...order,
     status: "cancelled",
     statusHistory: [...order.statusHistory, { status: "cancelled", at, note: "Cancelled by customer" }],
+  };
+  ordersStore.set((list) => list.map((o) => (o.id === orderId ? updated : o)));
+  return { ok: true, data: updated };
+}
+
+/* --------------------------------- Admin ---------------------------------- */
+
+/** Next statuses the cafe can move an order to. */
+export function nextStatuses(order: Order): OrderStatus[] {
+  const flow: Record<OrderStatus, OrderStatus[]> =
+    order.fulfilment === "delivery"
+      ? {
+          placed: ["confirmed"],
+          confirmed: ["preparing"],
+          preparing: ["out-for-delivery"],
+          "out-for-delivery": ["delivered"],
+          ready: [],
+          delivered: [],
+          "picked-up": [],
+          cancelled: [],
+        }
+      : {
+          placed: ["confirmed"],
+          confirmed: ["preparing"],
+          preparing: ["ready"],
+          ready: ["picked-up"],
+          "out-for-delivery": [],
+          delivered: [],
+          "picked-up": [],
+          cancelled: [],
+        };
+  return flow[order.status];
+}
+
+export function canAdminCancel(order: Order) {
+  return !["delivered", "picked-up", "cancelled"].includes(order.status);
+}
+
+export async function updateOrderStatus(orderId: string, status: OrderStatus, note?: string): Promise<Result<Order>> {
+  await delay(250);
+  const order = ordersStore.get().find((o) => o.id === orderId);
+  if (!order) return { ok: false, error: "Order not found." };
+  const allowed = status === "cancelled" ? canAdminCancel(order) : nextStatuses(order).includes(status);
+  if (!allowed) return { ok: false, error: "This status change isn't allowed." };
+  const updated: Order = {
+    ...order,
+    status,
+    statusHistory: [
+      ...order.statusHistory,
+      { status, at: new Date().toISOString(), note: note ? sanitize(note).slice(0, 200) : undefined },
+    ],
   };
   ordersStore.set((list) => list.map((o) => (o.id === orderId ? updated : o)));
   return { ok: true, data: updated };
