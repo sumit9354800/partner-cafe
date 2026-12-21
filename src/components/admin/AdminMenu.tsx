@@ -54,6 +54,13 @@ export function AdminMenu() {
   const [confirmReset, setConfirmReset] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
+  /** Runs a menu change and shows a message (or the server's error). */
+  const act = async (change: Promise<{ ok: boolean; error?: string }>, success?: string) => {
+    const res = await change;
+    if (!res.ok) toast(res.error ?? "Couldn't save that change.", "error");
+    else if (success) toast(success);
+  };
+
   const query = q.trim().toLowerCase();
   const visible = products.filter(
     (p) => (selected === "all" || p.categoryId === selected) && (!query || p.name.toLowerCase().includes(query)),
@@ -74,7 +81,7 @@ export function AdminMenu() {
 
   const upload = async (file?: File) => {
     if (!file) return;
-    const res = importCatalog(await file.text());
+    const res = await importCatalog(await file.text());
     toast(res.ok ? "Menu restored from backup" : res.error, res.ok ? "success" : "error");
     setMenuOpen(false);
   };
@@ -114,8 +121,7 @@ export function AdminMenu() {
                 <button
                   type="button"
                   onClick={() => {
-                    markAllAvailable();
-                    toast("Everything is back in stock");
+                    void act(markAllAvailable(), "Everything is back in stock");
                     setMenuOpen(false);
                   }}
                   className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-line"
@@ -140,10 +146,9 @@ export function AdminMenu() {
                   type="button"
                   onClick={() => {
                     if (!confirmReset) return setConfirmReset(true);
-                    resetCatalog();
+                    void act(resetCatalog(), "Menu reset to the original menu card");
                     setConfirmReset(false);
                     setMenuOpen(false);
-                    toast("Menu reset to the original menu card");
                   }}
                   className={cn(
                     "flex w-full items-center gap-3 rounded-xl px-3 py-2.5",
@@ -167,10 +172,10 @@ export function AdminMenu() {
         }
       />
 
-      <div className="grid gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
+      <div className="grid gap-6 xl:grid-cols-[15rem_minmax(0,1fr)]">
         {/* Categories */}
-        <nav aria-label="Categories" className="lg:sticky lg:top-24 lg:self-start">
-          <ul className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0">
+        <nav aria-label="Categories" className="min-w-0 xl:sticky xl:top-24 xl:self-start">
+          <ul className="no-scrollbar -mx-3 flex gap-2 overflow-x-auto px-3 min-[380px]:-mx-4 min-[380px]:px-4 sm:-mx-8 sm:px-8 xl:mx-0 xl:flex-col xl:gap-1 xl:overflow-visible xl:px-0">
             <li>
               <button
                 type="button"
@@ -179,7 +184,7 @@ export function AdminMenu() {
                   "flex w-full items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold whitespace-nowrap",
                   selected === "all"
                     ? "bg-coral text-white"
-                    : "border border-line text-muted hover:text-white lg:border-0",
+                    : "border border-line text-muted hover:text-white xl:border-0",
                 )}
               >
                 All items <span className="opacity-70">{products.length}</span>
@@ -191,10 +196,10 @@ export function AdminMenu() {
                   type="button"
                   onClick={() => setSelected(c.id)}
                   className={cn(
-                    "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-semibold whitespace-nowrap lg:pr-24",
+                    "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-semibold whitespace-nowrap xl:group-focus-within:pr-24 xl:group-hover:pr-24",
                     selected === c.id
                       ? "bg-coral text-white"
-                      : "border border-line text-muted hover:text-white lg:border-0",
+                      : "border border-line text-muted hover:text-white xl:border-0",
                   )}
                 >
                   <span className="relative size-8 shrink-0 overflow-hidden rounded-full bg-elevated">
@@ -209,10 +214,10 @@ export function AdminMenu() {
                   <span className="flex-1 truncate">{c.shortTitle}</span>
                   <span className="opacity-70">{count(c.id)}</span>
                 </button>
-                <span className="absolute top-1/2 right-2 hidden -translate-y-1/2 gap-0.5 group-hover:flex group-focus-within:flex lg:flex-row max-lg:!hidden">
+                <span className="absolute top-1/2 right-2 hidden -translate-y-1/2 gap-0.5 group-hover:flex group-focus-within:flex xl:flex-row max-xl:!hidden">
                   <button
                     type="button"
-                    onClick={() => moveCategory(c.id, -1)}
+                    onClick={() => void act(moveCategory(c.id, -1))}
                     disabled={i === 0}
                     aria-label={`Move ${c.title} up`}
                     className="flex size-7 items-center justify-center rounded-lg bg-elevated disabled:opacity-30"
@@ -221,7 +226,7 @@ export function AdminMenu() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => moveCategory(c.id, 1)}
+                    onClick={() => void act(moveCategory(c.id, 1))}
                     disabled={i === categories.length - 1}
                     aria-label={`Move ${c.title} down`}
                     className="flex size-7 items-center justify-center rounded-lg bg-elevated disabled:opacity-30"
@@ -248,7 +253,7 @@ export function AdminMenu() {
               onClick={() =>
                 setEditing({ kind: "category", category: record.categories.find((x) => x.id === selected) })
               }
-              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-coral-300 hover:underline lg:hidden"
+              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-coral-300 hover:underline xl:hidden"
             >
               <Pencil className="size-3.5" aria-hidden="true" /> Edit this category
             </button>
@@ -286,7 +291,7 @@ export function AdminMenu() {
                 const cat = categories.find((c) => c.id === p.categoryId);
                 return (
                   <li key={p.id} className="flex items-center gap-3 p-3 sm:gap-4 sm:p-4">
-                    <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-elevated">
+                    <span className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-elevated sm:size-14">
                       <Image
                         src={p.image?.src ?? MASCOT}
                         alt=""
@@ -301,7 +306,7 @@ export function AdminMenu() {
                         {p.diet && <DietMark diet={p.diet} />}
                         <span className={cn("font-semibold", !p.available && "text-muted line-through")}>{p.name}</span>
                         {p.badge && (
-                          <span className="rounded-md bg-coral px-2 py-0.5 text-[0.65rem] font-bold text-white uppercase">
+                          <span className="rounded-md bg-coral px-2 py-0.5 text-[0.72rem] font-bold text-white uppercase">
                             {p.badge}
                           </span>
                         )}
@@ -324,8 +329,7 @@ export function AdminMenu() {
                       checked={p.available}
                       label={`${p.name} in stock`}
                       onChange={(v) => {
-                        setAvailability(p.id, v);
-                        toast(v ? `${p.name} back in stock` : `${p.name} marked sold out`);
+                        void act(setAvailability(p.id, v), v ? `${p.name} back in stock` : `${p.name} marked sold out`);
                       }}
                     />
                     <span className="flex items-center gap-1">
@@ -333,7 +337,7 @@ export function AdminMenu() {
                         <span className="hidden flex-col sm:flex">
                           <button
                             type="button"
-                            onClick={() => moveProduct(p.id, -1)}
+                            onClick={() => void act(moveProduct(p.id, -1))}
                             aria-label={`Move ${p.name} up`}
                             className="flex size-6 items-center justify-center rounded text-muted hover:bg-elevated hover:text-white"
                           >
@@ -341,7 +345,7 @@ export function AdminMenu() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => moveProduct(p.id, 1)}
+                            onClick={() => void act(moveProduct(p.id, 1))}
                             aria-label={`Move ${p.name} down`}
                             className="flex size-6 items-center justify-center rounded text-muted hover:bg-elevated hover:text-white"
                           >
@@ -351,12 +355,12 @@ export function AdminMenu() {
                       )}
                       <button
                         type="button"
-                        onClick={() => {
-                          const copy = duplicateProduct(p.id);
+                        onClick={async () => {
+                          const copy = await duplicateProduct(p.id);
                           if (copy) {
                             toast("Item duplicated");
                             setEditing({ kind: "product", product: copy });
-                          }
+                          } else toast("Couldn't duplicate that item.", "error");
                         }}
                         aria-label={`Duplicate ${p.name}`}
                         className="hidden size-9 items-center justify-center rounded-lg border border-line hover:border-coral sm:flex"

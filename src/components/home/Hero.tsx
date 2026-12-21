@@ -37,25 +37,28 @@ export function Hero() {
       />
 
       <div className="container-x relative grid min-h-[100svh] items-center gap-14 pt-32 pb-32 lg:grid-cols-12 lg:gap-8 lg:pt-28">
-        <div className="lg:col-span-6 xl:col-span-6">
+        <div className="min-w-0 lg:col-span-6 xl:col-span-6">
           <p className="eyebrow rise text-coral" style={delay(0.15)}>
             Tilak Nagar · Janakpuri · New Delhi
           </p>
           <h1
             id="hero-title"
-            className="impact rise mt-6 text-[4.4rem] leading-[0.88] sm:text-8xl lg:text-[6.6rem] xl:text-[7.6rem]"
+            className="impact rise mt-6 text-[clamp(3.4rem,19vw,4.4rem)] leading-[0.88] sm:text-8xl lg:text-[5.6rem] xl:text-[7rem]"
             style={delay(0.25)}
           >
             Taste of <br />
             <span className="text-coral">Brotherhood</span>
           </h1>
-          <p className="rise mt-7 font-display text-xl font-bold text-white sm:text-2xl" style={delay(0.4)}>
+          <p
+            className="rise mt-7 font-display text-lg font-bold text-white min-[380px]:text-xl sm:text-2xl"
+            style={delay(0.4)}
+          >
             Good Food. Great Moments. Stronger Connections.
           </p>
           <p className="rise mt-4 max-w-lg text-base leading-relaxed text-muted sm:text-lg" style={delay(0.5)}>
             Discover delicious food, refreshing moments, and the warmth of togetherness at Partner&apos;s Cafe.
           </p>
-          <div className="rise mt-10 flex flex-wrap gap-4" style={delay(0.6)}>
+          <div className="rise mt-10 flex flex-wrap gap-3 sm:gap-4" style={delay(0.6)}>
             <ButtonLink
               href="/menu"
               size="lg"
@@ -87,7 +90,7 @@ export function Hero() {
         </div>
 
         {/* Editorial image composition */}
-        <div className="relative max-sm:hidden lg:col-span-6 xl:col-span-6">
+        <div className="relative min-w-0 max-sm:hidden lg:col-span-6 xl:col-span-6">
           <div className="rise relative mx-auto max-w-xl lg:mr-0 lg:ml-auto" style={delay(0.35)}>
             <HeroSlideshow
               slides={[IMAGES.food1, IMAGES.sandwiches, IMAGES.food2, IMAGES.cheesePull, IMAGES.friesAndCoffee]}

@@ -17,13 +17,15 @@ export function RequireAuth({ children }: { children: (user: User) => ReactNode 
     if (ready && !user) router.replace(`/login?next=${encodeURIComponent(pathname)}`);
   }, [ready, user, router, pathname]);
 
-  if (!ready || !user) {
-    return (
-      <div className="flex justify-center py-24" role="status">
-        <Loader2 className="size-7 animate-spin text-coral" aria-hidden="true" />
-        <span className="sr-only">Loading…</span>
-      </div>
-    );
-  }
+  if (!ready || !user) return <PageSpinner />;
   return <>{children(user)}</>;
+}
+
+export function PageSpinner() {
+  return (
+    <div className="flex justify-center py-24" role="status">
+      <Loader2 className="size-7 animate-spin text-coral" aria-hidden="true" />
+      <span className="sr-only">Loading…</span>
+    </div>
+  );
 }

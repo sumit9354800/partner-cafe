@@ -21,7 +21,15 @@ export type OptionGroup = {
 export type Photo =
   | { asset: string }
   | {
-      /** Compressed image as a data: URL */
+      /** Uploaded photo saved on the server, served from /api/photos/<upload> */
+      upload: string;
+      width: number;
+      height: number;
+      /** Tiny blurred preview as a data: URL */
+      blur: string;
+    }
+  | {
+      /** Freshly picked photo (compressed data: URL) — the server turns it into an upload when saved */
       data: string;
       width: number;
       height: number;
@@ -107,15 +115,15 @@ export type User = {
   id: string;
   name: string;
   email: string;
+  /** Empty for people who signed up with Google and haven't added one yet. */
   phone: string;
   createdAt: string;
   addresses: Address[];
-};
-
-/** Stored user record. The password hash never leaves the auth service. */
-export type StoredUser = User & {
-  passwordHash: string;
-  salt: string;
+  /** False for Google-only accounts (they can set a password from My account). */
+  hasPassword: boolean;
+  /** Signed in with Google at least once. */
+  google: boolean;
+  avatarUrl?: string;
 };
 
 /* ---------------------------------- Orders ---------------------------------- */
@@ -173,8 +181,6 @@ export type AdminAccount = {
   id: string;
   name: string;
   email: string;
-  passwordHash: string;
-  salt: string;
   createdAt: string;
 };
 

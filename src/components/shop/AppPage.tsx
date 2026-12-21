@@ -25,14 +25,14 @@ export function AppPage({
         {back && (
           <Link
             href={back.href}
-            className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-muted transition-colors hover:text-white"
+            className="mb-3 -ml-1 inline-flex min-h-10 items-center gap-1 px-1 text-sm font-semibold text-muted transition-colors hover:text-white"
           >
             <ChevronLeft className="size-4" aria-hidden="true" /> {back.label}
           </Link>
         )}
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="display text-4xl leading-tight sm:text-5xl">{title}</h1>
+          <div className="min-w-0">
+            <h1 className="display text-[2rem] leading-tight min-[380px]:text-4xl sm:text-5xl">{title}</h1>
             {subtitle && <p className="mt-2 text-muted">{subtitle}</p>}
           </div>
           {actions}

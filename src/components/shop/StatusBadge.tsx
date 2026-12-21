@@ -6,7 +6,7 @@ export function StatusBadge({ status, className }: { status: OrderStatus; classN
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold",
+        "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold whitespace-nowrap",
         STATUS_TONE[status],
         className,
       )}

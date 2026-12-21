@@ -38,8 +38,12 @@ export function Navbar() {
           : "border-b border-transparent bg-transparent py-5",
       )}
     >
-      <nav aria-label="Main" className="container-x flex items-center justify-between gap-6">
-        <Link href="/" className="flex items-center gap-3" aria-label="Partner's Cafe — home">
+      <nav aria-label="Main" className="container-x flex items-center justify-between gap-3 lg:gap-4">
+        <Link
+          href="/"
+          className="flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3"
+          aria-label="Partner's Cafe — home"
+        >
           <Image
             src={IMAGES.logo.src}
             alt=""
@@ -47,16 +51,18 @@ export function Navbar() {
             sizes="56px"
             className={cn(
               "rounded-xl ring-1 ring-line transition-all duration-500 ease-premium",
-              scrolled ? "size-11" : "size-14",
+              scrolled ? "size-10 sm:size-11" : "size-12 sm:size-14",
             )}
           />
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-xl text-white">Partner&apos;s Cafe</span>
-            <span className="mt-1 text-[0.62rem] font-semibold tracking-[0.3em] text-coral uppercase">West Delhi</span>
+          <span className="flex flex-col leading-none whitespace-nowrap">
+            <span className="font-display text-[1.05rem] text-white min-[380px]:text-lg sm:text-xl">
+              Partner&apos;s Cafe
+            </span>
+            <span className="mt-1 text-[0.7rem] font-semibold tracking-[0.24em] text-coral uppercase">West Delhi</span>
           </span>
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center lg:flex xl:gap-1">
           {NAV_ITEMS.map((item) => {
             const active = isActivePath(pathname, item.href);
             return (
@@ -65,7 +71,7 @@ export function Navbar() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "group relative px-4 py-2 text-sm font-medium tracking-wide transition-colors",
+                    "group relative px-2.5 py-2 text-sm font-medium tracking-wide whitespace-nowrap transition-colors xl:px-4",
                     active ? "text-coral" : "text-white/90 hover:text-white",
                   )}
                 >
@@ -73,7 +79,7 @@ export function Navbar() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "absolute inset-x-4 -bottom-0.5 h-px origin-left bg-coral transition-transform duration-500 ease-premium",
+                      "absolute inset-x-2.5 -bottom-0.5 h-px xl:inset-x-4 origin-left bg-coral transition-transform duration-500 ease-premium",
                       active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                     )}
                   />
@@ -83,7 +89,7 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <Link
             href={user ? "/account" : "/login"}
             aria-label={user ? `Your account, ${user.name}` : "Log in"}
@@ -100,7 +106,7 @@ export function Navbar() {
             {count > 0 && (
               <span
                 key={count}
-                className="animate-pop absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-coral px-1 text-[0.65rem] font-bold text-white"
+                className="animate-pop absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-coral px-1 text-[0.7rem] font-bold text-white"
               >
                 {count}
               </span>
@@ -108,7 +114,7 @@ export function Navbar() {
           </Link>
           <Link
             href="/menu"
-            className="hidden items-center gap-2 rounded-full bg-coral px-5 py-2.5 text-sm font-semibold text-white transition-all duration-500 ease-premium hover:bg-coral-600 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-coral px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition-all duration-500 ease-premium hover:bg-coral-600 sm:inline-flex"
           >
             Order Now
           </Link>

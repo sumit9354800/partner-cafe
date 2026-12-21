@@ -1,6 +1,11 @@
 import { rupees } from "@/lib/pricing";
 import type { Coupon, Order, Result } from "@/types/shop";
 
+/** Has this customer used the code on an order that wasn't cancelled? */
+export function usedCoupon(orders: Order[], code: string) {
+  return orders.some((o) => o.status !== "cancelled" && o.coupon?.code === code);
+}
+
 export function normaliseCode(code: string) {
   return code.trim().toUpperCase().replace(/\s+/g, "");
 }
@@ -17,23 +22,16 @@ export function describeCoupon(c: Coupon) {
   return `${off}${c.minOrder ? ` on orders above ${rupees(c.minOrder)}` : ""}`;
 }
 
-/** Checks a coupon for this cart and returns the discount in ₹. */
-export function evaluateCoupon(
-  coupon: Coupon | undefined,
-  itemTotal: number,
-  userId: string | undefined,
-  orders: Order[],
-): Result<number> {
+/**
+ * Checks a coupon for this cart and returns the discount in ₹.
+ * `alreadyUsed`: the customer has used this code before (matters for once-per-customer offers).
+ */
+export function evaluateCoupon(coupon: Coupon | undefined, itemTotal: number, alreadyUsed: boolean): Result<number> {
   if (!coupon || !coupon.active) return { ok: false, error: "This code isn't valid." };
   if (isExpired(coupon)) return { ok: false, error: "This offer has expired." };
   if (coupon.minOrder !== null && itemTotal < coupon.minOrder)
     return { ok: false, error: `Add ${rupees(coupon.minOrder - itemTotal)} more to use ${coupon.code}.` };
-  if (
-    coupon.oncePerCustomer &&
-    userId &&
-    orders.some((o) => o.userId === userId && o.status !== "cancelled" && o.coupon?.code === coupon.code)
-  )
-    return { ok: false, error: `You've already used ${coupon.code}.` };
+  if (coupon.oncePerCustomer && alreadyUsed) return { ok: false, error: `You've already used ${coupon.code}.` };
   let discount = coupon.type === "flat" ? coupon.value : Math.round((itemTotal * coupon.value) / 100);
   if (coupon.type === "percent" && coupon.maxDiscount !== null) discount = Math.min(discount, coupon.maxDiscount);
   return { ok: true, data: Math.min(discount, itemTotal) };

@@ -45,6 +45,11 @@ export const ASSET_CHOICES = Object.entries(IMAGES)
 export function resolvePhoto(photo: Photo | undefined, alt: string): SiteImage | undefined {
   if (!photo) return undefined;
   if ("asset" in photo) return (IMAGES as Record<string, SiteImage>)[photo.asset];
+  if ("upload" in photo)
+    return {
+      src: { src: `/api/photos/${photo.upload}`, width: photo.width, height: photo.height, blurDataURL: photo.blur },
+      alt,
+    };
   return {
     src: { src: photo.data, width: photo.width, height: photo.height, blurDataURL: photo.blur },
     alt,

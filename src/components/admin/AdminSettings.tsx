@@ -36,7 +36,7 @@ export function AdminSettings() {
   }));
   const [errors, setErrors] = useState<Partial<Record<FeeKey, string>>>({});
 
-  const saveFees = (e: FormEvent) => {
+  const saveFees = async (e: FormEvent) => {
     e.preventDefault();
     const patch: Partial<ShopSettings> = {};
     const errs: typeof errors = {};
@@ -48,8 +48,8 @@ export function AdminSettings() {
     }
     setErrors(errs);
     if (Object.keys(errs).length) return;
-    saveSettings(patch);
-    toast("Charges saved");
+    const res = await saveSettings(patch);
+    toast(res.ok ? "Charges saved" : res.error, res.ok ? "success" : "error");
   };
 
   return (
@@ -64,7 +64,9 @@ export function AdminSettings() {
                 <li key={l.id} className="flex items-center gap-4 py-4">
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold">{l.name}</span>
-                    <span className="block truncate text-xs text-muted">{l.full.replace(/, India$/, "")}</span>
+                    <span className="mt-0.5 block text-xs leading-relaxed text-muted">
+                      {l.full.replace(/, India$/, "")}
+                    </span>
                   </span>
                   <span className={open ? "text-xs font-semibold text-veg" : "text-xs font-semibold text-nonveg"}>
                     {open ? "Open" : "Paused"}
@@ -73,8 +75,12 @@ export function AdminSettings() {
                     checked={open}
                     label={`${l.name} taking orders`}
                     onChange={(v) => {
-                      saveSettings({ outletsOpen: { ...settings.outletsOpen, [l.id]: v } });
-                      toast(v ? `${l.name} is taking orders` : `${l.name} paused`);
+                      void saveSettings({ outletsOpen: { ...settings.outletsOpen, [l.id]: v } }).then((res) =>
+                        toast(
+                          res.ok ? (v ? `${l.name} is taking orders` : `${l.name} paused`) : res.error,
+                          res.ok ? "success" : "error",
+                        ),
+                      );
                     }}
                   />
                 </li>

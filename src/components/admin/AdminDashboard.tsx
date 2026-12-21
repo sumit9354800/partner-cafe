@@ -88,7 +88,10 @@ export function AdminDashboard() {
           <Panel
             title="Live orders"
             action={
-              <Link href="/admin/orders" className="text-sm font-semibold text-coral-300 hover:underline">
+              <Link
+                href="/admin/orders"
+                className="-my-2 inline-flex min-h-10 items-center text-sm font-semibold text-coral-300 hover:underline"
+              >
                 All orders →
               </Link>
             }

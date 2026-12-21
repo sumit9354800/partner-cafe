@@ -165,7 +165,7 @@ function CustomiseSheet({ product, onClose }: { product: Product; onClose: () =>
             <fieldset key={group.id} className="mt-6">
               <legend className="mb-3 flex w-full items-center justify-between text-xs font-semibold tracking-[0.2em] text-muted uppercase">
                 {group.label}
-                <span className="rounded-full bg-elevated px-2 py-0.5 text-[0.6rem] tracking-wider">Required</span>
+                <span className="rounded-full bg-elevated px-2 py-0.5 text-[0.7rem] tracking-wider">Required</span>
               </legend>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {group.values.map((value) => {

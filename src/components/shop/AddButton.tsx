@@ -17,7 +17,7 @@ function Frame({ children, note, className }: { children: ReactNode; note?: stri
     <div className={cn("flex flex-col items-center", className)}>
       {children}
       <span
-        className={cn("mt-1 text-[0.65rem] leading-4 font-semibold text-muted", !note && "invisible")}
+        className={cn("mt-1 text-[0.72rem] leading-4 font-semibold text-muted", !note && "invisible")}
         aria-hidden={!note}
       >
         {note ?? "–"}
@@ -40,7 +40,7 @@ export function AddButton({ product, className }: { product: Product; className?
 
   const pill = (label: string) => (
     <Frame className={className}>
-      <span className="inline-flex h-10 min-w-[6rem] items-center justify-center rounded-xl border border-dashed border-line px-3 text-xs font-semibold text-muted">
+      <span className="inline-flex h-10 min-w-[5.5rem] min-[400px]:min-w-[6rem] items-center justify-center rounded-xl border border-dashed border-line px-3 text-xs font-semibold text-muted">
         {label}
       </span>
     </Frame>
@@ -72,7 +72,7 @@ export function AddButton({ product, className }: { product: Product; className?
           onDecrement={removeOne}
           onIncrement={addOne}
           max={customisable ? undefined : STORE.maxQtyPerLine}
-          className="min-w-[6rem] justify-between"
+          className="min-w-[5.5rem] min-[400px]:min-w-[6rem] justify-between"
         />
       </Frame>
     );
@@ -84,7 +84,7 @@ export function AddButton({ product, className }: { product: Product; className?
         type="button"
         onClick={addOne}
         aria-label={`Add ${product.name}`}
-        className="group inline-flex h-10 min-w-[6rem] items-center justify-center gap-1.5 rounded-xl bg-coral px-4 font-display text-[0.95rem] font-bold tracking-wide text-white transition-colors duration-200 hover:bg-coral-600 active:scale-95"
+        className="group inline-flex h-10 min-w-[5.5rem] min-[400px]:min-w-[6rem] items-center justify-center gap-1.5 rounded-xl bg-coral px-4 font-display text-[0.95rem] font-bold tracking-wide text-white transition-colors duration-200 hover:bg-coral-600 active:scale-95"
       >
         ADD
         <Plus className="size-4 transition-transform group-hover:rotate-90" aria-hidden="true" />

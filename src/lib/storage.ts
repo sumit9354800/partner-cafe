@@ -64,14 +64,136 @@ export function createPersistentStore<T>(key: string, initial: T): PersistentSto
   return { get, getServer: () => initial, set, subscribe };
 }
 
-/** Random id that is good enough for client-side records. */
-export function uid(prefix = "") {
-  const bytes = new Uint8Array(8);
-  crypto.getRandomValues(bytes);
-  return prefix + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+/* ------------------------------ Server data -------------------------------- */
+
+export type RemoteState<T> = {
+  data: T;
+  /** True after the first answer from the server (or once we know we're logged out). */
+  loaded: boolean;
+  error?: string;
+};
+
+export type RemoteStore<T> = PersistentStore<RemoteState<T>> & {
+  /** Asks the server again now. Calls made at the same time share one request. */
+  refresh: () => Promise<void>;
+  /** Updates the local copy straight away (after a successful change, or optimistically). */
+  setData: (next: T | ((prev: T) => T)) => void;
+  /** Back to the empty value, e.g. after logging out. */
+  reset: () => void;
+};
+
+type LoadResult<T> = { ok: true; data: T } | { ok: false; error: string; status?: number };
+
+/**
+ * In-memory store for data that lives on the server. It loads when the first
+ * component starts using it, refreshes every `pollMs` while in use (and when
+ * the tab comes back into view), and shares one copy between all components.
+ */
+export function createRemoteStore<T>(opts: {
+  load: (prev: T) => Promise<LoadResult<T>>;
+  initial: T;
+  /** Refresh interval while something is using the store. */
+  pollMs?: number;
+  /** Keep refreshing while the tab is in the background (the admin alarm needs this). */
+  pollHidden?: boolean;
+}): RemoteStore<T> {
+  const empty: RemoteState<T> = { data: opts.initial, loaded: false };
+  let state = empty;
+  let lastLoad = 0;
+  let inflight: Promise<void> | null = null;
+  let timer: ReturnType<typeof setInterval> | undefined;
+  const listeners = new Set<() => void>();
+
+  const emit = () => listeners.forEach((l) => l());
+  const set = (next: RemoteState<T> | ((prev: RemoteState<T>) => RemoteState<T>)) => {
+    state = typeof next === "function" ? next(state) : next;
+    emit();
+  };
+
+  const refresh = () => {
+    if (!inflight) {
+      inflight = opts
+        .load(state.data)
+        .then((res) => {
+          lastLoad = Date.now();
+          if (res.ok) set({ data: res.data, loaded: true });
+          else if (res.status === 401) set({ data: opts.initial, loaded: true });
+          else set((s) => ({ ...s, loaded: true, error: res.error }));
+        })
+        .finally(() => {
+          inflight = null;
+        });
+    }
+    return inflight;
+  };
+
+  const stale = () => Date.now() - lastLoad > Math.min(opts.pollMs ?? 30_000, 30_000);
+  const onVisible = () => {
+    if (document.visibilityState === "visible" && stale()) void refresh();
+  };
+
+  const subscribe = (listener: () => void) => {
+    listeners.add(listener);
+    if (listeners.size === 1 && typeof window !== "undefined") {
+      if (!state.loaded || stale()) void refresh();
+      if (opts.pollMs)
+        timer = setInterval(() => {
+          if (opts.pollHidden || document.visibilityState === "visible") void refresh();
+        }, opts.pollMs);
+      document.addEventListener("visibilitychange", onVisible);
+    }
+    return () => {
+      listeners.delete(listener);
+      if (listeners.size === 0 && typeof window !== "undefined") {
+        clearInterval(timer);
+        document.removeEventListener("visibilitychange", onVisible);
+      }
+    };
+  };
+
+  return {
+    get: () => state,
+    getServer: () => empty,
+    set,
+    subscribe,
+    refresh,
+    setData: (next) =>
+      set((s) => ({ ...s, loaded: true, data: typeof next === "function" ? (next as (p: T) => T)(s.data) : next })),
+    reset: () => {
+      lastLoad = 0;
+      set({ data: opts.initial, loaded: true });
+    },
+  };
 }
 
-/** Simulated network delay so the UI behaves like it will with a real API. */
-export function delay(ms = 450) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+/** A read-only slice of another store (e.g. just the menu out of the shop data). */
+export function deriveStore<S, T>(source: PersistentStore<S>, pick: (s: S) => T): PersistentStore<T> {
+  let lastSource: S | undefined;
+  let lastValue: T;
+  let lastServerSource: S | undefined;
+  let lastServerValue: T;
+  const get = () => {
+    const s = source.get();
+    if (s !== lastSource) {
+      lastSource = s;
+      lastValue = pick(s);
+    }
+    return lastValue;
+  };
+  const getServer = () => {
+    const s = source.getServer();
+    if (s !== lastServerSource) {
+      lastServerSource = s;
+      lastServerValue = pick(s);
+    }
+    return lastServerValue;
+  };
+  return {
+    get,
+    getServer,
+    set: () => {
+      throw new Error("Derived stores are read-only");
+    },
+    subscribe: source.subscribe,
+  };
 }

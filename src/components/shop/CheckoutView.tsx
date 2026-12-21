@@ -9,9 +9,9 @@ import { LOCATIONS } from "@/lib/constants";
 import { computeTotals, rupees, shortfallForDelivery } from "@/lib/pricing";
 import { validateEmail, validateName, validatePhone } from "@/lib/shop-validation";
 import { cn } from "@/lib/utils";
-import { useCart, usePrefs, useSettings, useStore } from "@/hooks/useShop";
-import { couponsStore, ordersStore } from "@/services/stores";
-import { evaluateCoupon } from "@/lib/coupons";
+import { useAuth, useCart, useMyOrders, usePrefs, useSettings, useStore } from "@/hooks/useShop";
+import { couponsStore } from "@/services/stores";
+import { evaluateCoupon, usedCoupon } from "@/lib/coupons";
 import { CouponBox } from "@/components/shop/CouponBox";
 import { placeOrder } from "@/services/orders";
 import type { User } from "@/types/shop";
@@ -46,6 +46,7 @@ export function CheckoutView() {
 
 function Checkout({ user }: { user: User }) {
   const router = useRouter();
+  const { updateProfile } = useAuth();
   const toast = useToast();
   const { lines, items, itemTotal, count, clear } = useCart();
   const { fulfilment, outletId } = usePrefs();
@@ -60,7 +61,7 @@ function Checkout({ user }: { user: User }) {
   const [error, setError] = useState<string>();
   const [couponCode, setCouponCode] = useState<string | null>(null);
   const coupons = useStore(couponsStore);
-  const allOrders = useStore(ordersStore);
+  const myOrders = useMyOrders();
   const [busy, setBusy] = useState(false);
 
   const address = useMemo(
@@ -71,8 +72,7 @@ function Checkout({ user }: { user: User }) {
     ? evaluateCoupon(
         coupons.find((c) => c.code === couponCode),
         itemTotal,
-        user.id,
-        allOrders,
+        usedCoupon(myOrders, couponCode),
       )
     : null;
   const discount = couponResult?.ok ? couponResult.data : 0;
@@ -118,12 +118,11 @@ function Checkout({ user }: { user: User }) {
     }
     setBusy(true);
     const res = await placeOrder({
-      userId: user.id,
       lines,
       fulfilment,
       outletId: outlet.id,
-      address: fulfilment === "delivery" ? address : undefined,
-      contact,
+      addressId: fulfilment === "delivery" ? address?.id : undefined,
+      contact: { name: contact.name, phone: contact.phone },
       instructions: instructions.trim() || undefined,
       couponCode: couponResult?.ok ? (couponCode ?? undefined) : undefined,
     });
@@ -133,6 +132,8 @@ function Checkout({ user }: { user: User }) {
       toast(res.error, "error");
       return;
     }
+    // Google sign-ups have no mobile number yet: keep the one they just typed for next time
+    if (!user.phone) void updateProfile(user.id, { name: user.name, phone: contact.phone });
     clear();
     router.push(`/orders/${res.data.id}?placed=1`);
   };
@@ -142,7 +143,7 @@ function Checkout({ user }: { user: User }) {
       type="button"
       onClick={submit}
       disabled={busy || short > 0 || !outletOpen}
-      className="flex h-14 w-full items-center justify-between rounded-xl bg-coral px-6 font-display text-base font-bold text-white transition-colors hover:bg-coral-600 disabled:opacity-60"
+      className="flex h-14 w-full items-center justify-between gap-3 rounded-xl bg-coral px-5 font-display text-base font-bold whitespace-nowrap text-white sm:px-6 transition-colors hover:bg-coral-600 disabled:opacity-60"
     >
       <span className="tabular-nums">{rupees(totals.grandTotal)}</span>
       <span className="flex items-center gap-2">
@@ -260,12 +261,14 @@ function Checkout({ user }: { user: User }) {
               />
               <Field
                 className="sm:col-span-2"
-                label="Email (for your order receipt)"
+                label="Email"
                 type="email"
                 value={contact.email}
-                onChange={(e) => setContact((c) => ({ ...c, email: e.target.value }))}
+                readOnly
+                aria-readonly="true"
                 error={contactErrors.email}
                 autoComplete="email"
+                hint="Your order confirmation and status updates are emailed here."
               />
               <Field
                 className="sm:col-span-2"
@@ -280,7 +283,7 @@ function Checkout({ user }: { user: User }) {
           </Step>
 
           <Step n={4} title="Offers">
-            <CouponBox itemTotal={itemTotal} userId={user.id} code={couponCode} onChange={setCouponCode} />
+            <CouponBox itemTotal={itemTotal} code={couponCode} onChange={setCouponCode} />
           </Step>
 
           <Step n={5} title="Payment">
@@ -343,10 +346,9 @@ function Checkout({ user }: { user: User }) {
       </div>
 
       {/* Sticky place-order bar on phones */}
-      <div className="fixed inset-x-0 bottom-16 z-30 border-t border-line bg-night/95 p-3 backdrop-blur-md lg:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t border-line bg-night/95 p-3 backdrop-blur-md lg:hidden">
         {placeButton}
       </div>
-      <div className="h-20 lg:hidden" aria-hidden="true" />
     </AppPage>
   );
 }

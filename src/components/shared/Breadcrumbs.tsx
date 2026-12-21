@@ -22,7 +22,10 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                   </span>
                 ) : (
                   <>
-                    <Link href={crumb.path} className="transition-colors hover:text-white">
+                    <Link
+                      href={crumb.path}
+                      className="-my-2 inline-flex min-h-8 items-center transition-colors hover:text-white"
+                    >
                       {crumb.name}
                     </Link>
                     <ChevronRight className="size-3 opacity-50" aria-hidden="true" />

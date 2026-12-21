@@ -44,6 +44,16 @@
 }
 
 @layer base {
+  /* A grid with no explicit columns gets one column that may shrink below its content
+     (the browser default "auto" lets wide children such as scrollers push the page sideways). */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
@@ -77,7 +87,7 @@
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-7xl px-4 min-[380px]:px-5 sm:px-8 lg:px-12;
   }
   .eyebrow {
     @apply inline-flex items-center gap-3 font-display text-[0.8rem] font-semibold tracking-[0.12em] uppercase;

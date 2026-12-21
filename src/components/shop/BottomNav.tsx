@@ -32,7 +32,7 @@ export function BottomNav() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex h-16 flex-col items-center justify-center gap-1 text-[0.68rem] font-semibold transition-colors",
+                  "relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold transition-colors",
                   active ? "text-white" : "text-muted hover:text-white",
                 )}
               >
@@ -42,7 +42,7 @@ export function BottomNav() {
                   {href === "/cart" && count > 0 && (
                     <span
                       key={count}
-                      className="animate-pop absolute -top-2 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-coral px-1 text-[0.6rem] font-bold text-white"
+                      className="animate-pop absolute -top-2 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-coral px-1 text-[0.68rem] font-bold text-white"
                     >
                       {count}
                       <span className="sr-only"> items in cart</span>

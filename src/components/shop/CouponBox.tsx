@@ -2,32 +2,30 @@
 
 import { useMemo, useState } from "react";
 import { BadgePercent, Check, X } from "lucide-react";
-import { describeCoupon, evaluateCoupon, isExpired, normaliseCode } from "@/lib/coupons";
+import { describeCoupon, evaluateCoupon, isExpired, normaliseCode, usedCoupon } from "@/lib/coupons";
 import { rupees } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
-import { useStore } from "@/hooks/useShop";
-import { couponsStore, ordersStore } from "@/services/stores";
+import { useMyOrders, useStore } from "@/hooks/useShop";
+import { couponsStore } from "@/services/stores";
 
 /** Coupon entry + list of available offers. Reports the applied code and discount upward. */
 export function CouponBox({
   itemTotal,
-  userId,
   code,
   onChange,
 }: {
   itemTotal: number;
-  userId: string;
   code: string | null;
   onChange: (code: string | null) => void;
 }) {
   const coupons = useStore(couponsStore);
-  const orders = useStore(ordersStore);
+  const orders = useMyOrders();
   const [draft, setDraft] = useState("");
   const [error, setError] = useState<string>();
   const offers = useMemo(() => coupons.filter((c) => c.active && !isExpired(c)), [coupons]);
 
   const applied = code ? coupons.find((c) => c.code === code) : undefined;
-  const result = applied ? evaluateCoupon(applied, itemTotal, userId, orders) : null;
+  const result = applied ? evaluateCoupon(applied, itemTotal, usedCoupon(orders, applied.code)) : null;
 
   const apply = (raw: string) => {
     const c = normaliseCode(raw);
@@ -35,8 +33,7 @@ export function CouponBox({
     const res = evaluateCoupon(
       coupons.find((x) => x.code === c),
       itemTotal,
-      userId,
-      orders,
+      usedCoupon(orders, c),
     );
     if (!res.ok) {
       setError(res.error);
@@ -118,7 +115,7 @@ export function CouponBox({
               <button
                 type="button"
                 onClick={() => apply(c.code)}
-                className="text-sm font-bold text-coral-300 hover:underline"
+                className="-my-2 inline-flex min-h-10 shrink-0 items-center px-2 text-sm font-bold text-coral-300 hover:underline"
               >
                 Apply
               </button>

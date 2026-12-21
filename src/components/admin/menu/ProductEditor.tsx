@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Plus, Trash2, X } from "lucide-react";
+import { Loader2, Plus, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { slugify } from "@/lib/catalog";
 import { saveProduct, deleteProduct, variantKey } from "@/services/catalog-admin";
@@ -57,6 +57,7 @@ export function ProductEditor({
   );
   const [error, setError] = useState<{ field?: string; message: string }>();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   const options: OptionGroup[] = useMemo(() => {
     if (mode === "single") return [];
@@ -66,8 +67,10 @@ export function ProductEditor({
 
   const setPrice = (key: string, v: string) => setPrices((p) => ({ ...p, [key]: v.replace(/[^\d]/g, "").slice(0, 5) }));
 
-  const save = () => {
-    const res = saveProduct({
+  const save = async () => {
+    if (busy) return;
+    setBusy(true);
+    const res = await saveProduct({
       id: product?.id,
       name,
       categoryId,
@@ -81,6 +84,7 @@ export function ProductEditor({
       prices: atOutlet ? {} : prices,
       priceNote: atOutlet ? priceNote : undefined,
     });
+    setBusy(false);
     if (!res.ok) {
       setError({ field: res.field, message: res.error });
       return;
@@ -92,9 +96,10 @@ export function ProductEditor({
   const remove = () => {
     if (!product) return;
     if (!confirmDelete) return setConfirmDelete(true);
-    deleteProduct(product.id);
-    toast(`${product.name} deleted`);
     onClose();
+    void deleteProduct(product.id).then((res) =>
+      toast(res.ok ? `${product.name} deleted` : res.error, res.ok ? "success" : "error"),
+    );
   };
 
   const priceInput = (key: string, label: string) => (
@@ -123,8 +128,10 @@ export function ProductEditor({
           <button
             type="button"
             onClick={save}
-            className="h-12 rounded-xl bg-coral px-7 font-display font-bold text-white hover:bg-coral-600"
+            disabled={busy}
+            className="inline-flex h-12 items-center gap-2 rounded-xl bg-coral px-7 font-display font-bold text-white hover:bg-coral-600 disabled:opacity-60"
           >
+            {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
             {product ? "Save changes" : "Add item"}
           </button>
           <button
@@ -444,7 +451,11 @@ function PriceGrid({
   const [rows, cols] = options;
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[28rem] border-separate border-spacing-2 text-sm">
+      <table
+        className="w-full border-separate border-spacing-1.5 text-sm sm:border-spacing-2"
+        // Room for the row labels plus about 5.5rem per price column; wider grids scroll sideways
+        style={{ minWidth: `${4.5 + cols.values.length * 5.5}rem` }}
+      >
         <thead>
           <tr>
             <th className="text-left text-xs font-semibold text-muted">

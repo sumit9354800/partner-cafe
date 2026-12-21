@@ -8,16 +8,15 @@ import { findProduct, resolveCatalog } from "@/lib/catalog";
 import {
   cartStore,
   catalogStore,
-  ordersStore,
+  meStore,
+  myOrdersStore,
   prefsStore,
-  sessionStore,
   settingsStore,
-  usersStore,
+  shopStore,
 } from "@/services/stores";
 import { resolveSettings } from "@/lib/settings";
 import * as authApi from "@/services/auth";
-import { ordersForUser } from "@/services/orders";
-import type { FulfilmentMode, User } from "@/types/shop";
+import type { FulfilmentMode } from "@/types/shop";
 
 export function useStore<T>(store: PersistentStore<T>) {
   return useSyncExternalStore(store.subscribe, store.get, store.getServer);
@@ -37,21 +36,12 @@ export function useHydrated() {
 /* ----------------------------------- Auth ----------------------------------- */
 
 export function useAuth() {
-  const hydrated = useHydrated();
-  const session = useStore(sessionStore);
-  const users = useStore(usersStore);
-
-  const user: User | null = useMemo(() => {
-    if (!session) return null;
-    const u = users.find((x) => x.id === session.userId);
-    if (!u) return null;
-    return { id: u.id, name: u.name, email: u.email, phone: u.phone, createdAt: u.createdAt, addresses: u.addresses };
-  }, [session, users]);
-
+  const me = useStore(meStore);
   return {
     /** True once we know whether someone is logged in. */
-    ready: hydrated,
-    user,
+    ready: me.loaded,
+    user: me.data,
+    googleLoginUrl: authApi.googleLoginUrl,
     register: authApi.register,
     login: authApi.login,
     logout: authApi.logout,
@@ -124,8 +114,18 @@ export function usePrefs() {
 
 export function useMyOrders() {
   const { user } = useAuth();
-  const orders = useStore(ordersStore);
-  return useMemo(() => (user ? ordersForUser(orders, user.id) : []), [orders, user]);
+  const orders = useStore(myOrdersStore);
+  return useMemo(() => (user ? orders.data : []), [orders.data, user]);
+}
+
+/** Whether the customer's orders have loaded at least once (to avoid flashing "no orders"). */
+export function useMyOrdersLoaded() {
+  return useStore(myOrdersStore).loaded;
+}
+
+/** Which sign-in options the server has switched on. */
+export function useFeatures() {
+  return useStore(shopStore).data.features;
 }
 
 /* ------------------------ Settings & availability --------------------------- */

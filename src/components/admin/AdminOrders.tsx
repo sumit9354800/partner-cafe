@@ -70,7 +70,7 @@ export function AdminOrders() {
       <div
         role="tablist"
         aria-label="Order status"
-        className="no-scrollbar -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0"
+        className="no-scrollbar -mx-3 mb-4 flex gap-2 overflow-x-auto px-3 min-[380px]:-mx-4 min-[380px]:px-4 sm:mx-0 sm:px-0"
       >
         {TABS.map((t) => {
           const count = orders.filter(t.match).length;

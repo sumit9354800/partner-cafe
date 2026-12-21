@@ -10,11 +10,11 @@ import { CONTACT, LINKS, LOCATIONS, whatsappLink } from "@/lib/constants";
 import { formatDateTime, STATUS_HINT, STATUS_LABEL, statusSteps } from "@/lib/order-status";
 import { rupees } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
-import { useMyOrders } from "@/hooks/useShop";
+import { useFeatures, useMyOrders, useMyOrdersLoaded } from "@/hooks/useShop";
 import { canCancel, cancelOrder } from "@/services/orders";
 import type { Order } from "@/types/shop";
 import { AppPage } from "@/components/shop/AppPage";
-import { RequireAuth } from "@/components/shop/RequireAuth";
+import { PageSpinner, RequireAuth } from "@/components/shop/RequireAuth";
 import { EmptyState } from "@/components/shop/EmptyState";
 import { StatusBadge } from "@/components/shop/StatusBadge";
 import { BillDetails } from "@/components/shop/BillDetails";
@@ -56,15 +56,17 @@ function OrderDetail() {
   const params = useSearchParams();
   const justPlaced = params.get("placed") === "1";
   const orders = useMyOrders();
+  const loaded = useMyOrdersLoaded();
   const order = orders.find((o) => o.id === decodeURIComponent(id));
 
+  if (!order && !loaded) return <PageSpinner />;
   if (!order) {
     return (
       <AppPage title="Order not found" back={{ href: "/orders", label: "Your orders" }}>
         <EmptyState
           icon={<ReceiptText className="size-7" aria-hidden="true" />}
           title="We couldn't find this order"
-          text="It may belong to a different account or browser."
+          text="It may belong to a different account."
           action={
             <Link href="/orders" className="rounded-2xl bg-elevated px-6 py-3.5 font-bold text-white">
               See your orders
@@ -77,7 +79,15 @@ function OrderDetail() {
 
   return (
     <AppPage
-      title={justPlaced ? "Order placed!" : `Order ${order.id}`}
+      title={
+        justPlaced ? (
+          "Order placed!"
+        ) : (
+          <>
+            Order <span className="whitespace-nowrap">{order.id}</span>
+          </>
+        )
+      }
       subtitle={justPlaced ? `Order ${order.id} · ${formatDateTime(order.createdAt)}` : formatDateTime(order.createdAt)}
       back={{ href: "/orders", label: "Your orders" }}
       actions={<StatusBadge status={order.status} className="text-sm" />}
@@ -116,6 +126,7 @@ function OrderDetail() {
 }
 
 function PlacedBanner({ order }: { order: Order }) {
+  const features = useFeatures();
   return (
     <m.div
       initial={{ opacity: 0, y: 16 }}
@@ -135,7 +146,9 @@ function PlacedBanner({ order }: { order: Order }) {
         <p className="mt-1 text-sm text-muted">
           {STORE.demoMode
             ? "Your order is saved. Online ordering is still in preview, so please also send it to the cafe on WhatsApp so they receive it."
-            : "The cafe will confirm your order shortly."}
+            : features.email
+              ? `The cafe will confirm your order shortly. We've emailed the details to ${order.contact.email}.`
+              : "The cafe will confirm your order shortly."}
         </p>
       </div>
       {STORE.demoMode && (
@@ -222,7 +235,7 @@ function OrderSide({ order }: { order: Order }) {
   const cancel = async () => {
     if (!confirming) return setConfirming(true);
     setBusy(true);
-    const res = await cancelOrder(order.id, order.userId);
+    const res = await cancelOrder(order.id);
     setBusy(false);
     setConfirming(false);
     toast(res.ok ? "Order cancelled" : res.error, res.ok ? "success" : "error");

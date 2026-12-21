@@ -82,7 +82,11 @@ export function Switch({
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={cn("relative h-6 w-11 shrink-0 rounded-full transition-colors", checked ? "bg-veg" : "bg-line")}
+      className={cn(
+        // The ::before layer widens the touch area to 44px without changing the look
+        "relative h-6 w-11 shrink-0 rounded-full transition-colors before:absolute before:-inset-x-1 before:-inset-y-2.5 before:content-['']",
+        checked ? "bg-veg" : "bg-line",
+      )}
     >
       <span
         className={cn(

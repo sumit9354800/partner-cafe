@@ -11,11 +11,26 @@ import { Portal } from "@/components/shop/Portal";
 
 const HIDE_ON = ["/cart", "/checkout", "/login", "/register"];
 
+/** Whether the floating cart bar is showing (phones and tablets only). */
+export function useCartBarVisible() {
+  const { count } = useCart();
+  const pathname = usePathname();
+  return count > 0 && !HIDE_ON.some((p) => pathname.startsWith(p)) && !pathname.startsWith("/orders/");
+}
+
+/** Keeps the end of the page clear of the floating cart bar. */
+export function CartBarSpacer() {
+  const visible = useCartBarVisible();
+  const { count } = useCart();
+  // Checkout has its own sticky "Place order" bar in the same spot
+  const checkoutBar = usePathname() === "/checkout" && count > 0;
+  return visible || checkoutBar ? <div className="h-20 lg:hidden" aria-hidden="true" /> : null;
+}
+
 /** Floating "View cart" bar shown while browsing, on phones and tablets. */
 export function CartBar() {
   const { count, itemTotal } = useCart();
-  const pathname = usePathname();
-  const visible = count > 0 && !HIDE_ON.some((p) => pathname.startsWith(p)) && !pathname.startsWith("/orders/");
+  const visible = useCartBarVisible();
   return (
     <Portal>
       <AnimatePresence>
@@ -25,22 +40,22 @@ export function CartBar() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 80, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed right-[4.6rem] bottom-[4.9rem] left-3 z-40 lg:hidden"
+            className="fixed inset-x-3 bottom-[calc(4.6rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-xl sm:inset-x-6 lg:hidden"
           >
             <Link
               href="/cart"
-              className="flex items-center justify-between rounded-xl bg-coral px-5 py-3.5 font-display text-white"
+              className="flex h-[3.75rem] items-center justify-between gap-3 rounded-xl bg-coral px-4 font-display text-white sm:px-5"
             >
-              <span className="flex items-center gap-3">
+              <span className="flex min-w-0 items-center gap-3">
                 <ShoppingBag className="size-5" aria-hidden="true" />
-                <span className="leading-tight">
-                  <span className="block text-sm font-bold">
+                <span className="min-w-0 leading-tight">
+                  <span className="block truncate text-sm font-bold">
                     {count} item{count > 1 ? "s" : ""} · {rupees(itemTotal)}
                   </span>
-                  <span className="block text-[0.7rem] opacity-80">Extra charges may apply</span>
+                  <span className="block truncate text-xs opacity-85">Extra charges may apply</span>
                 </span>
               </span>
-              <span className="flex items-center gap-1 text-sm font-bold">
+              <span className="flex shrink-0 items-center gap-1 text-sm font-bold whitespace-nowrap">
                 View cart <ChevronRight className="size-4" aria-hidden="true" />
               </span>
             </Link>

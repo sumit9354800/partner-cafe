@@ -6,7 +6,7 @@ import { describeCoupon, isExpired } from "@/lib/coupons";
 import { rupees } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 import { useStore } from "@/hooks/useShop";
-import { couponsStore, ordersStore } from "@/services/stores";
+import { adminCouponsStore, adminOrdersStore } from "@/services/stores";
 import { deleteCoupon, saveCoupon, toggleCoupon } from "@/services/coupons-admin";
 import type { Coupon } from "@/types/shop";
 import { AdminPageHeader, Switch } from "@/components/admin/ui";
@@ -16,8 +16,8 @@ import { useToast } from "@/components/shop/Toaster";
 
 /** Coupon / offer codes the customer can apply at checkout. */
 export function AdminOffers() {
-  const coupons = useStore(couponsStore);
-  const orders = useStore(ordersStore);
+  const coupons = useStore(adminCouponsStore).data;
+  const orders = useStore(adminOrdersStore).data;
   const toast = useToast();
   const [editing, setEditing] = useState<Coupon | "new" | null>(null);
   const [confirm, setConfirm] = useState<string | null>(null);
@@ -61,17 +61,20 @@ export function AdminOffers() {
               <li
                 key={c.id}
                 className={cn(
-                  "flex items-start gap-4 rounded-2xl border bg-surface p-5",
+                  "flex flex-col gap-3 rounded-2xl border bg-surface p-4 sm:p-5",
                   c.active && !expired ? "border-line" : "border-line opacity-70",
                 )}
               >
-                <span className="rounded-lg bg-coral px-3 py-1.5 font-display text-sm font-bold tracking-wider text-white">
-                  {c.code}
+                <span className="flex items-center gap-3">
+                  <span className="min-w-0 truncate rounded-lg bg-coral px-3 py-1.5 font-display text-sm font-bold tracking-wider text-white">
+                    {c.code}
+                  </span>
+                  <span className="min-w-0 flex-1 font-semibold">{describeCoupon(c)}</span>
+                  <Switch checked={c.active} label={`${c.code} active`} onChange={(v) => void toggleCoupon(c.id, v)} />
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-semibold">{describeCoupon(c)}</span>
-                  {c.description && <span className="block text-sm text-muted">{c.description}</span>}
-                  <span className="mt-2 block text-xs text-muted">
+                {c.description && <span className="block text-sm text-muted">{c.description}</span>}
+                <span className="flex flex-wrap items-end justify-between gap-3">
+                  <span className="min-w-0 text-xs leading-relaxed text-muted">
                     {expired
                       ? "Expired"
                       : c.expiresOn
@@ -80,15 +83,12 @@ export function AdminOffers() {
                     {c.oncePerCustomer ? " · once per customer" : ""} · used {u?.uses ?? 0}× · {rupees(u?.given ?? 0)}{" "}
                     given
                   </span>
-                </span>
-                <span className="flex flex-col items-end gap-3">
-                  <Switch checked={c.active} label={`${c.code} active`} onChange={(v) => toggleCoupon(c.id, v)} />
-                  <span className="flex gap-1">
+                  <span className="flex shrink-0 gap-1">
                     <button
                       type="button"
                       onClick={() => setEditing(c)}
                       aria-label={`Edit ${c.code}`}
-                      className="flex size-9 items-center justify-center rounded-lg border border-line hover:border-coral"
+                      className="flex size-10 items-center justify-center rounded-lg border border-line hover:border-coral"
                     >
                       <Pencil className="size-4" aria-hidden="true" />
                     </button>
@@ -96,14 +96,14 @@ export function AdminOffers() {
                       type="button"
                       onClick={() => {
                         if (confirm !== c.id) return setConfirm(c.id);
-                        deleteCoupon(c.id);
+                        void deleteCoupon(c.id);
                         setConfirm(null);
                         toast(`${c.code} deleted`);
                       }}
                       onBlur={() => setConfirm(null)}
                       aria-label={confirm === c.id ? `Tap again to delete ${c.code}` : `Delete ${c.code}`}
                       className={cn(
-                        "flex h-9 items-center justify-center rounded-lg border px-2.5",
+                        "flex h-10 min-w-10 items-center justify-center rounded-lg border px-2.5",
                         confirm === c.id
                           ? "border-nonveg bg-nonveg text-white"
                           : "border-line text-nonveg hover:border-nonveg",
@@ -146,8 +146,11 @@ function CouponEditor({ coupon, onClose }: { coupon?: Coupon; onClose: () => voi
   const [error, setError] = useState<{ field?: string; message: string }>();
   const num = (s: string) => (s.trim() === "" ? null : Number(s.replace(/\D/g, "")));
 
-  const save = () => {
-    const res = saveCoupon({
+  const [busy, setBusy] = useState(false);
+  const save = async () => {
+    if (busy) return;
+    setBusy(true);
+    const res = await saveCoupon({
       id: coupon?.id,
       code: v.code,
       description: v.description,
@@ -159,6 +162,7 @@ function CouponEditor({ coupon, onClose }: { coupon?: Coupon; onClose: () => voi
       oncePerCustomer: v.oncePerCustomer,
       active: v.active,
     });
+    setBusy(false);
     if (!res.ok) return setError({ field: res.field, message: res.error });
     toast(coupon ? "Offer updated" : "Offer created");
     onClose();
@@ -175,7 +179,8 @@ function CouponEditor({ coupon, onClose }: { coupon?: Coupon; onClose: () => voi
           <button
             type="button"
             onClick={save}
-            className="h-12 rounded-xl bg-coral px-7 font-display font-bold text-white hover:bg-coral-600"
+            disabled={busy}
+            className="h-12 rounded-xl bg-coral px-7 font-display font-bold text-white hover:bg-coral-600 disabled:opacity-60"
           >
             {coupon ? "Save offer" : "Create offer"}
           </button>

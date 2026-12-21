@@ -112,7 +112,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-night/80" onClick={() => setOpen(false)} aria-hidden="true" />
-          <aside className="relative flex h-full w-72 flex-col border-r border-line bg-surface p-5">
+          <aside className="relative flex h-full w-72 max-w-[85vw] flex-col overflow-y-auto border-r border-line bg-surface p-5">
             <button
               type="button"
               onClick={() => setOpen(false)}
@@ -127,12 +127,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
       )}
 
       <div className="min-w-0">
-        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line bg-night/95 px-4 py-3 backdrop-blur-md sm:px-8">
+        <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-line bg-night/95 px-3 py-3 backdrop-blur-md sm:gap-3 sm:px-8">
           <button
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open menu"
-            className="flex size-10 items-center justify-center rounded-xl border border-line lg:hidden"
+            className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-line lg:hidden"
           >
             <MenuIcon className="size-5" aria-hidden="true" />
           </button>
@@ -140,13 +140,15 @@ export function AdminShell({ children }: { children: ReactNode }) {
             {pending > 0 ? (
               <Link
                 href="/admin/orders?tab=new"
-                className="inline-flex items-center gap-2 rounded-xl bg-coral px-3 py-2 text-sm font-bold text-white"
+                className="inline-flex h-10 max-w-full items-center gap-2 rounded-xl bg-coral px-3 text-sm font-bold whitespace-nowrap text-white"
               >
-                <BellRing className="size-4 animate-pulse" aria-hidden="true" />
-                {pending} new order{pending > 1 ? "s" : ""} waiting
+                <BellRing className="size-4 shrink-0 animate-pulse" aria-hidden="true" />
+                <span className="truncate">
+                  {pending} new<span className="max-sm:hidden"> order{pending > 1 ? "s" : ""} waiting</span>
+                </span>
               </Link>
             ) : (
-              <p className="flex items-center gap-2 text-sm text-muted">
+              <p className="flex items-center gap-2 text-sm whitespace-nowrap text-muted">
                 <span className="size-2 rounded-full bg-veg" aria-hidden="true" /> All caught up
               </p>
             )}
@@ -155,12 +157,14 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={alarm.arm}
-              className="inline-flex animate-pulse items-center gap-2 rounded-xl bg-coral px-3 py-2 text-sm font-bold text-white"
+              aria-label="Turn on sound"
+              className="inline-flex h-10 shrink-0 animate-pulse items-center gap-2 rounded-xl bg-coral px-3 text-sm font-bold whitespace-nowrap text-white"
             >
-              <Volume2 className="size-4" aria-hidden="true" /> Turn on sound
+              <Volume2 className="size-4" aria-hidden="true" />
+              <span className="max-[420px]:hidden">Turn on sound</span>
             </button>
           )}
-          <div className="relative">
+          <div className="relative shrink-0">
             <button
               type="button"
               onClick={() => setAlertsOpen((v) => !v)}
@@ -175,19 +179,19 @@ export function AdminShell({ children }: { children: ReactNode }) {
               )}
             </button>
             {alertsOpen && (
-              <div className="absolute top-12 right-0 z-40 w-80 rounded-2xl border border-line bg-elevated p-4">
+              <div className="absolute top-12 right-0 z-40 w-80 rounded-2xl border border-line bg-elevated p-4 max-sm:fixed max-sm:inset-x-3 max-sm:top-[4.25rem] max-sm:max-h-[calc(100dvh-5rem)] max-sm:w-auto max-sm:overflow-y-auto">
                 <AlertControls alarm={alarm} />
               </div>
             )}
           </div>
-          <span className="hidden items-center gap-2 text-sm sm:flex">
+          <span className="hidden shrink-0 items-center gap-2 text-sm sm:flex">
             <span className="flex size-9 items-center justify-center rounded-full bg-elevated font-bold">
               {admin?.name.charAt(0).toUpperCase()}
             </span>
-            <span className="max-w-32 truncate text-muted">{admin?.name}</span>
+            <span className="max-w-32 truncate text-muted max-md:hidden">{admin?.name}</span>
           </span>
         </header>
-        <main className="px-4 py-6 sm:px-8 sm:py-8">{children}</main>
+        <main className="px-3 py-6 min-[380px]:px-4 sm:px-8 sm:py-8">{children}</main>
       </div>
     </div>
   );

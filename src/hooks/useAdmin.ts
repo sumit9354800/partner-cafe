@@ -1,24 +1,32 @@
 "use client";
 
 import { useMemo } from "react";
-import { adminFromStores } from "@/services/admin";
-import { adminSessionStore, adminsStore, ordersStore, usersStore } from "@/services/stores";
-import { useHydrated, useStore } from "@/hooks/useShop";
+import { adminCustomersStore, adminMeStore, adminOrdersStore } from "@/services/stores";
+import { useStore } from "@/hooks/useShop";
 
 export function useAdmin() {
-  const ready = useHydrated();
-  const admins = useStore(adminsStore);
-  const session = useStore(adminSessionStore);
-  const admin = useMemo(() => adminFromStores(admins, session), [admins, session]);
-  return { ready, admin, hasOwner: admins.length > 0 };
+  const me = useStore(adminMeStore);
+  return {
+    ready: me.loaded,
+    admin: me.data.admin,
+    hasOwner: me.data.hasOwner,
+    setupKeyConfigured: me.data.setupKeyConfigured,
+    emailConfigured: me.data.emailConfigured,
+    /** Set when the server couldn't be reached (e.g. database not connected). */
+    error: me.error,
+  };
 }
 
-/** Every order, newest first. */
+/** Every order (latest 500), newest first. Kept up to date every few seconds. */
 export function useAllOrders() {
-  const orders = useStore(ordersStore);
+  const orders = useStore(adminOrdersStore).data;
   return useMemo(() => [...orders].sort((a, b) => b.createdAt.localeCompare(a.createdAt)), [orders]);
 }
 
+export function useAllOrdersLoaded() {
+  return useStore(adminOrdersStore).loaded;
+}
+
 export function useCustomers() {
-  return useStore(usersStore);
+  return useStore(adminCustomersStore).data;
 }

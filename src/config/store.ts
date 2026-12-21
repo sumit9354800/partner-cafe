@@ -24,11 +24,10 @@ export const STORE = {
   orderPrefix: "PC",
 
   /**
-   * Demo mode: no backend is connected yet. Accounts, carts and orders live
-   * in this browser only and are NOT sent to the cafe. The UI says so clearly.
-   * Set to false once the API is connected.
+   * Demo mode: shows "preview" notices and a "Send to cafe on WhatsApp" button.
+   * Off now that orders are saved in the database and reach the admin panel.
    */
-  demoMode: true,
+  demoMode: false,
 } as const;
 
 export const FULFILMENT_OPTIONS = [

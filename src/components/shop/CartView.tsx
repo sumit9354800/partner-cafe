@@ -70,7 +70,7 @@ export function CartView() {
             <h2 id="addons-title" className="font-display text-2xl">
               Add a drink?
             </h2>
-            <div className="no-scrollbar -mx-5 mt-4 flex snap-x gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0">
+            <div className="no-scrollbar -mx-4 px-4 min-[380px]:-mx-5 min-[380px]:px-5 mt-4 flex snap-x gap-4 overflow-x-auto pb-2 sm:mx-0 sm:px-0">
               {addOns.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
@@ -95,11 +95,13 @@ export function CartView() {
             <Link
               href="/checkout"
               aria-disabled={short > 0}
-              className={`mt-6 flex h-13 items-center justify-between rounded-xl bg-coral px-6 py-4 font-display text-base font-bold text-white transition-colors hover:bg-coral-600 ${short > 0 ? "pointer-events-none opacity-50" : ""}`}
+              className={`mt-6 flex h-13 items-center justify-between gap-3 rounded-xl bg-coral px-4 py-4 font-display text-base font-bold whitespace-nowrap text-white sm:px-6 transition-colors hover:bg-coral-600 ${short > 0 ? "pointer-events-none opacity-50" : ""}`}
             >
               <span>{rupees(totals.grandTotal)}</span>
               <span className="flex items-center gap-1.5">
-                Proceed to checkout <ArrowRight className="size-4" aria-hidden="true" />
+                <span className="max-[400px]:hidden">Proceed to checkout</span>
+                <span className="min-[401px]:hidden">Checkout</span>{" "}
+                <ArrowRight className="size-4" aria-hidden="true" />
               </span>
             </Link>
           </section>

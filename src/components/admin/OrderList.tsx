@@ -35,13 +35,13 @@ export function OrderList({ orders, onOpen }: { orders: Order[]; onOpen: (id: st
               type="button"
               onClick={() => onOpen(o.id)}
               className={cn(
-                "flex w-full items-center gap-4 rounded-xl border bg-surface p-4 text-left transition-colors hover:border-coral/70",
+                "flex w-full items-center gap-3 rounded-xl border bg-surface p-3 text-left transition-colors hover:border-coral/70 sm:gap-4 sm:p-4",
                 isNew ? "border-coral" : "border-line",
               )}
             >
               <span
                 className={cn(
-                  "flex size-10 shrink-0 items-center justify-center rounded-full",
+                  "flex size-9 shrink-0 items-center justify-center rounded-full sm:size-10",
                   isNew ? "bg-coral text-white" : "bg-elevated",
                 )}
               >
@@ -53,7 +53,7 @@ export function OrderList({ orders, onOpen }: { orders: Order[]; onOpen: (id: st
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="font-bold">{o.id}</span>
+                  <span className="text-sm font-bold whitespace-nowrap sm:text-base">{o.id}</span>
                   <StatusBadge status={o.status} />
                 </span>
                 <span className="mt-1 block truncate text-sm text-muted">
@@ -61,8 +61,10 @@ export function OrderList({ orders, onOpen }: { orders: Order[]; onOpen: (id: st
                   {now ? timeAgo(o.createdAt, now) : ""}
                 </span>
               </span>
-              <span className="font-display font-bold tabular-nums">{rupees(o.totals.grandTotal)}</span>
-              <ChevronRight className="size-4 text-muted" aria-hidden="true" />
+              <span className="shrink-0 font-display font-bold whitespace-nowrap tabular-nums">
+                {rupees(o.totals.grandTotal)}
+              </span>
+              <ChevronRight className="size-4 shrink-0 text-muted max-sm:hidden" aria-hidden="true" />
             </button>
           </li>
         );

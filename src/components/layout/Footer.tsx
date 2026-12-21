@@ -14,7 +14,7 @@ function ExternalItem({ href, label }: { href: string; label: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group inline-flex items-center gap-1.5 text-muted transition-colors hover:text-coral"
+      className="group inline-flex items-center gap-1.5 py-1.5 text-muted transition-colors hover:text-coral"
     >
       {label}
       <ArrowUpRight
@@ -46,8 +46,8 @@ export function Footer() {
           </Link>
         </div>
 
-        <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 sm:py-16 lg:grid-cols-12">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-4">
             <Image
               src={IMAGES.logo.src}
               alt={IMAGES.logo.alt}
@@ -62,10 +62,10 @@ export function Footer() {
 
           <div className="lg:col-span-2">
             <h2 className="text-xs font-semibold tracking-[0.25em] text-coral uppercase">Explore</h2>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-4 space-y-1 text-sm">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-muted transition-colors hover:text-coral">
+                  <Link href={item.href} className="inline-flex py-1.5 text-muted transition-colors hover:text-coral">
                     {item.label}
                   </Link>
                 </li>
@@ -75,7 +75,7 @@ export function Footer() {
 
           <div className="lg:col-span-2">
             <h2 className="text-xs font-semibold tracking-[0.25em] text-coral uppercase">Order &amp; Follow</h2>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-4 space-y-1 text-sm">
               {ORDER_PLATFORMS.map((p) => (
                 <li key={p.href}>
                   <ExternalItem href={p.href} label={p.label} />
@@ -89,7 +89,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-4">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-4">
             <h2 className="text-xs font-semibold tracking-[0.25em] text-coral uppercase">Visit</h2>
             <address className="mt-5 space-y-5 text-sm not-italic">
               {LOCATIONS.map((loc) => (
@@ -107,7 +107,7 @@ export function Footer() {
                   </span>
                 </a>
               ))}
-              <a href={LINKS.tel} className="flex gap-3 text-muted transition-colors hover:text-coral">
+              <a href={LINKS.tel} className="flex gap-3 py-1 text-muted transition-colors hover:text-coral">
                 <Phone className="mt-0.5 size-4 shrink-0 text-coral" aria-hidden="true" />
                 {CONTACT.phoneDisplay}
               </a>
@@ -115,7 +115,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-line py-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-line py-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:pr-20">
           <p>
             © <CopyrightYear /> {SITE.name}. All rights reserved.
           </p>

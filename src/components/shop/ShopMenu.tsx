@@ -91,13 +91,13 @@ export function ShopMenu() {
         <div className="container-x flex items-center gap-2 py-3">
           <label className="relative flex min-w-0 flex-1 items-center">
             <span className="sr-only">Search the menu</span>
-            <Search className="pointer-events-none absolute left-4 size-4 text-muted" aria-hidden="true" />
+            <Search className="pointer-events-none absolute left-3.5 size-4 text-muted" aria-hidden="true" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search momos, pizza, shakes…"
-              className="h-11 w-full rounded-xl border border-line bg-surface pr-10 pl-11 text-base text-white outline-none placeholder:text-muted focus:border-coral [&::-webkit-search-cancel-button]:hidden"
+              placeholder="Search the menu…"
+              className="h-11 w-full rounded-xl border border-line bg-surface pr-9 pl-10 text-base text-white outline-none placeholder:text-muted focus:border-coral [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button
@@ -121,7 +121,7 @@ export function ShopMenu() {
                   aria-label={`${b.label} only`}
                   onClick={() => setDiet(on ? "all" : b.value)}
                   className={cn(
-                    "inline-flex h-11 items-center gap-2 rounded-xl border px-3 text-sm font-semibold transition-colors",
+                    "inline-flex h-11 items-center gap-1.5 rounded-xl border px-2.5 text-sm font-semibold transition-colors sm:gap-2 sm:px-3",
                     on ? "border-coral bg-coral/10 text-white" : "border-line bg-surface text-muted hover:text-white",
                   )}
                 >
@@ -149,7 +149,7 @@ export function ShopMenu() {
         </div>
       </div>
 
-      <div className="container-x grid grid-cols-[4.75rem_minmax(0,1fr)] gap-4 pt-5 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-6 lg:grid-cols-[14rem_minmax(0,1fr)_21rem] lg:gap-10 lg:pt-8 xl:grid-cols-[15rem_minmax(0,1fr)_22rem]">
+      <div className="container-x grid grid-cols-[4rem_minmax(0,1fr)] gap-3 pt-5 min-[400px]:grid-cols-[4.75rem_minmax(0,1fr)] min-[400px]:gap-4 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-6 lg:grid-cols-[11rem_minmax(0,1fr)_19rem] lg:gap-6 lg:pt-8 xl:grid-cols-[15rem_minmax(0,1fr)_22rem] xl:gap-10">
         {/* Category rail */}
         <nav aria-label="Menu categories" className="border-r-2 border-line pr-1">
           <ul

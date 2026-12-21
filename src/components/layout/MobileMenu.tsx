@@ -104,7 +104,7 @@ export function MobileMenu({ pathname }: { pathname: string }) {
                 exit={{ clipPath: "circle(0% at calc(100% - 2.75rem) 2.75rem)" }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 ref={panelRef}
-                className="grain fixed inset-0 z-[45] flex flex-col overflow-y-auto overscroll-contain bg-surface px-6 pt-28 pb-10 text-white lg:hidden"
+                className="grain fixed inset-0 z-[45] flex flex-col overflow-x-hidden overflow-y-auto overscroll-contain bg-surface px-6 pt-28 pb-10 text-white lg:hidden"
               >
                 <BrandArcs className="pointer-events-none absolute -right-32 bottom-10 size-96 text-white/10" />
                 <ul className="relative flex flex-col gap-1">

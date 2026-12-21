@@ -5,15 +5,22 @@ import type { FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Loader2 } from "lucide-react";
+import { Loader2, Mail } from "lucide-react";
 import { IMAGES } from "@/data/images";
-import { useAuth } from "@/hooks/useShop";
+import { useAuth, useFeatures } from "@/hooks/useShop";
 import { validateEmail, validateName, validatePassword, validatePhone } from "@/lib/shop-validation";
 import { Field } from "@/components/shop/Field";
-import { DemoNotice } from "@/components/shop/DemoNotice";
 import { useToast } from "@/components/shop/Toaster";
 
 type Mode = "login" | "register";
+
+/** Messages for /login?error=… after a Google sign-in that didn't finish. */
+const GOOGLE_ERRORS: Record<string, string> = {
+  google_cancelled: "Google sign-in was cancelled. You can try again or use your email.",
+  google_expired: "That Google sign-in took too long. Please try again.",
+  google_failed: "Google sign-in didn't work this time. Please try again or use your email.",
+  google_off: "Google sign-in isn't switched on yet. Please use your email for now.",
+};
 type Values = { name: string; email: string; phone: string; password: string };
 
 /** Only allow same-site relative redirects after login. */
@@ -25,8 +32,11 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const router = useRouter();
   const params = useSearchParams();
   const next = safeNext(params.get("next"));
-  const { ready, user, login, register } = useAuth();
+  const { ready, user, login, register, googleLoginUrl } = useAuth();
+  const features = useFeatures();
   const toast = useToast();
+  const googleError = GOOGLE_ERRORS[params.get("error") ?? ""];
+  const [googleBusy, setGoogleBusy] = useState(false);
   const [values, setValues] = useState<Values>({ name: "", email: "", phone: "", password: "" });
   const [errors, setErrors] = useState<Partial<Record<keyof Values | "form", string>>>({});
   const [busy, setBusy] = useState(false);
@@ -98,7 +108,45 @@ export function AuthForm({ mode }: { mode: Mode }) {
               : "Log in to order and track your food."}
           </p>
 
-          <form onSubmit={submit} noValidate className="mt-8 space-y-4">
+          {googleError && (
+            <p role="alert" className="mt-6 rounded-2xl bg-coral/10 px-4 py-3 text-sm font-semibold text-coral">
+              {googleError}
+            </p>
+          )}
+
+          {features.google && (
+            <>
+              {/* A plain link: Google sign-in needs a full page load, not client-side navigation */}
+              <a
+                href={googleLoginUrl(next)}
+                onClick={() => setGoogleBusy(true)}
+                aria-busy={googleBusy}
+                className="mt-8 flex h-13 w-full items-center justify-center gap-3 rounded-2xl border border-line bg-cream py-4 font-bold text-night transition-colors hover:bg-white"
+              >
+                {googleBusy ? (
+                  <Loader2 className="size-5 animate-spin" aria-hidden="true" />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="flex size-6 items-center justify-center rounded-full bg-night font-display text-sm text-cream"
+                  >
+                    G
+                  </span>
+                )}
+                Continue with Google
+              </a>
+              <p className="mt-2 text-center text-xs text-muted">
+                No password needed. Order updates go to your Google email.
+              </p>
+              <div className="mt-6 flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-muted uppercase">
+                <span className="h-px flex-1 bg-line" />
+                <Mail className="size-3.5" aria-hidden="true" /> or with email
+                <span className="h-px flex-1 bg-line" />
+              </div>
+            </>
+          )}
+
+          <form onSubmit={submit} noValidate className={features.google ? "mt-6 space-y-4" : "mt-8 space-y-4"}>
             {errors.form && (
               <p role="alert" className="rounded-2xl bg-coral/10 px-4 py-3 text-sm font-semibold text-coral">
                 {errors.form}
@@ -159,7 +207,6 @@ export function AuthForm({ mode }: { mode: Mode }) {
               {isRegister ? "Log in" : "Create an account"}
             </Link>
           </p>
-          <DemoNotice className="mt-8" />
         </div>
       </div>
     </div>

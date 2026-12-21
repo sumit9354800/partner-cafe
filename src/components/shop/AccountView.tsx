@@ -53,7 +53,8 @@ function Account({ user }: { user: User }) {
             </span>
             <p className="mt-4 font-display text-2xl">{user.name}</p>
             <p className="text-sm text-muted">{user.email}</p>
-            <p className="text-sm text-muted">+91 {user.phone}</p>
+            <p className="text-sm text-muted">{user.phone ? `+91 ${user.phone}` : "Add your mobile number below"}</p>
+            {user.google && <p className="mt-1 text-xs font-semibold text-coral-300">Signed in with Google</p>}
             <div className="mt-5 grid grid-cols-2 gap-2 text-center">
               <Link href="/orders" className="rounded-2xl bg-elevated p-3 hover:bg-elevated">
                 <span className="block font-display text-2xl text-coral">{orders.length}</span>
@@ -278,23 +279,29 @@ function PasswordForm({ user }: { user: User }) {
     const res = await changePassword(user.id, values);
     setBusy(false);
     if (res.ok) {
-      toast("Password changed");
+      toast(user.hasPassword ? "Password changed" : "Password set. You can now also log in with your email.");
       setValues({ current: "", next: "" });
       setErrors({});
     } else setErrors(res.field ? { [res.field]: res.error } : { current: res.error });
   };
 
   return (
-    <Card title="Change password">
+    <Card title={user.hasPassword ? "Change password" : "Set a password"}>
       <form onSubmit={submit} noValidate className="max-w-md space-y-4">
-        <Field
-          label="Current password"
-          type="password"
-          value={values.current}
-          onChange={(e) => setValues((v) => ({ ...v, current: e.target.value }))}
-          error={errors.current}
-          autoComplete="current-password"
-        />
+        {user.hasPassword ? (
+          <Field
+            label="Current password"
+            type="password"
+            value={values.current}
+            onChange={(e) => setValues((v) => ({ ...v, current: e.target.value }))}
+            error={errors.current}
+            autoComplete="current-password"
+          />
+        ) : (
+          <p className="text-sm text-muted">
+            You sign in with Google. Set a password if you also want to log in with your email ({user.email}).
+          </p>
+        )}
         <Field
           label="New password"
           type="password"
@@ -304,7 +311,7 @@ function PasswordForm({ user }: { user: User }) {
           autoComplete="new-password"
           hint="At least 8 characters, with letters and a number."
         />
-        <SubmitButton busy={busy}>Update password</SubmitButton>
+        <SubmitButton busy={busy}>{user.hasPassword ? "Update password" : "Set password"}</SubmitButton>
       </form>
     </Card>
   );

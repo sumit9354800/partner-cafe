@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Trash2 } from "lucide-react";
+import { Loader2, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { deleteCategory, saveCategory } from "@/services/catalog-admin";
 import type { CategoryRecord, Photo } from "@/types/shop";
@@ -31,9 +31,13 @@ export function CategoryEditor({
   const others = categories.filter((c) => c.id !== category?.id);
   const [moveTo, setMoveTo] = useState<string>(others[0]?.id ?? "delete");
   const [deleting, setDeleting] = useState(false);
+  const [busy, setBusy] = useState(false);
 
-  const save = () => {
-    const res = saveCategory({ id: category?.id, title, shortTitle, blurb, photo });
+  const save = async () => {
+    if (busy) return;
+    setBusy(true);
+    const res = await saveCategory({ id: category?.id, title, shortTitle, blurb, photo });
+    setBusy(false);
     if (!res.ok) return setError(res.error);
     toast(category ? "Category updated" : "Category added");
     onClose();
@@ -41,9 +45,10 @@ export function CategoryEditor({
 
   const remove = () => {
     if (!category) return;
-    deleteCategory(category.id, itemCount ? moveTo : "delete");
-    toast(`${category.title} deleted`);
     onClose();
+    void deleteCategory(category.id, itemCount ? moveTo : "delete").then((res) =>
+      toast(res.ok ? `${category.title} deleted` : res.error, res.ok ? "success" : "error"),
+    );
   };
 
   return (
@@ -55,8 +60,10 @@ export function CategoryEditor({
           <button
             type="button"
             onClick={save}
-            className="h-12 rounded-xl bg-coral px-7 font-display font-bold text-white hover:bg-coral-600"
+            disabled={busy}
+            className="inline-flex h-12 items-center gap-2 rounded-xl bg-coral px-7 font-display font-bold text-white hover:bg-coral-600 disabled:opacity-60"
           >
+            {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
             {category ? "Save changes" : "Add category"}
           </button>
           <button

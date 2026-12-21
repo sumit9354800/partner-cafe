@@ -29,7 +29,10 @@ export function ProductRail({
       <div className="container-x">
         <div className="flex items-end justify-between gap-6">
           <h2 className="display text-3xl sm:text-4xl">{title}</h2>
-          <Link href={`/menu#cat-${categoryId}`} className="shrink-0 text-sm font-semibold text-muted hover:text-white">
+          <Link
+            href={`/menu#cat-${categoryId}`}
+            className="-my-2 inline-flex min-h-10 shrink-0 items-center text-sm font-semibold text-muted hover:text-white"
+          >
             See all →
           </Link>
         </div>

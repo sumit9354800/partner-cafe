@@ -42,7 +42,7 @@ export function ProductCard({ product }: { product: Product }) {
           </span>
         )}
         {product.badge && (
-          <span className="absolute top-3 right-3 rounded-md bg-coral px-2 py-0.5 text-[0.65rem] font-bold tracking-wide text-white uppercase">
+          <span className="absolute top-3 right-3 rounded-md bg-coral px-2 py-0.5 text-[0.72rem] font-bold tracking-wide text-white uppercase">
             {product.badge}
           </span>
         )}
@@ -53,7 +53,7 @@ export function ProductCard({ product }: { product: Product }) {
         </h3>
         <div className="mt-auto flex items-end justify-between gap-2">
           <p className="pb-5 font-display font-bold tabular-nums">
-            <span className={multi ? "block text-[0.65rem] font-medium text-muted" : "invisible block text-[0.65rem]"}>
+            <span className={multi ? "block text-[0.72rem] font-medium text-muted" : "invisible block text-[0.72rem]"}>
               from
             </span>
             <span className="text-lg">{rupees(product.fromPrice)}</span>

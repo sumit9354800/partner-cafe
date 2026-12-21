@@ -6,10 +6,10 @@ import { ChevronRight, ReceiptText, RotateCcw, Bike, Store } from "lucide-react"
 import { LOCATIONS } from "@/lib/constants";
 import { formatDateTime, isActiveOrder } from "@/lib/order-status";
 import { rupees } from "@/lib/pricing";
-import { useCart, useMyOrders, useStore } from "@/hooks/useShop";
+import { useCart, useMyOrders, useMyOrdersLoaded, useStore } from "@/hooks/useShop";
 import { catalogStore } from "@/services/stores";
 import { AppPage } from "@/components/shop/AppPage";
-import { RequireAuth } from "@/components/shop/RequireAuth";
+import { PageSpinner, RequireAuth } from "@/components/shop/RequireAuth";
 import { EmptyState } from "@/components/shop/EmptyState";
 import { StatusBadge } from "@/components/shop/StatusBadge";
 import { useToast } from "@/components/shop/Toaster";
@@ -26,6 +26,8 @@ export function OrdersView() {
 
 function OrdersList() {
   const orders = useMyOrders();
+  const loaded = useMyOrdersLoaded();
+  if (!loaded) return <PageSpinner />;
   if (orders.length === 0) {
     return (
       <EmptyState
@@ -92,16 +94,16 @@ export function OrderCard({ order, highlight }: { order: Order; highlight?: bool
 
   return (
     <li
-      className={`flex flex-col rounded-[1.75rem] border bg-surface p-5 transition-shadow ${highlight ? "border-coral/60" : "border-line"}`}
+      className={`flex flex-col rounded-[1.75rem] border bg-surface p-4 transition-shadow min-[380px]:p-5 ${highlight ? "border-coral/60" : "border-line"}`}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="font-bold">{order.id}</p>
-          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
+      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+        <div className="min-w-0">
+          <p className="font-bold whitespace-nowrap">{order.id}</p>
+          <p className="mt-0.5 flex items-start gap-1.5 text-xs text-muted">
             {order.fulfilment === "delivery" ? (
-              <Bike className="size-3.5" aria-hidden="true" />
+              <Bike className="mt-px size-3.5 shrink-0" aria-hidden="true" />
             ) : (
-              <Store className="size-3.5" aria-hidden="true" />
+              <Store className="mt-px size-3.5 shrink-0" aria-hidden="true" />
             )}
             {order.fulfilment === "delivery" ? "Delivery" : "Pickup"} · {outlet?.name} ·{" "}
             {formatDateTime(order.createdAt)}

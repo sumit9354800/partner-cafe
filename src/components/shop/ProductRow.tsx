@@ -17,12 +17,12 @@ export function ProductRow({ product, showImage = false }: { product: Product; s
         <div className="flex items-center gap-2">
           {product.diet && <DietMark diet={product.diet} />}
           {product.badge && (
-            <span className="rounded-md bg-coral px-2 py-0.5 text-[0.65rem] font-bold tracking-wide text-white uppercase">
+            <span className="rounded-md bg-coral px-2 py-0.5 text-[0.72rem] font-bold tracking-wide text-white uppercase">
               {product.badge}
             </span>
           )}
           {product.tag && (
-            <span className="font-display text-[0.68rem] font-semibold tracking-[0.1em] text-muted uppercase">
+            <span className="font-display text-[0.72rem] font-semibold tracking-[0.08em] text-muted uppercase">
               {product.tag}
             </span>
           )}
@@ -35,7 +35,7 @@ export function ProductRow({ product, showImage = false }: { product: Product; s
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{product.description}</p>
         )}
       </div>
-      <div className="relative flex w-[6.5rem] shrink-0 flex-col items-center sm:w-36">
+      <div className="relative flex w-[5.5rem] shrink-0 flex-col items-center min-[400px]:w-[6.5rem] sm:w-36">
         {showImage && product.image ? (
           <>
             <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-line bg-surface">
