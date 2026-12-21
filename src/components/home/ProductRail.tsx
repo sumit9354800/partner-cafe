@@ -27,7 +27,7 @@ export function ProductRail({
             See all →
           </Link>
         </div>
-        <div className="no-scrollbar -mx-5 mt-6 flex snap-x gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:px-0">
+        <div className="no-scrollbar -mx-2 mt-6 flex snap-x gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:px-0">
           {products.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}

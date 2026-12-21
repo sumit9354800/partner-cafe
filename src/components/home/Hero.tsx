@@ -87,7 +87,7 @@ export function Hero() {
         </div>
 
         {/* Editorial image composition */}
-        <div className="relative lg:col-span-6 xl:col-span-6">
+        <div className="relative lg:col-span-6 xl:col-span-6 max-sm:hidden">
           <div className="rise relative mx-auto max-w-xl lg:mr-0 lg:ml-auto" style={delay(0.35)}>
             <HeroSlideshow
               slides={[IMAGES.food1, IMAGES.sandwiches, IMAGES.food2, IMAGES.cheesePull, IMAGES.friesAndCoffee]}

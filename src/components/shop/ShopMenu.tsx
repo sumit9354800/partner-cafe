@@ -146,7 +146,7 @@ export function ShopMenu() {
 
       <div className="container-x grid grid-cols-[4.75rem_minmax(0,1fr)] gap-4 pt-5 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-6 lg:grid-cols-[14rem_minmax(0,1fr)_21rem] lg:gap-10 lg:pt-8 xl:grid-cols-[15rem_minmax(0,1fr)_22rem]">
         {/* Category rail */}
-        <nav aria-label="Menu categories">
+        <nav aria-label="Menu categories" className="border-r-2 border-[#3D383A] pr-1">
           <ul
             className="no-scrollbar sticky max-h-[calc(100svh-13rem)] space-y-1 overflow-y-auto lg:max-h-none"
             style={{ top: STICKY_OFFSET + 12 }}
