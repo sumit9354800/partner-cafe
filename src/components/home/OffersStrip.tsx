@@ -1,16 +1,15 @@
 "use client";
 
-import { useMemo } from "react";
 import Link from "next/link";
 import { BadgePercent } from "lucide-react";
-import { describeCoupon, isExpired } from "@/lib/coupons";
+import { describeCoupon } from "@/lib/coupons";
 import { useStore } from "@/hooks/useShop";
 import { couponsStore } from "@/services/stores";
 
 /** Active coupon codes as tickets. Hidden when there are none. */
 export function OffersStrip() {
-  const coupons = useStore(couponsStore);
-  const offers = useMemo(() => coupons.filter((c) => c.active && !isExpired(c)), [coupons]);
+  // The server only sends offers that are switched on and not expired
+  const offers = useStore(couponsStore);
   if (offers.length === 0) return null;
   return (
     <section aria-labelledby="offers-title" className="bg-night pt-16">

@@ -84,6 +84,12 @@ Browsers only allow sound after a click, so press **Turn on sound** once each ti
 
 Everything is saved in MySQL: customers, sessions, addresses, orders, the menu (with uploaded photos), offers and settings. The cart and the Delivery/Pickup choice stay in the visitor's browser, like Swiggy and Zepto.
 
+### How the menu reaches the page
+
+Pages are built on the server with the live menu, settings and offers from the database already inside them (`src/server/shop-snapshot.ts`, seeded into the browser by `ShopSeed`). The first paint shows the database's dishes and photos — the site never shows default data first. This snapshot is cached for speed and cleared the moment the admin changes the menu, settings or offers, so the next page load shows the change. Open pages also refresh every minute.
+
+If the database can't be reached (also during `npm run build`), pages show a short loading state and load the menu in the browser instead.
+
 ### Environment variables
 
 See `.env.example` for every variable with comments. The required ones are `DATABASE_URL`, `APP_URL` and `ADMIN_SETUP_KEY`; email and Google sign-in switch on by themselves when their variables are filled in.

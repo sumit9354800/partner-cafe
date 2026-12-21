@@ -1,17 +1,7 @@
 import { createPersistentStore, createRemoteStore, deriveStore } from "@/lib/storage";
 import { LOCATIONS } from "@/lib/constants";
-import { SEED_CATALOG } from "@/lib/catalog";
 import { api } from "@/services/api";
-import type {
-  AdminAccount,
-  CartLine,
-  CatalogRecord,
-  Coupon,
-  FulfilmentMode,
-  Order,
-  ShopSettings,
-  User,
-} from "@/types/shop";
+import type { AdminAccount, CartLine, Coupon, FulfilmentMode, Order, ShopData, User } from "@/types/shop";
 
 /* ------------------------- Kept in this browser only ------------------------ */
 
@@ -38,16 +28,20 @@ if (typeof window !== "undefined") {
 
 /* --------------------------- From the server (API) -------------------------- */
 
-export type ShopData = {
-  catalog: CatalogRecord;
-  settings: Partial<ShopSettings>;
-  offers: Coupon[];
-  features: { google: boolean; email: boolean };
-};
+export type { ShopData };
 
-/** Menu, fees, offers. Until the server answers, the printed menu card is shown. */
+/**
+ * Menu, fees, offers — always from the database. Pages are rendered on the
+ * server with this data already in them (see ShopSeed), so nothing generic is
+ * ever shown first; the store then keeps it fresh.
+ */
 export const shopStore = createRemoteStore<ShopData>({
-  initial: { catalog: SEED_CATALOG, settings: {}, offers: [], features: { google: false, email: false } },
+  initial: {
+    catalog: { version: 1, categories: [], products: [] },
+    settings: {},
+    offers: [],
+    features: { google: false, email: false },
+  },
   load: () => api<ShopData>("GET", "/api/shop"),
   pollMs: 60_000,
 });

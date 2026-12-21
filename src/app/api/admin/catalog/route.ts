@@ -1,5 +1,6 @@
 import { ok, readJson, route } from "@/server/http";
 import { requireAdminId } from "@/server/session";
+import { refreshShopPages } from "@/server/shop-snapshot";
 import { changeCatalog } from "@/server/catalog";
 import type { CatalogOp } from "@/lib/catalog-ops";
 
@@ -7,5 +8,7 @@ import type { CatalogOp } from "@/lib/catalog-ops";
 export const POST = route(async (req) => {
   await requireAdminId();
   const action = await readJson<CatalogOp>(req, 8 * 1024 * 1024);
-  return ok(await changeCatalog(action));
+  const result = await changeCatalog(action);
+  refreshShopPages();
+  return ok(result);
 });

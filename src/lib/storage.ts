@@ -80,6 +80,11 @@ export type RemoteStore<T> = PersistentStore<RemoteState<T>> & {
   setData: (next: T | ((prev: T) => T)) => void;
   /** Back to the empty value, e.g. after logging out. */
   reset: () => void;
+  /**
+   * Fills the store with data the server already rendered the page with, so the
+   * first paint shows real data and no request is needed straight away.
+   */
+  seed: (data: T) => void;
 };
 
 type LoadResult<T> = { ok: true; data: T } | { ok: false; error: string; status?: number };
@@ -99,6 +104,7 @@ export function createRemoteStore<T>(opts: {
 }): RemoteStore<T> {
   const empty: RemoteState<T> = { data: opts.initial, loaded: false };
   let state = empty;
+  let seeded: RemoteState<T> | null = null;
   let lastLoad = 0;
   let inflight: Promise<void> | null = null;
   let timer: ReturnType<typeof setInterval> | undefined;
@@ -153,7 +159,7 @@ export function createRemoteStore<T>(opts: {
 
   return {
     get: () => state,
-    getServer: () => empty,
+    getServer: () => seeded ?? empty,
     set,
     subscribe,
     refresh,
@@ -162,6 +168,15 @@ export function createRemoteStore<T>(opts: {
     reset: () => {
       lastLoad = 0;
       set({ data: opts.initial, loaded: true });
+    },
+    seed: (data) => {
+      if (seeded?.data === data) return;
+      seeded = { data, loaded: true };
+      // Only fill an empty store: never replace newer data fetched in this tab
+      if (!state.loaded) {
+        state = seeded;
+        lastLoad = Date.now();
+      }
     },
   };
 }

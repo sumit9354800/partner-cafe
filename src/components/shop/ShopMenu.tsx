@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { Search, X, SearchX } from "lucide-react";
-import { useCatalog } from "@/hooks/useShop";
+import { Loader2, Search, X, SearchX } from "lucide-react";
+import { useCatalog, useStore } from "@/hooks/useShop";
+import { shopStore } from "@/services/stores";
 import { MASCOT } from "@/data/images";
 import { cn } from "@/lib/utils";
 import type { Diet } from "@/types";
@@ -18,7 +19,43 @@ type DietFilter = "all" | Diet;
 /** Header + toolbar heights, so the sticky rail and anchors line up. */
 const STICKY_OFFSET = 140;
 
+/** The ordering menu. Waits for the live menu from the database (normally already in the page). */
 export function ShopMenu() {
+  const shop = useStore(shopStore);
+  if (shop.data.catalog.categories.length === 0) {
+    return (
+      <div className="container-x flex flex-col items-center py-24 text-center" role="status">
+        {shop.loaded ? (
+          <>
+            <p className="font-display text-2xl">
+              {shop.error ? "The menu couldn't load" : "The menu is being updated"}
+            </p>
+            <p className="mt-2 max-w-sm text-sm text-muted">
+              {shop.error
+                ? "Please check your connection and try again in a moment."
+                : "No dishes are on the menu right now. Please check back soon."}
+            </p>
+            <button
+              type="button"
+              onClick={() => void shopStore.refresh()}
+              className="mt-6 rounded-xl bg-coral px-6 py-3 font-bold text-white hover:bg-coral-600"
+            >
+              Try again
+            </button>
+          </>
+        ) : (
+          <>
+            <Loader2 className="size-7 animate-spin text-coral" aria-hidden="true" />
+            <span className="sr-only">Loading the menu…</span>
+          </>
+        )}
+      </div>
+    );
+  }
+  return <ShopMenuList />;
+}
+
+function ShopMenuList() {
   const [query, setQuery] = useState("");
   const [diet, setDiet] = useState<DietFilter>("all");
   const { categories, products: allProducts } = useCatalog();

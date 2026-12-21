@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { getShopSnapshot } from "@/server/shop-snapshot";
+import { ShopSeed } from "@/components/shop/ShopSeed";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SiteLoader } from "@/components/layout/SiteLoader";
@@ -76,6 +78,12 @@ export const viewport: Viewport = {
 /** Hides the intro loader on repeat page loads within the same browser session. */
 const loaderScript = `try{if(sessionStorage.getItem('pc-loader')){document.documentElement.classList.add('loader-seen')}else{sessionStorage.setItem('pc-loader','1')}}catch(e){}`;
 
+/** Loads the live menu (cached) and seeds it into the page. */
+async function WithShopData({ children }: { children: React.ReactNode }) {
+  const data = await getShopSnapshot();
+  return <ShopSeed data={data}>{children}</ShopSeed>;
+}
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -96,7 +104,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <MotionProvider>
-          <ToastProvider>{children}</ToastProvider>
+          <ToastProvider>
+            <WithShopData>{children}</WithShopData>
+          </ToastProvider>
         </MotionProvider>
         <JsonLd data={restaurantSchema()} />
       </body>

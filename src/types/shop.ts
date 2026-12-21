@@ -171,6 +171,16 @@ export type Order = {
   totals: OrderTotals;
 };
 
+/* ------------------------------- Shop snapshot ------------------------------ */
+
+/** Everything the public site needs from the server in one piece. */
+export type ShopData = {
+  catalog: CatalogRecord;
+  settings: Partial<ShopSettings>;
+  offers: Coupon[];
+  features: { google: boolean; email: boolean };
+};
+
 /* --------------------------------- Results ---------------------------------- */
 
 export type Result<T> = { ok: true; data: T } | { ok: false; error: string; field?: string };
