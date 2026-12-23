@@ -15,13 +15,24 @@ async function withUser(res: Result<User | null>) {
   return res as Result<User>;
 }
 
+/** Starts sign-up. The account works only after the emailed 6-digit code is entered (verifyEmail). */
 export async function register(input: {
   name: string;
   email: string;
   phone: string;
   password: string;
-}): Promise<Result<User>> {
-  return withUser(await api<User>("POST", "/api/auth/register", input));
+  website?: string;
+}): Promise<Result<{ needsVerification: true; email: string }>> {
+  return api<{ needsVerification: true; email: string }>("POST", "/api/auth/register", input);
+}
+
+/** Checks the emailed code; on success the customer is logged in. */
+export async function verifyEmail(email: string, code: string): Promise<Result<User>> {
+  return withUser(await api<User>("POST", "/api/auth/verify", { email, code }));
+}
+
+export async function resendCode(email: string): Promise<Result<true>> {
+  return api<true>("POST", "/api/auth/resend", { email });
 }
 
 export async function login(input: { email: string; password: string }): Promise<Result<User>> {

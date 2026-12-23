@@ -49,7 +49,7 @@ Requires Node.js 20.9+ and a MySQL / MariaDB database. The tables are created au
 | `/checkout` | Login required. Address (saved or new), pickup outlet, contact, instructions, Cash on Delivery / Pay at Outlet |
 | `/orders`, `/orders/[id]` | Order history, status timeline, cancel (before the cafe confirms), reorder, call/WhatsApp the cafe |
 | `/account` | Profile, saved addresses, change or set a password, log out |
-| `/login`, `/register` | Continue with Google, or email + password |
+| `/login`, `/register` | Continue with Google, or email + password confirmed with a 6-digit email code |
 
 ### How the code is organised
 
@@ -123,6 +123,14 @@ Emails are first written to the `email_outbox` table and sent right after the re
 4. Publish the app (*Audience → Publish app*). For these basic scopes no security review is needed. Google shows your app's name and logo on its sign-in screen only after *brand verification*, which you can request from the same page.
 
 The "Continue with Google" button appears on the login and register pages once both variables are set. Someone who signed up with email earlier is linked to their Google login by email. Google-only accounts can add a password later in My account → Password.
+
+### Real emails only (verification)
+
+- **Google sign-in** is the main way in: Google has already confirmed the email belongs to that person.
+- **Email sign-up** creates the account switched off and emails a **6-digit code** (valid 10 minutes, 5 tries, a new code at most once a minute). The account works only after the code is entered, so made-up or mistyped emails and bots never get an active account. Logging in to an account that was never confirmed sends a new code first.
+- Email sign-up needs the SMTP settings. Without them, sign-up is Google only (existing confirmed accounts can still log in with their password).
+- A hidden form field catches simple bots, and sign-up, code checks and resends are rate-limited.
+- If someone started a sign-up with an email they don't own, the real owner can still sign up (or use Google): unfinished sign-ups are taken over by whoever can read the inbox.
 
 ### Security
 

@@ -44,6 +44,8 @@ export function useAuth() {
     googleLoginUrl: authApi.googleLoginUrl,
     register: authApi.register,
     login: authApi.login,
+    verifyEmail: authApi.verifyEmail,
+    resendCode: authApi.resendCode,
     logout: authApi.logout,
     updateProfile: authApi.updateProfile,
     changePassword: authApi.changePassword,

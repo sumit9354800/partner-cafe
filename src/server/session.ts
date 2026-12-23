@@ -41,8 +41,12 @@ export async function startSession(kind: Kind, subjectId: string) {
 export async function sessionSubject(kind: Kind): Promise<string | null> {
   const token = (await cookies()).get(COOKIE[kind])?.value;
   if (!token || token.length > 100) return null;
+  // Customers count as logged in only once their email is verified
   const row = await selectOne<{ subject_id: string }>(
-    "SELECT subject_id FROM sessions WHERE token_hash = ? AND kind = ? AND expires_at > ?",
+    kind === "user"
+      ? `SELECT s.subject_id FROM sessions s JOIN users u ON u.id = s.subject_id
+         WHERE s.token_hash = ? AND s.kind = ? AND s.expires_at > ? AND u.email_verified = 1`
+      : "SELECT subject_id FROM sessions WHERE token_hash = ? AND kind = ? AND expires_at > ?",
     [sha256(token), kind, new Date()],
   );
   return row?.subject_id ?? null;

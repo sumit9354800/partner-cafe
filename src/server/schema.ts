@@ -150,4 +150,19 @@ export const MIGRATIONS: Array<{ id: number; name: string; statements: string[] 
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
     ],
   },
+  {
+    id: 2,
+    name: "email_codes",
+    statements: [
+      /* One-time 6-digit codes that prove a customer owns their email. Only a hash is stored. */
+      `CREATE TABLE IF NOT EXISTS email_codes (
+        user_id VARCHAR(40) NOT NULL PRIMARY KEY,
+        code_hash CHAR(64) NOT NULL,
+        attempts INT NOT NULL DEFAULT 0,
+        expires_at DATETIME(3) NOT NULL,
+        sent_at DATETIME(3) NOT NULL,
+        CONSTRAINT fk_email_codes_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    ],
+  },
 ];
